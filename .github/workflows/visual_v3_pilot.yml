@@ -1,0 +1,98 @@
+name: Structural visual v3 - pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['production/visual_v3_request.json']
+permissions:
+  contents: read
+concurrency:
+  group: structural-visual-v3-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - name: Publish execution link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=pending -f context=visual-v3 -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -f description="Visual v3 pilot started"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Preflight mathematics and install native renderer
+        run: |
+          python -m py_compile visual_v3/*.py
+          python visual_v3/engineering.py
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng libsndfile1 fonts-noto-core libvulkan1 mesa-vulkan-drivers libegl1 libgl1
+          pip install manimgx==0.1.1 pillow
+          mkdir -p visual_v3_build
+      - name: Render 12 silent preview states
+        run: |
+          set -o pipefail
+          V3_PREVIEW=1 manimgx render visual_v3/scene.py -r 1280x720 --fps 15 --crf 19 2>&1 | tee visual_v3_build/preview.log
+          mv visual_v3/VisualPilot.mp4 visual_v3_build/preview.mp4
+          python visual_v3/audit.py preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-v3-preview
+          path: |
+            visual_v3_build/preview_*.jpg
+            visual_v3_build/preview.log
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: rc-kokoro-model-0.9.4-v1
+      - name: Narration Kokoro Alex
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install kokoro==0.9.4 soundfile
+          python visual_v3/voice.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Render voiced pilot in native 720p30
+        run: |
+          set -o pipefail
+          manimgx render visual_v3/scene.py -r 1280x720 --fps 30 --crf 19 2>&1 | tee visual_v3_build/render.log
+          mv visual_v3/VisualPilot.mp4 visual_v3_build/native.mp4
+          python visual_v3/audit.py pilot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-v3-PILOTO
+          path: |
+            visual_v3_build/visual_v3_PILOTO.mp4
+            visual_v3_build/pilot_*.jpg
+            visual_v3_build/report.json
+            visual_v3_build/clock.json
+            visual_v3_build/render.log
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: visual-v3-diagnostics
+          path: visual_v3_build/*.log
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Report result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" = success ]; then state=success; else state=failure; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state="$state" -f context=visual-v3 -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -f description="Visual v3 pilot: $JOB_STATUS"

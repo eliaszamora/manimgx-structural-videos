@@ -1,0 +1,404 @@
+{
+  "10": [
+    [
+      "N_c=\\int_0^a(-q)b\\,dy",
+      "N_c=-qba",
+      "C_c=-N_c=qba"
+    ],
+    [
+      "N_c=\\int_0^a(-q)b\\,dy",
+      "N_c=-qba",
+      "C_c=-N_c=qba",
+      "y_c=\\frac{\\int_0^a y\\,dy}{\\int_0^a dy}=\\frac a2",
+      "z_c=d-\\frac a2"
+    ],
+    [
+      "C_c=qba",
+      "a=\\beta_1c<c",
+      "y_c=a/2",
+      "z_c=d-a/2"
+    ]
+  ],
+  "11": [
+    [
+      "N_{c,\\rm bruto}=-qba",
+      "N_{\\rm ficticio}=-q A_{\\rm int}"
+    ],
+    [
+      "N_{c,\\rm bruto}=-qba",
+      "N_{\\rm ficticio}=-q A_{\\rm int}",
+      "N'_{s,\\rm neto}=A'_sf'_s+qA'_s",
+      "C'_s=-N'_{s,\\rm neto}",
+      "C'_s=A'_s(-f'_s-q)"
+    ],
+    [
+      "N_{c,\\rm bruto}=-qba",
+      "N_{i,\\rm neto}=A_if_i+qA_{i,\\rm int}",
+      "N=-qba+\\sum_i N_{i,\\rm neto}",
+      "N=-qba+\\sum_i(A_if_i+qA_{i,\\rm int})"
+    ]
+  ],
+  "12": [
+    [
+      "u=a-y_i",
+      "-r<u<r"
+    ],
+    [
+      "u=a-y_i",
+      "-r<u<r",
+      "w(z)=2\\sqrt{r^2-z^2}",
+      "A_{\\rm int}=\\int_{-r}^{u}w(z)\\,dz"
+    ],
+    [
+      "A_{\\rm int}=\\int_{-r}^{u}2\\sqrt{r^2-z^2}\\,dz",
+      "A_{\\rm int}=r^2(\\arcsin(u/r)+\\pi/2)",
+      "\\qquad+u\\sqrt{r^2-u^2}",
+      "u\\leq-r:\\ A_{\\rm int}=0",
+      "u\\geq r:\\ A_{\\rm int}=\\pi r^2"
+    ],
+    [
+      "S_{\\rm int}=\\int_{-r}^{u}z\\,w(z)\\,dz",
+      "=\\int_{-r}^{u}2z\\sqrt{r^2-z^2}\\,dz",
+      "=-\\frac{2}{3}(r^2-u^2)^{3/2}",
+      "-r<u<r",
+      "|u|\\geq r:\\ S_{\\rm int}=0"
+    ]
+  ],
+  "13": [
+    [
+      "N=\\sum_i N_i=0",
+      "N=T-C_c-C'_s",
+      "T-C_c-C'_s=0"
+    ],
+    [
+      "T-C_c-C'_s=0",
+      "T=A_sf_s",
+      "C_c=q b\\beta_1c",
+      "C'_s=A'_s(-f'_s-q)",
+      "A_sf_s=q b\\beta_1c+A'_s(-f'_s-q)"
+    ],
+    [
+      "T(c)=A_sf_s(c)",
+      "C_c(c)=qb\\beta_1c",
+      "C'_s(c)=A'_s(-f'_s(c)-q)",
+      "R(c)=T(c)-C_c(c)-C'_s(c)",
+      "R(c)=0"
+    ]
+  ],
+  "14": [
+    [
+      "R(c_L)R(c_R)<0",
+      "c_L=60,\\quad c_R=180\\ \\mathrm{mm}"
+    ],
+    [
+      "R(c_L)R(c_R)<0",
+      "c_m=\\frac{c_L+c_R}{2}",
+      "c_m=\\frac{60+180}{2}=120\\ \\mathrm{mm}"
+    ],
+    [
+      "c_m=\\frac{c_L+c_R}{2}",
+      "\\Delta c_n=\\frac{180-60}{2^n}",
+      "R(c)\\longrightarrow0",
+      "c\\approx119.896\\ \\mathrm{mm}"
+    ]
+  ],
+  "15": [
+    [
+      "z_c=d-a/2",
+      "z_s=d-d'",
+      "z_T=0"
+    ],
+    [
+      "z_c=d-a/2",
+      "z_s=d-d'",
+      "z_T=0",
+      "M_n=C_cz_c+C'_sz_s",
+      "M_n=C_c(d-a/2)+C'_s(d-d')"
+    ],
+    [
+      "M_n=qba(d-a/2)-\\sum_i M_i",
+      "M_i=A_if_i(d-y_i)+qJ_i",
+      "J_i=(d-y_i)A_{i,\\rm int}-S_i"
+    ]
+  ],
+  "16": [
+    [
+      "\\phi M_n\\geq M_u"
+    ],
+    [
+      "\\phi M_n\\geq M_u",
+      "\\varepsilon_t\\leq0.002:\\quad\\phi=0.65"
+    ],
+    [
+      "\\varepsilon_t\\leq0.002:\\quad\\phi=0.65",
+      "0.002<\\varepsilon_t<0.005:",
+      "\\phi=0.65+0.25\\frac{\\varepsilon_t-0.002}{0.003}",
+      "\\varepsilon_t\\geq0.004\\quad\\text{(viga aplicable)}"
+    ],
+    [
+      "\\varepsilon_t\\leq0.002:\\quad\\phi=0.65",
+      "0.002<\\varepsilon_t<0.005:",
+      "\\phi=0.65+0.25\\frac{\\varepsilon_t-0.002}{0.003}",
+      "\\varepsilon_t\\geq0.005:\\quad\\phi=0.90",
+      "\\varepsilon_t\\geq0.004\\quad\\text{(viga aplicable)}"
+    ]
+  ],
+  "17": [
+    [
+      "c=119.896\\ \\mathrm{mm}",
+      "a=\\beta_1c=0.85(119.896)",
+      "a=101.912\\ \\mathrm{mm}"
+    ],
+    [
+      "\\varepsilon_s=0.003(500/119.896-1)",
+      "\\varepsilon_s=+0.009511",
+      "\\varepsilon'_s=0.003(60/119.896-1)",
+      "\\varepsilon'_s=-0.001499"
+    ],
+    [
+      "\\varepsilon_s=+0.009511>0.0021",
+      "f_s=+420\\ \\mathrm{MPa}",
+      "|\\varepsilon'_s|=0.001499<0.0021",
+      "f'_s=200000(-0.00149870)",
+      "f'_s=-299.74\\ \\mathrm{MPa}"
+    ]
+  ],
+  "18": [
+    [
+      "T=A_sf_s",
+      "T=1963.495(420)/1000",
+      "T=824.67\\ \\mathrm{kN}"
+    ],
+    [
+      "C_c=21.25(300)(101.912)/1000",
+      "C_c=649.69\\ \\mathrm{kN}",
+      "C'_s=628.319(299.74-21.25)/1000",
+      "C'_s=174.98\\ \\mathrm{kN}",
+      "T-C_c-C'_s\\approx0"
+    ],
+    [
+      "z_c=500-101.912/2=449.04\\ \\mathrm{mm}",
+      "z_s=500-60=440\\ \\mathrm{mm}",
+      "M_n=C_cz_c+C'_sz_s",
+      "M_n=649.69(0.44904)+174.98(0.44)"
+    ],
+    [
+      "M_n=C_cz_c+C'_sz_s",
+      "M_n=649.69(0.44904)+174.98(0.44)",
+      "M_n=368.73\\ \\mathrm{kN\\,m}",
+      "\\phi=0.90\\quad(\\varepsilon_t=0.009511)",
+      "\\phi M_n=331.86\\ \\mathrm{kN\\,m}"
+    ]
+  ],
+  "19": [
+    [
+      "\\varepsilon_t=0.003(d/c-1)",
+      "c=\\frac{0.003d}{0.003+\\varepsilon_t}",
+      "C_c=q b\\beta_1c",
+      "M_{n1}=C_c(d-a/2)"
+    ],
+    [
+      "M_n=M_{n1}+M_{n2}",
+      "M_{n,\\rm req}=M_u/\\phi",
+      "M_{n2}=M_u/\\phi-M_{n1}"
+    ],
+    [
+      "M_{n2}=C'_s(d-d')",
+      "C'_s=A'_s(-f'_s-q)",
+      "M_{n2}=A'_s(-f'_s-q)(d-d')",
+      "A'_s=\\frac{M_{n2}}{(d-d')(-f'_s-q)}"
+    ],
+    [
+      "T=C_c+C'_s",
+      "A_sf_s=C_c+C'_s",
+      "A_s=\\frac{C_c+C'_s}{f_s}"
+    ]
+  ],
+  "20": [
+    [
+      "M_{n,\\rm req}=450/0.90=500\\ \\mathrm{kN\\,m}",
+      "c=\\frac{0.003(500)}{0.003+0.005}",
+      "c=187.5\\ \\mathrm{mm}",
+      "a=0.85c=159.375\\ \\mathrm{mm}"
+    ],
+    [
+      "C_c=21.25(300)(159.375)/1000",
+      "C_c=1016.016\\ \\mathrm{kN}",
+      "M_{n1}=1016.016(0.4203125)",
+      "M_{n1}=427.044\\ \\mathrm{kN\\,m}",
+      "M_{n2}=500-427.044=72.956\\ \\mathrm{kN\\,m}"
+    ],
+    [
+      "\\varepsilon'_s=0.003(60/187.5-1)",
+      "f'_s=200000(-0.00204)=-408\\ \\mathrm{MPa}",
+      "C'_s=72.956/0.44=165.809\\ \\mathrm{kN}",
+      "A'_s=\\frac{165808.94}{408-21.25}",
+      "A'_s=428.72\\ \\mathrm{mm}^2"
+    ],
+    [
+      "T=C_c+C'_s",
+      "A_s=\\frac{1016015.625+165808.94}{420}",
+      "A_s=2813.87\\ \\mathrm{mm}^2",
+      "A'_s=428.72\\ \\mathrm{mm}^2"
+    ]
+  ],
+  "21": [
+    [
+      "\\varepsilon\\longrightarrow f",
+      "N=0\\longrightarrow M_n"
+    ],
+    [
+      "\\varepsilon\\longrightarrow f",
+      "N=0\\longrightarrow M_n",
+      "\\phi M_n\\geq M_u"
+    ],
+    [
+      "\\varepsilon\\longrightarrow f",
+      "N=0\\longrightarrow M_n",
+      "\\phi M_n\\geq M_u"
+    ]
+  ],
+  "01": [
+    [],
+    [
+      "\\varepsilon_{\\rm sup}<0,\\quad\\varepsilon_{\\rm inf}>0"
+    ],
+    [
+      "\\varepsilon_{\\rm sup}<0,\\quad\\varepsilon_{\\rm inf}>0",
+      "N=\\int_A\\sigma\\,dA=0",
+      "M=\\int_A\\sigma(y)(y-y_0)\\,dA"
+    ]
+  ],
+  "02": [
+    [],
+    [],
+    [
+      "N=0",
+      "\\varepsilon'_s\\lessgtr0"
+    ]
+  ],
+  "03": [
+    [
+      "0<d'<d<h",
+      "b=300,\\quad h=550",
+      "d=500,\\quad d'=60"
+    ],
+    [
+      "A_{\\rm barra}=\\frac{\\pi D^2}{4}",
+      "A_s=\\sum_i A_i"
+    ],
+    [
+      "A_{\\rm barra}=\\frac{\\pi D^2}{4}",
+      "A_s=4\\frac{\\pi(25)^2}{4}",
+      "A_s=1963.50\\ \\mathrm{mm}^2",
+      "A'_s=2\\frac{\\pi(20)^2}{4}",
+      "A'_s=628.32\\ \\mathrm{mm}^2"
+    ]
+  ],
+  "04": [
+    [],
+    [
+      "\\varepsilon(c)=0",
+      "\\varepsilon(y)=\\kappa(y-c)"
+    ],
+    [
+      "\\varepsilon(c)=0",
+      "\\varepsilon(y)=\\kappa(y-c)",
+      "\\varepsilon(0)=-\\kappa c",
+      "-0.003=-\\kappa c"
+    ],
+    [
+      "\\varepsilon(c)=0",
+      "\\varepsilon(y)=\\kappa(y-c)",
+      "\\varepsilon(0)=-\\kappa c",
+      "-0.003=-\\kappa c",
+      "\\kappa=\\frac{0.003}{c}"
+    ]
+  ],
+  "05": [
+    [
+      "\\kappa=\\frac{0.003}{c}",
+      "\\frac{\\varepsilon_s}{d-c}=\\frac{0.003}{c}"
+    ],
+    [
+      "\\kappa=\\frac{0.003}{c}",
+      "\\frac{\\varepsilon_s}{d-c}=\\frac{0.003}{c}",
+      "\\varepsilon_s=\\frac{0.003}{c}(d-c)"
+    ],
+    [
+      "\\kappa=\\frac{0.003}{c}",
+      "\\frac{\\varepsilon_s}{d-c}=\\frac{0.003}{c}",
+      "\\varepsilon_s=\\frac{0.003}{c}(d-c)",
+      "\\varepsilon_s=0.003\\left(\\frac{d}{c}-1\\right)"
+    ]
+  ],
+  "06": [
+    [
+      "\\varepsilon'_s=\\kappa(d'-c)",
+      "\\kappa=\\frac{0.003}{c}"
+    ],
+    [
+      "\\varepsilon'_s=\\kappa(d'-c)",
+      "\\kappa=\\frac{0.003}{c}",
+      "\\varepsilon'_s=0.003\\frac{d'-c}{c}"
+    ],
+    [
+      "\\varepsilon'_s=\\kappa(d'-c)",
+      "\\kappa=\\frac{0.003}{c}",
+      "\\varepsilon'_s=0.003\\frac{d'-c}{c}",
+      "\\varepsilon'_s=-0.003\\left(1-\\frac{d'}{c}\\right)"
+    ]
+  ],
+  "07": [
+    [
+      "f_i=E_s\\varepsilon_i",
+      "|f_i|\\leq f_y",
+      "\\varepsilon_y=f_y/E_s"
+    ],
+    [
+      "f_i=E_s\\varepsilon_i",
+      "|f_i|\\leq f_y",
+      "\\varepsilon_y=f_y/E_s",
+      "\\varepsilon_y=\\frac{420}{200000}",
+      "\\varepsilon_y=0.0021"
+    ],
+    [
+      "f_i=\\max(-f_y,\\min(f_y,E_s\\varepsilon_i))",
+      "\\varepsilon_i\\leq-\\varepsilon_y:\\quad f_i=-f_y",
+      "|\\varepsilon_i|<\\varepsilon_y:\\quad f_i=E_s\\varepsilon_i",
+      "\\varepsilon_i\\geq\\varepsilon_y:\\quad f_i=f_y"
+    ]
+  ],
+  "08": [
+    [
+      "\\varepsilon'_s\\leq-\\varepsilon_y",
+      "-0.003(1-d'/c)\\leq-\\varepsilon_y",
+      "0.003(1-d'/c)\\geq\\varepsilon_y"
+    ],
+    [
+      "0.003(1-d'/c)\\geq\\varepsilon_y",
+      "1-\\frac{d'}{c}\\geq\\frac{\\varepsilon_y}{0.003}",
+      "\\frac{d'}{c}\\leq 1-\\frac{\\varepsilon_y}{0.003}",
+      "c\\geq\\frac{d'}{1-\\varepsilon_y/0.003}"
+    ],
+    [
+      "c\\geq\\frac{d'}{1-\\varepsilon_y/0.003}",
+      "c_y'=\\frac{60}{1-0.0021/0.003}",
+      "c_y'=200\\ \\mathrm{mm}"
+    ]
+  ],
+  "09": [
+    [],
+    [
+      "q=0.85f'_c",
+      "a=\\beta_1c"
+    ],
+    [
+      "q=0.85f'_c",
+      "a=\\beta_1c",
+      "\\beta_1=0.85\\quad(f'_c\\leq28\\ \\mathrm{MPa})",
+      "\\beta_1=\\max(0.65,0.85-0.05\\frac{f'_c-28}{7})",
+      "\\qquad(f'_c>28\\ \\mathrm{MPa})"
+    ]
+  ]
+}

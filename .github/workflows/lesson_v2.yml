@@ -1,11 +1,6 @@
 name: Lección V2 ManimGX + Alex natural (gratis)
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "lesson_v2/**"
-      - ".github/workflows/lesson_v2.yml"
 permissions:
   contents: read
 jobs:

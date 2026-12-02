@@ -34,8 +34,9 @@ class Box:
 
 # Composition changes with teaching purpose; all boxes exclude title and footer.
 TEMPLATES={
-    'deduction': {'visual':Box(-3.65,.05,6.0,4.75),'equations':Box(3.25,.05,6.0,4.75)},
+    'deduction': {'visual':Box(-3.3,.05,6.7,4.75),'equations':Box(3.45,.05,5.9,4.75)},
     'dynamic': {'visual':Box(-3.90,.45,5.55,3.9),'plot':Box(2.98,.45,6.75,3.9),'equations':Box(0,-2.30,12.8,1.10)},
+    'phi': {'visual':Box(-3.10,.05,7.0,4.75),'equations':Box(3.53,.05,5.65,4.75)},
     'related': {'visual':Box(0,.55,12.8,3.75),'equations':Box(0,-2.12,12.8,1.38)},
     'comparison': {'left':Box(-3.4,.0,6.2,4.8),'right':Box(3.4,.0,6.2,4.8)},
     'conceptual': {'visual':Box(0,.3,12.8,4.1),'equations':Box(0,-2.3,12.8,.95)},
@@ -52,17 +53,17 @@ def chrome(section,title,footer):
     return group(text(section,0,3.66,21,MUT),Box(0,3.13,13.1,.64).fit(text(title,size=34)),
                  line(-6.55,2.65,6.55,2.65),line(-6.55,-3.02,6.55,-3.02),
                  Box(0,-3.42,13.0,.58).fit(text(footer,size=23,color=MUT)))
-def board_rows(eqs,box,columns=1):
+def board_rows(eqs,box,columns=1,slots=None,colors=None):
     """Stable rows, no oversized single line. Each equation has its own bounded cell.
     Rows can be split into two columns for wider, shorter numeric compositions.
     """
     from math import ceil
-    n=ceil(len(eqs)/columns); rows=[]
+    n=ceil((slots or len(eqs))/columns); rows=[]
     row_h=min(.87,box.h/max(n,1))
     for i,s in enumerate(eqs):
         col=i//n; j=i%n; cw=box.w/columns
         cell=Box(box.x-box.w/2+cw*(col+.5),box.y+box.h/2-row_h*(j+.5),cw-.16,row_h-.11)
-        f=math(s,size=39,color=GOLD if i==len(eqs)-1 else WHITE)
+        f=math(s,size=39,color=colors[i] if colors else (GOLD if i==len(eqs)-1 else WHITE))
         cell.fit(f,minimum=.46)
         # Align at left within each column, keeping consistent row baselines.
         f.move_to([cell.x-cell.w/2+f.width/2,cell.y,0])

@@ -1,5 +1,5 @@
 """Produce visual evidence at full review resolution and mobile scale."""
-import json,subprocess,sys
+import json,subprocess,sys,re
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageStat
 out=Path('visual_v3_build');mode=sys.argv[1]
@@ -49,6 +49,20 @@ elif mode=='pilot':
         for j,d in enumerate(ch):
             paths.append(frame(p,t+d*.75,f'pilot_{i+1:02d}_{j+1:02d}.jpg'));t+=d
     sheet(paths,'pilot_contact.jpg')
+    log=(out/'render.log').read_text()
+    warnings=re.findall(r'layout:\s*(\d+)\s+problems?',log)
+    pace=re.findall(r'PACE chapter=(\d+) beat=(\d+) animation=([\d.]+)s read_hold=([\d.]+)s',log)
+    assert len(pace)==beats,(len(pace),beats)
+    assert min(float(p[3]) for p in pace)>=2.74
+    motion=[];t=0.
+    for i,ch in enumerate(clock):
+        for j,d in enumerate(ch):
+            # Two earlier samples per beat, in addition to the final composition.
+            for f in (.25,.5):
+                motion.append(frame(p,t+d*f,f'motion_{i+1:02d}_{j+1:02d}_{int(f*100):02d}.jpg'))
+            t+=d
+    sheet(motion,'motion_contact.jpg')
+    (out/'pacing_report.json').write_text(json.dumps({'layout_warning_count':int(warnings[-1]) if warnings else None,'timings':[{'chapter':int(x[0]),'beat':int(x[1]),'animation_seconds':float(x[2]),'final_hold_seconds':float(x[3])} for x in pace]},indent=2))
     (out/'report.json').write_text(json.dumps({'status':'CANDIDATE_REQUIRES_VISUAL_AND_AUDIO_REVIEW','duration':dur,'resolution':[1280,720],'fps':30,'beats':beats,'video':{'codec':v['codec_name'],'duration':v['duration']},'audio':{'codec':a['codec_name'],'duration':a['duration']},'frames':[p.name for p in paths]},indent=2))
     print(f'Pilot: {dur:.2f}s, {beats} representative frames, 720p30')
 else:raise ValueError(mode)

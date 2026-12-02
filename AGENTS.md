@@ -28,3 +28,11 @@ Las skills son guías para el agente: no son plugins de renderizado. Integrar su
 - Conservar lecciones anteriores; usar directorios y workflows independientes.
 - Para secciones de hormigón armado, sustituir la comparación FEM de vigas por verificación independiente de compatibilidad, equilibrio axial, momentos y casos de fluencia. Validar también el primer momento del segmento circular si se descuenta hormigón parcialmente interceptado.
 - El reloj audiovisual debe proceder de cada fragmento de voz real. Inspeccionar cada capítulo y todos los fotogramas representativos; 1080p60 es objetivo de render nativo, no de reescalado. Un artefacto CI es candidato, no versión aprobada, hasta revisión audiovisual humana.
+
+## Memoria de calidad acumulativa (obligatoria)
+Antes de diseñar cualquier video leer `qa/VISUAL_FINDINGS.md`. Registrar cada defecto nuevo con ID estable, versión, timestamp, evidencia y estado; conservar historial y añadir prueba de regresión cuando sea viable. No declarar cerrado un hallazgo sin revisar evidencia posterior. 
+- Un estado matemático alimenta simultáneamente figura, valores, residual y ecuación. Retirar números obsoletos antes de mover el modelo; evitar interpolar texto numérico entre estados discretos.
+- Figuras: datum, signos, cotas, ejes y unidades; fuerzas y brazos fieles a escala, colores semánticos y pares equivalentes explícitos. No confundir la deformación con la tensión.
+- Composición por propósito; no agrandar ecuaciones para ocupar vacío. Verificar a 390 px, muestrear transiciones y estados estables.
+- Ritmo: pasos físicos distinguibles, lectura final >=2.75 s como piso, ampliar según complejidad. Voz natural sin recorte. Usar fragmentos por decisión; no afirmar sincronización palabra a palabra sin evidencia.
+- Cero warnings automáticos no demuestra aprobación visual ni auditiva. Guardar hallazgos incluso si CI falla. No publicar candidato como versión final.

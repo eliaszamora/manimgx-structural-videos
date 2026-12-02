@@ -116,7 +116,7 @@ def related(p,arms=False,focus=''):
         items.append(text(s,x,2.12,27,GOLD if active else MUT))
     return group(*items)
 
-def residual_plot(c,lo,hi):
+def residual_plot(c,lo,hi,part='all'):
     X=lambda v:-2.65+(v-75)/125*5.3
     Y=lambda v:-.12+v/1000/800*1.45
     items=[]
@@ -125,9 +125,12 @@ def residual_plot(c,lo,hi):
     for v in (75,100,125,150,175,200):
         xx=X(v);items.extend([line(xx,-1.42,xx,1.30,GRID,1),text(str(v),xx,-1.67,24,MUT)])
     items.extend([line(-2.65,-1.42,-2.65,1.30,MUT,2),line(-2.65,Y(0),2.65,Y(0),MUT,2),
-                  text('R(c) [kN]',-2.1,1.60,23,MUT),text(f'Intervalo: [{lo:.2f}; {hi:.2f}] mm',.0,2.00,24,GOLD),text('c [mm]',2.08,-2.02,24,MUT)])
+                  text('R(c) [kN]',-2.1,1.60,23,MUT),text('c [mm]',2.08,-2.02,24,MUT)])
     points=[(X(v),Y(response(v).R)) for v in range(75,201)]
     items.extend(line(x,y,X2,Y2,TEAL,2.5) for (x,y),(X2,Y2) in zip(points,points[1:]))
+    if part=='base':return group(*items)
+    if part=='state':items=[]
+    items.append(text(f'Intervalo: [{lo:.3f}; {hi:.3f}] mm',.0,2.00,23,GOLD))
     for v in (lo,hi):
         items.extend([line(X(v),Y(0),X(v),Y(response(v).R),GOLD,2),dot(X(v),Y(response(v).R),GOLD,.065)])
     items.extend([line(X(lo),-1.27,X(hi),-1.27,GOLD,5),
@@ -190,3 +193,11 @@ def phi_plot(et):
                   text('Transición',X(.0035),2.03,21,GOLD),
                   text('Tracción',X(.006),2.03,21,BLUE)])
     return group(*items)
+
+def phi_panel(et):
+    p=response(119.8961910183)
+    # Hold Mn constant explicitly to isolate the factor, not recompute the section.
+    plot=phi_plot(et).scale(.86).move_to([0,.36,0])
+    return group(plot,
+                 text('Comparación con Mₙ fijo = 368.73 kN·m',0,-1.88,24,MUT),
+                 math(fr'\phi={phi(et):.3f}\quad\phi M_n={phi(et)*p.M/1e6:.2f}\ \mathrm{{kN\,m}}',0,-2.25,32,GOLD))

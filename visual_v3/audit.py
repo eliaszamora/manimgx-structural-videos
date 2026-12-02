@@ -1,0 +1,45 @@
+"""Produce visual evidence at full review resolution and mobile scale."""
+import json,subprocess,sys
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageStat
+out=Path('visual_v3_build');mode=sys.argv[1]
+story=json.loads(Path('visual_v3/pilot_story.json').read_text())
+def run(*args):subprocess.run([str(x) for x in args],check=True)
+def info(p):return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)],text=True))
+def frame(p,t,name):
+    dest=out/name
+    run('ffmpeg','-v','error','-y','-ss',f'{t:.4f}','-i',p,'-frames:v','1',dest)
+    with Image.open(dest) as im:
+        assert im.size==(1280,720)
+        assert ImageStat.Stat(im.convert('L')).stddev[0]>3
+    return dest
+def sheet(paths,name):
+    w,h=390,219; result=Image.new('RGB',(3*400,((len(paths)+2)//3)*250),'#101925');draw=ImageDraw.Draw(result)
+    for i,p in enumerate(paths):
+        x=(i%3)*400+5;y=(i//3)*250+5
+        with Image.open(p) as im:result.paste(im.resize((w,h)),(x,y))
+        draw.text((x,y+h+5),p.stem,fill='white')
+    result.save(out/name,quality=92)
+beats=sum(len(ch['beats']) for ch in story)
+if mode=='preview':
+    p=out/'preview.mp4';d=float(info(p)['format']['duration']);assert abs(d-beats)<.2,(d,beats)
+    paths=[frame(p,i+.5,f'preview_{i+1:02d}.jpg') for i in range(beats)]
+    sheet(paths,'preview_contact.jpg')
+elif mode=='pilot':
+    clock=json.loads((out/'clock.json').read_text())
+    dur=sum(map(sum,clock));native=out/'native.mp4'
+    raw=info(native);assert abs(float(raw['format']['duration'])-dur)<2.
+    p=out/'visual_v3_PILOTO.mp4'
+    run('ffmpeg','-v','error','-y','-i',native,'-i',out/'voice.wav','-vf','tpad=stop_mode=clone:stop_duration=2,format=yuv420p','-map','0:v:0','-map','1:a:0','-c:v','libx264','-preset','veryfast','-crf','19','-r','30','-c:a','aac','-b:a','192k','-ar','48000','-af','highpass=f=65,loudnorm=I=-18:TP=-2:LRA=9','-t',f'{dur:.6f}','-movflags','+faststart',p)
+    data=info(p);v=next(s for s in data['streams'] if s['codec_type']=='video');a=next(s for s in data['streams'] if s['codec_type']=='audio')
+    assert (v['width'],v['height'])==(1280,720)
+    assert v['r_frame_rate']=='30/1'
+    assert all(abs(float(s['duration'])-dur)<.3 for s in (v,a))
+    paths=[];t=0.
+    for i,ch in enumerate(clock):
+        for j,d in enumerate(ch):
+            paths.append(frame(p,t+d*.75,f'pilot_{i+1:02d}_{j+1:02d}.jpg'));t+=d
+    sheet(paths,'pilot_contact.jpg')
+    (out/'report.json').write_text(json.dumps({'status':'CANDIDATE_REQUIRES_VISUAL_AND_AUDIO_REVIEW','duration':dur,'resolution':[1280,720],'fps':30,'beats':beats,'video':{'codec':v['codec_name'],'duration':v['duration']},'audio':{'codec':a['codec_name'],'duration':a['duration']},'frames':[p.name for p in paths]},indent=2))
+    print(f'Pilot: {dur:.2f}s, {beats} representative frames, 720p30')
+else:raise ValueError(mode)

@@ -47,6 +47,7 @@ jobs:
           path: |
             visual_v3_build/preview_*.jpg
             visual_v3_build/preview.log
+            visual_v3_build/preview_check.json
           if-no-files-found: error
           retention-days: 14
       - uses: actions/setup-python@v5
@@ -85,7 +86,12 @@ jobs:
         if: failure()
         with:
           name: visual-v3-diagnostics
-          path: visual_v3_build/*.log
+          path: |
+            visual_v3_build/*.log
+            visual_v3_build/preview*.jpg
+            visual_v3_build/preview_check.json
+            visual_v3_build/preview.mp4
+            visual_v3/VisualPilot.storyboard*.png
           if-no-files-found: ignore
           retention-days: 7
       - name: Report result

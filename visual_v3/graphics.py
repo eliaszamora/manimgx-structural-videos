@@ -103,7 +103,7 @@ def compatibility(p):
         math(r'-0.003',X(0)-.04,top+.31,39,RED),
         math(r'\varepsilon',sx+.55,top+.12,41,MUT),
         math(r"\varepsilon'_s",sx+.46,Y(S.dp)-.04,37,RED),
-        math(r'\varepsilon_s',X(S.d)+.38,Y(S.d)-.18,37,BLUE)])
+        math(r'\varepsilon_s',X(S.d)+.74,Y(S.d)+.12,37,BLUE)])
     # The slope triangle lives OUTSIDE the filled strain region. Its hypotenuse
     # is on the actual strain line; no label is placed inside a shaded polygon.
     d1,d2=245.,420.
@@ -155,7 +155,7 @@ def residual_plot(c,lo,hi,part='all'):
 def state_panel(p,lo,hi,part='all'):
     """Stable geometry and legend, numerical labels, and morphable geometry.
     No numeric glyphs are interpolated during bisection."""
-    top=1.30; h=2.0; x=-1.50; sx=.60; sc=60
+    top=1.45; h=1.65; x=-1.50; sx=.60; sc=60
     w=h*S.b/S.h; Y=lambda d:top-h*d/S.h
     X=lambda d:sx+sc*S.ecu*(d/p.c-1)
     left=-2.18; maxlen=3.7; ref=1600000.
@@ -164,7 +164,7 @@ def state_panel(p,lo,hi,part='all'):
         return m.Rectangle(width=max(w,.001),height=.19,stroke_color=col,stroke_width=0,fill_color=col,fill_opacity=.9).move_to([x+w/2,y,0])
     base=[m.Rectangle(width=w,height=h,stroke_color=MUT,stroke_width=2,fill_color=GRID,fill_opacity=.25).move_to([x,top-h/2,0]),
           line(sx,top+.12,sx,Y(S.h)-.10,MUT,2),
-          text('Tracción',-1.55,-2.22,24,BLUE),text('Hormigón',-.10,-2.22,24,RED),text('Acero sup.',1.52,-2.22,24,GOLD)]
+          text('Tracción',-1.67,-2.22,23,BLUE),text('Hormigón',-.06,-2.22,23,RED),text('Acero sup.',1.70,-2.22,23,GOLD)]
     for dx in (-.36,-.12,.12,.36):base.append(dot(x+dx*w,Y(S.d),BLUE,h*S.diameter/(2*S.h)))
     for dx in (-.28,.28):base.append(dot(x+dx*w,Y(S.dp),RED,h*S.diameter_p/(2*S.h)))
     bh=h*p.a/S.h
@@ -175,11 +175,11 @@ def state_panel(p,lo,hi,part='all'):
           line(X(0),top,X(S.h),Y(S.h),WHITE,3),
           line(sx,Y(S.dp),X(S.dp),Y(S.dp),RED,3),
           line(sx,Y(S.d),X(S.d),Y(S.d),BLUE,3),
-          bar(left,-1.04,T,BLUE),bar(left,-1.60,Cc,RED),bar(left+Cc,-1.60,Cs,GOLD)]
+          bar(left,-.80,T,BLUE),bar(left,-1.45,Cc,RED),bar(left+Cc,-1.45,Cs,GOLD)]
     labels=[text(f'c = {p.c:.3f} mm',-1.20,1.98,29,GOLD),
-            text(f'T = {p.T/1000:.1f} kN',-.15,-.80,25,BLUE),
-            text(f'C = {(p.Cc+p.Cs)/1000:.1f} kN',-.15,-1.36,25,RED),
-            text(f'R = {residual_label(p.R/1000)} kN',0,-1.93,28,TEAL)]
+            text(f'T = {p.T/1000:.1f} kN',-.15,-.48,25,BLUE),
+            text(f'C = {(p.Cc+p.Cs)/1000:.1f} kN',-.15,-1.12,25,RED),
+            text(f'R = {residual_label(p.R/1000)} kN',0,-1.83,27,TEAL)]
     return group(*(base if part=='base' else geom if part=='geometry' else labels if part=='labels' else base+geom+labels))
 
 def pair_diagram(p,focus):

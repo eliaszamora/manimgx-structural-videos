@@ -35,7 +35,8 @@ def bisection_beats():
         sign='positivo' if r>0 else 'negativo'
         beats.append(beat(c,lo,hi,'midpoint',f'Iteración {i}. Calculamos el punto medio del intervalo y evaluamos las fuerzas. El residual es {sign}.',i))
         newlo,newhi=(c,hi) if r>0 else (lo,c)
-        beats.append(beat(c,newlo,newhi,'update',f'Reemplazamos el extremo {side} por el punto medio, porque sus residuos tienen el mismo signo. El intervalo se reduce a la mitad.',i))
+        message=(f'Reemplazamos el extremo {side} por el punto medio: ambos residuos tienen el mismo signo. El intervalo se reduce a la mitad.' if i==1 else f'Residual {sign}. Actualizamos el extremo {side} y reducimos el intervalo.')
+        beats.append(beat(c,newlo,newhi,'update',message,i))
     lo,hi,c,r=history[-1]
     lo,hi=(c,hi) if r>0 else (lo,c)
     # Distinguish converged bracket from the independently evaluated root.
@@ -70,5 +71,8 @@ def verify_states():
     p=response(bs[-1]['c'])
     assert abs(p.T-p.Cc-p.Cs)<1e-6
     assert abs(p.M-(p.Cc*p.zc+p.Cs*p.zs))<1e-5
+    assert round(p.Cc*p.zc/1e6,2)==291.74
+    assert round(p.Cs*p.zs/1e6,2)==76.99
+    assert round(p.M/1e6,2)==368.73
     print('PASS VQ-008/010: bracket, midpoint, residual, state sequence and equivalent couples')
 if __name__=='__main__':verify_states()

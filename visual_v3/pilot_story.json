@@ -17,6 +17,7 @@
         "n": "Al evaluar la recta en la fibra superior obtenemos menos cero coma cero cero tres igual a menos curvatura por ce. Despejando obtenemos la curvatura.",
         "c": 119.896,
         "eq": [
+          "\\varepsilon(c)=0",
           "\\varepsilon(y)=\\kappa(y-c)",
           "\\varepsilon(0)=-\\kappa c",
           "-0.003=-\\kappa c",

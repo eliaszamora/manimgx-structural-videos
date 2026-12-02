@@ -49,7 +49,7 @@ def preflight():
     verify();validate_templates()
     for ch in STORY:
         for i,b in enumerate(ch['beats']):
-            assert 1<=len(b['eq'])<=4
+            assert 1<=len(b['eq'])<=(5 if ch['kind']=='deduction' else 4)
             panels(ch,b);equations(ch,b)
             if i:
                 for sample in stages(ch,ch['beats'][i-1],b,i):
@@ -90,8 +90,8 @@ class VisualPilot(m.Scene):
                 targets=equations(ch,b)
                 # Preserve equal-prefix equations only if the row layout is unchanged.
                 keep=0
-                if len(previous)==len(b['eq']):
-                    while keep<len(previous) and previous[keep]==b['eq'][keep] and keep!=len(previous)-1:
+                if len(previous)==len(b['eq']) or ch['kind'] in ('deduction','phi'):
+                    while keep<min(len(previous),len(b['eq'])) and previous[keep]==b['eq'][keep] and keep!=len(previous)-1 and keep!=len(b['eq'])-1:
                         keep+=1
                 if shown[keep:]:
                     self.play(*[m.FadeOut(o) for o in shown[keep:]],run_time=.24);spent+=.24

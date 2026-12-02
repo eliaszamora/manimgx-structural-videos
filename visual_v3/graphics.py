@@ -5,7 +5,7 @@ from math import pi
 
 def dimension(x,y1,y2,label,side=1):
     return group(line(x,y1,x,y2,MUT),line(x-.09,y1,x+.09,y1,MUT),line(x-.09,y2,x+.09,y2,MUT),
-                 math(label,x+side*.35,(y1+y2)/2,34,MUT))
+                 math(label,x+side*.38,(y1+y2)/2,39 if label=='a' else 34,MUT))
 
 def section_diagram(p,x=0,top=1.4,h=2.8,block=True,dimensions=False):
     Y=lambda d:top-h*d/S.h
@@ -40,7 +40,7 @@ def whitney_diagram(p,x=0,top=1.4,h=2.8,width=.85):
     ya=top-h*p.a/S.h
     return group(line(x,top+.10,x,top-h-.10,MUT,2),
                  polygon([(x,top),(x-width,top),(x-width,ya),(x,ya)],RED,.32),
-                 math(r'-0.85f_c^\prime',x-width/2-.12,top+.36,31,RED),
+                 math(r'-0.85f_c^\prime',x-width/2-.12,top+.29,31,RED),
                  dimension(x+.23,top,ya,'a'))
 
 def force_diagram(p,x=0,top=1.4,h=2.8,scale=.0000011,arms=False):
@@ -54,13 +54,13 @@ def force_diagram(p,x=0,top=1.4,h=2.8,scale=.0000011,arms=False):
         arrow(x-.20,yc,x-.20-scale*p.Cc,yc,RED),
         arrow(x+.70,ys,x+.70-scale*p.Cs,ys,GOLD),
         arrow(x,yt,x+scale*p.T,yt,BLUE),
-        line(x-.20-scale*p.Cc,yc,x-.90,yc+.43,RED,1.5),
-        math(r'C_c',x-1.08,yc+.62,34,RED),
+        line(x-.20-scale*p.Cc,yc,x-1.16,yc+.30,RED,1.5),
+        math(r'C_c',x-1.16,yc+.62,34,RED),
         line(x+.70-scale*p.Cs,ys,x+.64,ys-.40,GOLD,1.5),
         math(r"C'_s",x+.64,ys-.78,34,GOLD),
         math('T',x+scale*p.T/2,yt-.34,34,BLUE)]
     if arms:
-        items.extend([dimension(x+1.15,yc,yt,'z_c'),dimension(x+1.77,ys,yt,'z_s')])
+        items.extend([dimension(x+1.44,yc,yt,'z_c'),dimension(x+2.06,ys,yt,'z_s')])
     return group(*items)
 
 def compatibility(p):
@@ -73,17 +73,17 @@ def compatibility(p):
     return group(*items)
 
 def related(p,arms=False):
-    top=1.13; h=2.45
-    xs=(-5.10,-2.50,.25,3.65)
+    top=1.02; h=2.80
+    xs=(-5.25,-2.58,.45,3.60)
     items=[section_diagram(p,xs[0],top,h,True,False),
            strain_diagram(p,xs[1],top,h,85),
            whitney_diagram(p,xs[2],top,h,.85),
-           force_diagram(p,xs[3],top,h,.0000010,arms)]
+           force_diagram(p,xs[3],top,h,.00000145,arms)]
     # The common datum extends through the section and strain diagram only.
     yy=top-h*p.c/S.h
     items.append(line(-5.95,yy,-1.35,yy,GOLD,1.5))
-    for x,s in zip(xs,('Sección','Deformaciones','Bloque de Whitney','Resultantes')):
-        items.append(text(s,x,1.79,26,MUT))
+    for x,s in zip(xs,('Sección','Deformación','Whitney','Resultantes')):
+        items.append(text(s,x,1.93,27,MUT))
     return group(*items)
 
 def residual_plot(c,lo,hi):
@@ -108,7 +108,7 @@ def state_panel(p,lo,hi):
     # Fixed physical scale throughout the sweep; no per-frame rescaling.
     top=1.3;h=2.55
     return group(section_diagram(p,-1.55,top,h,True),strain_diagram(p,.4,top,h,65),
-                 text(f'c = {p.c:.3f} mm',0,1.86,30,GOLD),
+                 text(f'c = {p.c:.3f} mm',-1.52,2.10,27,GOLD),
                  text(f'T = {p.T/1000:.1f} kN',-1.25,-1.73,23,BLUE),
                  text(f'C = {(p.Cc+p.Cs)/1000:.1f} kN',1.10,-1.73,23,RED),
                  text(f'R = {p.R/1000:+.2f} kN',0,-2.13,28,TEAL))
@@ -129,7 +129,7 @@ def phi_plot(et):
                   line(X(.005),Y(.9),X(.007),Y(.9),TEAL,4),
                   line(X(.004),-1.25,X(.004),1.50,GOLD,2),
                   dot(X(et),Y(phi(et)),GOLD,.10),
-                  text('mínimo 0.004',X(.004),1.75,20,GOLD),
+                  text('mín. 0.004',X(.004),1.75,21,GOLD),
                   text('Compresión',X(.001),2.03,21,RED),
                   text('Transición',X(.0035),2.03,21,GOLD),
                   text('Tracción',X(.006),2.03,21,BLUE)])

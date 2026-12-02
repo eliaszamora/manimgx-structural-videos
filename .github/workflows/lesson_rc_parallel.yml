@@ -64,6 +64,7 @@ jobs:
           python -m py_compile lesson_rc/*.py
           python lesson_rc/model.py
           python lesson_rc/check.py
+          python lesson_rc/check_derivations.py
           python -m unittest discover -s qa -p 'test_*.py'
   render:
     needs: [start, engineering]
@@ -89,7 +90,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: rc_cache
-          key: rc-parallel-v1-${{ runner.os }}-${{ matrix.shard }}-${{ needs.start.outputs.quality }}-${{ hashFiles('lesson_rc/scene.py','lesson_rc/model.py','lesson_rc/story.json','lesson_rc/parallel_*.py') }}
+          key: rc-parallel-v1-${{ runner.os }}-${{ matrix.shard }}-${{ needs.start.outputs.quality }}-${{ hashFiles('lesson_rc/scene.py','lesson_rc/model.py','lesson_rc/story.json','lesson_rc/derivations.json','lesson_rc/parallel_*.py') }}
           restore-keys: |
             rc-parallel-v1-${{ runner.os }}-${{ matrix.shard }}-${{ needs.start.outputs.quality }}-
       - name: Restore Kokoro model downloads

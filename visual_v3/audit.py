@@ -6,12 +6,14 @@ out=Path('visual_v3_build');mode=sys.argv[1]
 story=json.loads(Path('visual_v3/pilot_story.json').read_text())
 def run(*args):subprocess.run([str(x) for x in args],check=True)
 def info(p):return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)],text=True))
-def frame(p,t,name):
+def frame(p,t,name,strict=True):
     dest=out/name
     run('ffmpeg','-v','error','-y','-ss',f'{t:.4f}','-i',p,'-frames:v','1',dest)
     with Image.open(dest) as im:
         assert im.size==(1280,720)
-        assert ImageStat.Stat(im.convert('L')).stddev[0]>3
+        sd=ImageStat.Stat(im.convert('L')).stddev[0]
+        print(f'{name} t={t:.4f}s contrast={sd:.3f}',flush=True)
+        if strict:assert sd>3,(name,t,sd)
     return dest
 def sheet(paths,name):
     w,h=390,219; result=Image.new('RGB',(3*400,((len(paths)+2)//3)*250),'#101925');draw=ImageDraw.Draw(result)
@@ -23,8 +25,15 @@ def sheet(paths,name):
 beats=sum(len(ch['beats']) for ch in story)
 if mode=='preview':
     p=out/'preview.mp4';d=float(info(p)['format']['duration']);assert abs(d-beats)<.2,(d,beats)
-    paths=[frame(p,i+.5,f'preview_{i+1:02d}.jpg') for i in range(beats)]
+    paths=[frame(p,i+.5,f'preview_{i+1:02d}.jpg',strict=False) for i in range(beats)]
     sheet(paths,'preview_contact.jpg')
+    invalid=[]
+    for path in paths:
+        with Image.open(path) as im:
+            sd=ImageStat.Stat(im.convert('L')).stddev[0]
+            if sd<=3:invalid.append((path.name,sd))
+    (out/'preview_check.json').write_text(json.dumps({'frames':len(paths),'low_contrast':invalid},indent=2))
+    assert not invalid,invalid
 elif mode=='pilot':
     clock=json.loads((out/'clock.json').read_text())
     dur=sum(map(sum,clock));native=out/'native.mp4'

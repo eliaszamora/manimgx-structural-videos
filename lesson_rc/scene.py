@@ -1,12 +1,13 @@
 """ManimGX auténtico; reloj por fragmento, geometría persistente y fórmulas animadas."""
-import json,sys,math
+import json,sys,math,os
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parent))
 from model import state,solve,BETA
 import manimgx as m
 B=Path(__file__).parent
 STORY=json.loads((B/'story.json').read_text())
-CLOCK=json.loads(Path('build_rc/clock.json').read_text())
+CLOCK=json.loads(Path(os.environ.get('RC_CLOCK','build_rc/clock.json')).read_text())
+SELECT=os.environ.get('RC_CHAPTER','')
 BG='#081321'; WHITE='#F3F7FE'; MUT='#9FB4CB'; GRID='#31465E'; TEAL='#4FE5C6'; RED='#FF9C84'; BLUE='#79B5FF'; GOLD='#FFD58D'
 def text(s,x,y,size=25,color=WHITE):
     return m.Text(s,font_size=size,font='Noto Sans',color=color).move_to([x,y,0])
@@ -128,6 +129,7 @@ class DobleArmada(m.Scene):
         self.add(text('HORMIGÓN ARMADO  /  FLEXIÓN NOMINAL',0,3.72,20,MUT),line(-6.4,2.65,6.4,2.65,GRID,2),
                  line(-6.4,-2.7,6.4,-2.7,GRID,2),text('Tracción (+)   ·   Compresión (−)   ·   ACI 318-08',0,-3.15,23,MUT))
         for i,(ident,heading,kind,steps) in enumerate(STORY):
+            if SELECT and ident != SELECT: continue
             head=text(f'{ident} / {len(STORY)}   {heading}',0,3.15,32)
             v=visual(kind,0,ident)
             self.play(m.FadeIn(head),m.Create(v),run_time=1.35)

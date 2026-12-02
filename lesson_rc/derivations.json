@@ -97,7 +97,7 @@
     ],
     [
       "c_m=\\frac{c_L+c_R}{2}",
-      "\\Delta c_n=\\frac{180-60}{2^n}",
+      "\\Delta c_n=\\frac{120\\ \\mathrm{mm}}{2^n}",
       "R(c)\\longrightarrow0",
       "c\\approx119.896\\ \\mathrm{mm}"
     ]
@@ -274,7 +274,7 @@
     [],
     [
       "N=0",
-      "\\varepsilon'_s\\lessgtr0"
+      "\\varepsilon'_s<0,\\ =0,\\ \\mathrm{o}\\ >0"
     ]
   ],
   "03": [
@@ -351,13 +351,13 @@
   ],
   "07": [
     [
-      "f_i=E_s\\varepsilon_i",
-      "|f_i|\\leq f_y",
+      "f_i=E_s\\varepsilon_i\\quad(|\\varepsilon_i|\\leq\\varepsilon_y)",
+      "f_i=\\pm f_y\\quad(|\\varepsilon_i|\\geq\\varepsilon_y)",
       "\\varepsilon_y=f_y/E_s"
     ],
     [
-      "f_i=E_s\\varepsilon_i",
-      "|f_i|\\leq f_y",
+      "f_i=E_s\\varepsilon_i\\quad(|\\varepsilon_i|\\leq\\varepsilon_y)",
+      "f_i=\\pm f_y\\quad(|\\varepsilon_i|\\geq\\varepsilon_y)",
       "\\varepsilon_y=f_y/E_s",
       "\\varepsilon_y=\\frac{420}{200000}",
       "\\varepsilon_y=0.0021"

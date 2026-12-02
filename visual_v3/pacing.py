@@ -9,13 +9,13 @@ MIN_HOLD=2.75
 
 def narration_lead(ch,k):
     # The new bisection state is visible before its associated explanation.
-    return 1.6 if ch['kind']=='dynamic' else .45
+    return 2.0 if ch['kind']=='dynamic' else .45
 
 def minimum_slot(ch,k):
     beat=ch['beats'][k]
     kind=ch['kind']
     if kind=='dynamic':
-        visual=INTRO if k==0 else .45+TRANSITION
+        visual=INTRO if k==0 else .35+TRANSITION+.45
         return visual+STEP_HOLD+MIN_HOLD+OUTRO+.12
     if k==0:
         visual=INTRO+STEP_HOLD

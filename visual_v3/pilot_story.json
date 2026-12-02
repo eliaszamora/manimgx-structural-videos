@@ -25,7 +25,7 @@
         ]
       },
       {
-        "n": "Si aumenta la profundidad del eje neutro, la curvatura disminuye. Observa cómo la recta cambia con la misma escala horizontal. Las deformaciones del acero se obtienen evaluando esa misma recta.",
+        "n": "Observa la rotación de la recta de deformaciones al aumentar la profundidad del eje neutro. La deformación superior se mantiene fija en menos cero coma cero cero tres. La pendiente disminuye y con ella la curvatura. Evaluamos la recta a las profundidades de y de prima para obtener las deformaciones del acero.",
         "c": 190,
         "eq": [
           "\\kappa=0.003/c",
@@ -42,8 +42,8 @@
     "kind": "dynamic",
     "beats": [
       {
-        "n": "Probamos dos profundidades del eje neutro. A setenta y cinco milímetros, la tracción supera a la compresión. A ciento ochenta milímetros, ocurre lo contrario. La raíz está encerrada.",
-        "c": 75,
+        "n": "Evaluamos los dos extremos del intervalo. Primero ce igual a setenta y cinco milímetros: la tracción supera a la compresión. Después ce igual a ciento ochenta: la compresión es mayor. Los signos del residual son opuestos y la raíz queda encerrada.",
+        "c": 180,
         "lo": 75,
         "hi": 180,
         "eq": [
@@ -52,20 +52,20 @@
         ]
       },
       {
-        "n": "Evaluamos el punto medio del intervalo, ciento veintisiete coma cinco milímetros. El residual es negativo. Sustituimos el extremo derecho por este valor.",
+        "n": "Evaluamos el punto medio: ciento veintisiete coma cinco milímetros. El residual resulta negativo. Como el extremo derecho también tiene signo negativo, lo reemplazamos por el punto medio. Observa cómo se reduce el intervalo.",
         "c": 127.5,
         "lo": 75,
-        "hi": 180,
+        "hi": 127.5,
         "eq": [
           "c_m=(c_L+c_R)/2",
           "c_m=(75+180)/2=127.5\\ \\mathrm{mm}"
         ]
       },
       {
-        "n": "Repetimos y actualizamos simultáneamente el eje neutro, el bloque, las deformaciones y las fuerzas. El intervalo se reduce hasta encontrar la profundidad que equilibra la sección.",
+        "n": "Ahora repetimos el procedimiento. Observa cada punto medio y el intervalo que lo encierra. El nuevo punto sustituye al extremo que tiene su mismo signo. Mostramos las siguientes tres iteraciones, y después el resultado de las iteraciones restantes. El residual converge a cero.",
         "c": 119.8961910183,
-        "lo": 119.89,
-        "hi": 119.9,
+        "lo": 119.89288330078125,
+        "hi": 119.8992919921875,
         "eq": [
           "R(c)\\longrightarrow0",
           "c=119.896\\ \\mathrm{mm}"
@@ -102,7 +102,7 @@
         ]
       },
       {
-        "n": "Tomamos momentos respecto del acero inferior. Las dos compresiones multiplicadas por sus brazos de palanca aportan el momento nominal. La tracción tiene brazo nulo.",
+        "n": "Tomamos momentos respecto del acero inferior. Primero identificamos el brazo del bloque de hormigón: de menos a medios. Después el brazo de la armadura superior: de menos de prima. Cada compresión multiplicada por su brazo aporta un momento. La tracción tiene brazo nulo. Sustituimos las magnitudes en kilonewtons y los brazos en metros.",
         "c": 119.8961910183,
         "arms": true,
         "eq": [

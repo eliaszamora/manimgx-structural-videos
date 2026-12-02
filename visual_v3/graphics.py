@@ -51,13 +51,13 @@ def force_diagram(p,x=0,top=1.4,h=2.8,scale=.0000011,arms=False):
     Y=lambda d:top-h*d/S.h
     yc=Y(p.a/2); ys=Y(S.dp); yt=Y(S.d)
     items=[line(x,top+.12,x,top-h-.12,MUT,2),
-        arrow(x,yc,x-scale*p.Cc,yc,RED),
-        arrow(x,ys,x-scale*p.Cs,ys,GOLD),
+        arrow(x-.20,yc,x-.20-scale*p.Cc,yc,RED),
+        arrow(x+.70,ys,x+.70-scale*p.Cs,ys,GOLD),
         arrow(x,yt,x+scale*p.T,yt,BLUE),
-        line(x-scale*p.Cc,yc,x-.90,yc+.43,RED,1.5),
+        line(x-.20-scale*p.Cc,yc,x-.90,yc+.43,RED,1.5),
         math(r'C_c',x-1.00,yc+.62,26,RED),
-        line(x-scale*p.Cs,ys,x-.62,ys-.53,GOLD,1.5),
-        math(r"C'_s",x-.74,ys-.69,26,GOLD),
+        line(x+.70-scale*p.Cs,ys,x+.64,ys-.53,GOLD,1.5),
+        math(r"C'_s",x+.64,ys-.69,26,GOLD),
         math('T',x+scale*p.T/2,yt-.30,27,BLUE)]
     if arms:
         items.extend([dimension(x+1.15,yc,yt,'z_c'),dimension(x+1.77,ys,yt,'z_s')])

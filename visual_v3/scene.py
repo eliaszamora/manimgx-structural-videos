@@ -23,7 +23,7 @@ def panels(ch,beat):
         return [a['visual'].fit(anchored(state_panel(response(beat['c']),beat['lo'],beat['hi']),5.4,4.8),minimum=.65),
                 a['plot'].fit(anchored(residual_plot(beat['c'],beat['lo'],beat['hi']),6.6,4.2),minimum=.65)]
     if kind=='related':
-        return [TEMPLATES[kind]['visual'].fit(anchored(related(response(beat['c']),beat['arms']),13.2,4.2),minimum=.65)]
+        return [TEMPLATES[kind]['visual'].fit(anchored(related(response(beat['c']),beat['arms']),13.2,4.3),minimum=.65)]
     # Numerical chart with a separate explanation column.
     return [TEMPLATES['deduction']['visual'].fit(anchored(phi_plot(beat['et']),7.0,4.6),minimum=.65)]
 def equations(ch,beat):

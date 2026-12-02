@@ -1,6 +1,6 @@
 {
-  "request": "visual-v3-pilot-2026-12-02-01",
-  "scope": "12 preview states; three narrated pilots and phi verification",
+  "request": "visual-v3-pilot-2026-12-02-02",
+  "scope": "Explicit preview visibility, contrast diagnostics, label readability corrections",
   "quality": "720p30 review",
   "full_lesson": false
 }

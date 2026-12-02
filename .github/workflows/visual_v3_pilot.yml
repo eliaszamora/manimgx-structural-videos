@@ -82,6 +82,7 @@ jobs:
             visual_v3_build/pacing_report.json
             visual_v3_build/state_report.json
             visual_v3_build/state_*.jpg
+            visual_v3_build/transition_*.jpg
             visual_v3_build/report.json
             visual_v3_build/clock.json
             visual_v3_build/render.log
@@ -95,6 +96,7 @@ jobs:
             visual_v3_build/*.log
             visual_v3_build/*report.json
             visual_v3_build/state_*.jpg
+            visual_v3_build/transition_*.jpg
             visual_v3_build/pilot_*.jpg
             visual_v3_build/preview*.jpg
             visual_v3_build/preview_check.json

@@ -50,3 +50,14 @@ Run [46957256311](https://github.com/eliaszamora/manimgx-structural-videos/actio
 | VQ-021 | R5 293.5 s vs R4 194 s aprox.: se añadieron nueve estados de bisección y pares, pero la repetición de estados y pausas largas puede reducir fluidez | No fijar duración máxima arbitraria; adaptar lectura al contenido, evitar desaparecer elementos estáticos y comprobar ritmo auditivamente | Abierto |
 
 R5 sigue siendo candidato. No se han corregido aún los nuevos defectos ni se ha lanzado R6.
+
+## R6 — correcciones implementadas, pendientes de render
+- VQ-005/009: sustituir cotas apiladas por regla de profundidad con carril de etiquetas separado; ampliar triángulo de pendiente y rotular las regiones fuera del eje. Comprobar tres estados de compatibilidad y móvil. 
+- VQ-008/016: separar curva/contorno/armaduras fijos, geometría variable y texto numérico. Retirar cifras antes del movimiento y reintroducirlas desde el nuevo estado; conservar la geometría si solo cambia el intervalo. Se exportan 24 muestras antes/durante/después de los ocho cambios de bisección. 
+- VQ-017: normalización de -0.00 con prueba de valores positivos, negativos y cercanos a cero; no modificar precisión del modelo.
+- VQ-018: leyenda cromática de tracción, hormigón y armadura superior; escala de barras fija. 
+- VQ-019: desarrollo numérico de ambos pares, 291.74 y 76.99 kN·m; pruebas de valores y suma. Colores por término en M_n=C_c z_c+C'_s z_s. 
+- VQ-020: usar aproximación en phi redondeado y momento; tramo activo resaltado; mantener declaración de Mn fijo.
+- VQ-021: narración más concisa en actualizaciones repetidas, sin eliminar las decisiones. No acelerar voz ni bajar el piso de lectura.
+- Nuevo gate: una previsualización con un conteo positivo de avisos nativos de layout detiene el render narrado y conserva diagnóstico. No se puede inferir aprobación visual de la ausencia de avisos.
+Estado: correcciones en código; **no cerradas** hasta auditar evidencia real. La alineación por igualdad, sincronía palabra a palabra y escucha de la voz siguen pendientes.

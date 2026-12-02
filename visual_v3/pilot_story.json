@@ -91,9 +91,9 @@
         "arms": true,
         "eq": [
           "M_n=C_cz_c+C'_sz_s",
-          "M_n=368.73\\ \\mathrm{kN\\,m}",
+          "M_n\\approx368.73\\ \\mathrm{kN\\,m}",
           "\\phi=0.90",
-          "\\phi M_n=331.86\\ \\mathrm{kN\\,m}"
+          "\\phi M_n\\approx331.86\\ \\mathrm{kN\\,m}"
         ],
         "focus": "moment"
       }
@@ -108,21 +108,23 @@
       {
         "c": 119.8961910183,
         "focus": "concrete",
-        "n": "Dividimos la tracción inferior en dos contribuciones. La primera equilibra la compresión del bloque de hormigón. Estas fuerzas opuestas, iguales y separadas por el brazo ce sub ce, forman un par.",
+        "n": "Dividimos la tracción inferior en dos partes. La primera iguala la compresión del hormigón. Multiplicamos seiscientos cuarenta y nueve coma sesenta y nueve kilonewtons por el brazo en metros. Este par aporta aproximadamente doscientos noventa y uno coma setenta y cuatro kilonewton metro.",
         "eq": [
           "T_1=C_c",
-          "M_{n1}=C_cz_c"
+          "M_{n1}=C_cz_c",
+          "M_{n1}\\approx649.69(0.44904)",
+          "M_{n1}\\approx291.74\\ \\mathrm{kN\\,m}"
         ]
       },
       {
         "c": 119.8961910183,
-        "focus": "steel",
-        "n": "La segunda contribución equilibra la compresión neta de la armadura superior. El brazo es la distancia entre los centros de las capas. La suma de ambos pares reproduce el momento nominal de la sección.",
+        "focus": "both",
+        "n": "El segundo par equilibra la compresión neta del acero superior. Multiplicamos ciento setenta y cuatro coma noventa y ocho kilonewtons por cero coma cuarenta y cuatro metros. Su aporte es setenta y seis coma noventa y nueve. Sumamos ambos momentos para obtener trescientos sesenta y ocho coma setenta y tres kilonewton metro.",
         "eq": [
-          "T_1=C_c,\\quad T_2=C'_s",
-          "T=T_1+T_2",
-          "M_n=C_cz_c+C'_sz_s",
-          "M_n=M_{n1}+M_{n2}"
+          "T_2=C'_s,\\quad T=T_1+T_2",
+          "M_{n2}\\approx174.98(0.440)",
+          "M_{n2}\\approx76.99\\ \\mathrm{kN\\,m}",
+          "M_n\\approx291.74+76.99=368.73\\ \\mathrm{kN\\,m}"
         ]
       }
     ]
@@ -151,7 +153,7 @@
           "0.002<\\varepsilon_t<0.005:",
           "\\phi=0.65+0.25\\frac{\\varepsilon_t-0.002}{0.003}",
           "\\varepsilon_t\\geq0.005:\\quad\\phi=0.90",
-          "\\varepsilon_t=0.004:\\ \\phi=0.817"
+          "\\varepsilon_t=0.004:\\ \\phi\\approx0.817"
         ]
       },
       {

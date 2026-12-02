@@ -64,3 +64,18 @@ Estado: correcciones en código; **no cerradas** hasta auditar evidencia real. L
 
 ## R6.1 — regresión de composición detectada antes de narrar
 Run [46961732844](https://github.com/eliaszamora/manimgx-structural-videos/actions/runs/46961732844), artefacto diagnóstico 15650188685. Pruebas matemáticas aprobadas; 21 previsualizaciones completas, contraste correcto; 17 avisos nativos bloquean la narración como se pretendía. Inspección de preview_02.jpg y preview_06.jpg confirma la etiqueta epsilon_s contra el borde de la recta/polígono y los rótulos T/C muy próximos a la sección y barras. VQ-005 continúa abierto. Corrección: carril exterior para epsilon_s, mayor separación vertical y menor altura del esquema de sección en bisección, separación de la leyenda. Mantener el gate, no rebajar controles. Verificar los 21 fotogramas y la transición antes de cerrar. La duración de 17m54s incluye preparación; el registro informa solo 15.5 s para el render estático. No se generó MP4 narrado R6. 
+
+## Auditoría R6.1 — 2 de diciembre de 2026
+Run [46975579016](https://github.com/eliaszamora/manimgx-structural-videos/actions/runs/46975579016), commit 4ea9c06523b8eff4cdf6ced6af2ef0a558fdefb7, artefacto 15655873749. MP4 303.633 s, H264 1280×720/30, AAC 303.633 s (ffprobe). 126 estados estructurales y 9 estados de bisección validados. ManimGX: cero problemas en 63 muestras de preview y 179 de video narrado. Inspección de mosaicos de 21 estados finales, 42 intermedios y 24 muestras de transición; además imágenes completas pilot_01_02, pilot_02_09 y pilot_04_02. No se escuchó audio ni se revisaron todos los cuadros.
+- VQ-005/009: corregidos los avisos de R6 en muestras inspeccionadas; regla de profundidad, triángulo de pendiente y etiquetas legibles a 720p. No implica ausencia universal de colisiones.
+- VQ-008/016: las ocho transiciones muestreadas conservan contorno, armaduras, curva y ejes; cifras retiradas durante el cambio, nuevas cifras al terminar. No certificar consistencia física exacta de cada fotograma interpolado: Transform interpola geometría.
+- VQ-017/018: residual final 0.00 kN sin signo negativo y leyenda visible, verificados en pilot_02_09.
+- VQ-019/020: valores de pares 291.74 y 76.99 kN·m y suma 368.73; ecuaciones coloreadas por términos, phi redondeado con aproximación. Verificados en muestras finales.
+- VQ-021: duración aumenta 10.13 s respecto a R5 (3.45%). Pausas finales 5.30–13.37 s; no se ha comprobado aún ritmo auditivo. No concluir optimización temporal.
+
+| ID | Hallazgo | Prevención | Estado |
+|---|---|---|---|
+| VQ-022 | Compatibilidad y bisección: figura menor que el área disponible, especialmente sección y barras de bisección; cotas próximas a 0/d' y d/h en pantalla pequeña | Composición con escala física mayor y carriles de etiquetas; comprobar a ancho móvil de 390 px, no reducir toda la figura para corregir colisiones | Abierto |
+| VQ-023 | Pares: en el segundo bloque se pierde el desarrollo del primer par; el resultado aparece otra vez en la suma sin su expresión de origen | Conservar una línea resumen del primer par y disponer cálculo de cada contribución bajo su propia figura, con suma común | Abierto |
+| VQ-024 | Bisección: Transform conserva los elementos fijos pero interpola posiciones y fuerzas entre estados; no prueba que cada estado intermedio corresponda al modelo no lineal | Usar muestras calculadas desde c y transición por geometría coherente, o identificar explícitamente como transición esquemática sin cifras | Abierto |
+R6.1 es candidato visual avanzado. Pendientes escucha, ritmo, legibilidad móvil y ampliación a clase completa; no se lanza nueva revisión por esta auditoría.

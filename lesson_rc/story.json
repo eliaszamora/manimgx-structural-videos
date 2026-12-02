@@ -395,11 +395,11 @@
       ],
       [
         "La tensión superior es menos cuatrocientos ocho megapascales. Calculamos su área descontando los veintiuno coma veinticinco megapascales del hormigón desplazado.",
-        "A'_s=\\frac{72960000}{440(408-21.25)}=428.76\\ \\mathrm{mm}^2"
+        "A'_s=\\frac{72955932.62}{440(408-21.25)}=428.72\\ \\mathrm{mm}^2"
       ],
       [
         "La armadura inferior requerida es aproximadamente dos mil ochocientos catorce milímetros cuadrados. Elegimos barras comerciales y volvemos a analizar la sección, incluidos límites de armadura y detallamiento.",
-        "A_s=\\frac{1016015.625+165818.18}{420}\\approx2814\\ \\mathrm{mm}^2"
+        "A_s=\\frac{1016015.625+165808.94}{420}\\approx2814\\ \\mathrm{mm}^2"
       ]
     ]
   ],

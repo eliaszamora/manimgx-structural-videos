@@ -1,6 +1,6 @@
 {
-  "request": "visual-v3-pilot-2026-12-02-06",
-  "scope": "R6: VQ-005/009/016–021, semantic moment, layout gate, 96 audit frames",
+  "request": "visual-v3-pilot-2026-12-02-06b",
+  "scope": "R6.1: resolve 17 preview warnings; preserve math and layout gate",
   "quality": "720p30 review",
   "full_lesson": false
 }

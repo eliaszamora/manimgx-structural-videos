@@ -2,6 +2,7 @@
 from engineering import S,response,phi,bisect
 from layout import *
 from math import pi
+from states import residual_label
 
 def force_arrow(x,y,end,color):
     # Exact proportional length, with a bounded triangular tip even for short forces.
@@ -71,34 +72,47 @@ def force_diagram(p,x=0,top=1.4,h=2.8,scale=.0000011,arms=False):
     return group(*items)
 
 def compatibility(p):
-    # Shared vertical depth scale, explicit geometry and slope construction.
-    top=1.25; h=2.85; x=-1.65; sx=.83; sc=88
+    """Dedicated depth ruler and generous strain panel; no stacked dimension labels."""
+    top=1.38; h=3.0; x=-1.95; sx=.30; sc=205
     Y=lambda d:top-h*d/S.h
     X=lambda d:sx+sc*S.ecu*(d/p.c-1)
-    w=h*S.b/S.h
+    w=h*S.b/S.h; ruler=-3.10
     items=[section_diagram(p,x,top,h,False,False),
-           strain_diagram(p,sx,top,h,sc),
-           dimension(x-w/2-.28,top,Y(S.dp),"d'",-1),
-           dimension(x-w/2-.90,top,Y(p.c),'c',-1),
-           dimension(x-w/2-1.48,top,Y(S.d),'d',-1),
-           dimension(x-w/2-2.02,top,Y(S.h),'h',-1),
-           line(x+w/2,Y(S.dp),X(S.dp),Y(S.dp),GRID,1.5),
-           line(x+w/2,Y(S.d),sx,Y(S.d),GRID,1.5),
-           line(x+w/2,Y(p.c),sx,Y(p.c),GOLD,2),
-           dot(sx,Y(p.c),GOLD,.065),
-           arrow(sx,Y(S.h)+.05,sx,Y(S.h)-.28,MUT),
-           math('y',sx-.23,Y(S.h)-.32,28,MUT),
-           math(r'\varepsilon',sx+.54,top-.04,27,MUT),
-           math(r"\varepsilon'_s",sx+.36,Y(S.dp)-.15,29,RED),
-           text('Sección',x,2.03,27,MUT),text('Deformación',sx+.28,2.03,27,MUT)]
-    # A right triangle on the actual compatible strain line (not a decorative slope).
-    d1,d2=280.,410.
+           line(ruler,top+.05,ruler,Y(S.h)-.20,MUT,2),
+           arrow(ruler,Y(S.h)-.20,ruler,Y(S.h)-.42,MUT),
+           math('y',ruler-.32,Y(S.h)-.39,42,MUT),
+           text('Sección',x,2.06,30,MUT),text('Deformación',1.05,2.06,30,MUT)]
+    # Labels lie outside the ruler; stagger the adjacent bottom depths.
+    for depth,lab,dy,col in [(0,'0',.12,MUT),(S.dp,"d'",.10,RED),
+                             (p.c,'c',-.08,GOLD),(S.d,'d',.08,BLUE),(S.h,'h',-.14,MUT)]:
+        yy=Y(depth)
+        items.extend([line(ruler-.08,yy,x-w/2,yy,col,1.5),
+                      math(lab,ruler-.40,yy+dy,42,col)])
+    items.extend([line(sx,top+.10,sx,Y(S.h)+.02,MUT,2),
+        polygon([(X(0),top),(sx,top),(sx,Y(p.c))],RED,.25),
+        polygon([(sx,Y(p.c)),(sx,Y(S.h)),(X(S.h),Y(S.h))],BLUE,.19),
+        line(X(0),top,X(S.h),Y(S.h),WHITE,3),
+        line(x+w/2,Y(p.c),sx,Y(p.c),GOLD,2),
+        dot(sx,Y(p.c),GOLD,.07),
+        line(x+w/2,Y(S.dp),X(S.dp),Y(S.dp),GRID,1.5),
+        line(sx,Y(S.dp),X(S.dp),Y(S.dp),RED,3),
+        dot(X(S.dp),Y(S.dp),RED,.055),
+        line(x+w/2,Y(S.d),sx,Y(S.d),GRID,1.5),
+        line(sx,Y(S.d),X(S.d),Y(S.d),BLUE,3),
+        dot(X(S.d),Y(S.d),BLUE,.055),
+        math(r'-0.003',X(0)-.04,top+.31,39,RED),
+        math(r'\varepsilon',sx+.55,top+.12,41,MUT),
+        math(r"\varepsilon'_s",sx+.46,Y(S.dp)-.04,37,RED),
+        math(r'\varepsilon_s',X(S.d)+.38,Y(S.d)-.18,37,BLUE)])
+    # The slope triangle lives OUTSIDE the filled strain region. Its hypotenuse
+    # is on the actual strain line; no label is placed inside a shaded polygon.
+    d1,d2=245.,420.
     items.extend([line(X(d1),Y(d1),X(d2),Y(d1),GOLD,2),
                   line(X(d2),Y(d1),X(d2),Y(d2),GOLD,2),
-                  math(r'\Delta\varepsilon',(X(d1)+X(d2))/2,Y(d1)+.20,23,GOLD),
-                  math(r'\Delta y',X(d2)+.38,(Y(d1)+Y(d2))/2,23,GOLD),
-                  text('Compresión',sx-.25,-2.05,23,RED),
-                  text('Tracción',sx+1.27,-2.05,23,BLUE)])
+                  math(r'\Delta\varepsilon',(X(d1)+X(d2))/2,Y(d1)+.31,38,GOLD),
+                  math(r'\Delta y',X(d2)+.46,(Y(d1)+Y(d2))/2,37,GOLD),
+                  text('Compresión',-.50,-2.12,29,RED),
+                  text('Tracción',1.65,-2.12,29,BLUE)])
     return group(*items)
 
 def related(p,arms=False,focus=''):
@@ -129,27 +143,44 @@ def residual_plot(c,lo,hi,part='all'):
     points=[(X(v),Y(response(v).R)) for v in range(75,201)]
     items.extend(line(x,y,X2,Y2,TEAL,2.5) for (x,y),(X2,Y2) in zip(points,points[1:]))
     if part=='base':return group(*items)
+    if part=='label':return group(text(f'Intervalo: [{lo:.3f}; {hi:.3f}] mm',.0,2.00,23,GOLD))
     if part=='state':items=[]
-    items.append(text(f'Intervalo: [{lo:.3f}; {hi:.3f}] mm',.0,2.00,23,GOLD))
+    else:items.append(text(f'Intervalo: [{lo:.3f}; {hi:.3f}] mm',.0,2.00,23,GOLD))
     for v in (lo,hi):
         items.extend([line(X(v),Y(0),X(v),Y(response(v).R),GOLD,2),dot(X(v),Y(response(v).R),GOLD,.065)])
     items.extend([line(X(lo),-1.27,X(hi),-1.27,GOLD,5),
                   dot(X(c),Y(response(c).R),WHITE,.10),line(X(c),Y(0),X(c),Y(response(c).R),WHITE,2)])
     return group(*items)
 
-def state_panel(p,lo,hi):
-    top=1.40;h=2.10
-    left=-2.20; maxlen=3.65; ref=1600000.
+def state_panel(p,lo,hi,part='all'):
+    """Stable geometry and legend, numerical labels, and morphable geometry.
+    No numeric glyphs are interpolated during bisection."""
+    top=1.30; h=2.0; x=-1.50; sx=.60; sc=60
+    w=h*S.b/S.h; Y=lambda d:top-h*d/S.h
+    X=lambda d:sx+sc*S.ecu*(d/p.c-1)
+    left=-2.18; maxlen=3.7; ref=1600000.
     T=p.T/ref*maxlen; Cc=p.Cc/ref*maxlen; Cs=p.Cs/ref*maxlen
     def bar(x,y,w,col):
         return m.Rectangle(width=max(w,.001),height=.19,stroke_color=col,stroke_width=0,fill_color=col,fill_opacity=.9).move_to([x+w/2,y,0])
-    return group(section_diagram(p,-1.50,top,h,True),strain_diagram(p,.55,top,h,60),
-                 text(f'c = {p.c:.3f} mm',-1.45,2.09,27,GOLD),
-                 text(f'T = {p.T/1000:.1f} kN',-.25,-.97,24,BLUE),
-                 bar(left,-1.23,T,BLUE),
-                 text(f'C = {(p.Cc+p.Cs)/1000:.1f} kN',-.25,-1.55,24,RED),
-                 bar(left,-1.81,Cc,RED),bar(left+Cc,-1.81,Cs,GOLD),
-                 text(f'R = {p.R/1000:+.2f} kN',0,-2.16,28,TEAL))
+    base=[m.Rectangle(width=w,height=h,stroke_color=MUT,stroke_width=2,fill_color=GRID,fill_opacity=.25).move_to([x,top-h/2,0]),
+          line(sx,top+.12,sx,Y(S.h)-.10,MUT,2),
+          text('Tracción',-1.55,-2.22,24,BLUE),text('Hormigón',-.10,-2.22,24,RED),text('Acero sup.',1.52,-2.22,24,GOLD)]
+    for dx in (-.36,-.12,.12,.36):base.append(dot(x+dx*w,Y(S.d),BLUE,h*S.diameter/(2*S.h)))
+    for dx in (-.28,.28):base.append(dot(x+dx*w,Y(S.dp),RED,h*S.diameter_p/(2*S.h)))
+    bh=h*p.a/S.h
+    geom=[m.Rectangle(width=w,height=bh,stroke_color=RED,fill_color=RED,fill_opacity=.18,stroke_width=1.3).move_to([x,top-bh/2,0]),
+          line(x-w/2-.12,Y(p.c),x+w/2+.12,Y(p.c),GOLD,2),
+          polygon([(X(0),top),(sx,top),(sx,Y(p.c))],RED,.24),
+          polygon([(sx,Y(p.c)),(sx,Y(S.h)),(X(S.h),Y(S.h))],BLUE,.20),
+          line(X(0),top,X(S.h),Y(S.h),WHITE,3),
+          line(sx,Y(S.dp),X(S.dp),Y(S.dp),RED,3),
+          line(sx,Y(S.d),X(S.d),Y(S.d),BLUE,3),
+          bar(left,-1.04,T,BLUE),bar(left,-1.60,Cc,RED),bar(left+Cc,-1.60,Cs,GOLD)]
+    labels=[text(f'c = {p.c:.3f} mm',-1.20,1.98,29,GOLD),
+            text(f'T = {p.T/1000:.1f} kN',-.15,-.80,25,BLUE),
+            text(f'C = {(p.Cc+p.Cs)/1000:.1f} kN',-.15,-1.36,25,RED),
+            text(f'R = {residual_label(p.R/1000)} kN',0,-1.93,28,TEAL)]
+    return group(*(base if part=='base' else geom if part=='geometry' else labels if part=='labels' else base+geom+labels))
 
 def pair_diagram(p,focus):
     # Equivalent couples: equal opposing magnitudes, actual vertical lever arms.
@@ -200,4 +231,4 @@ def phi_panel(et):
     plot=phi_plot(et).scale(.86).move_to([0,.36,0])
     return group(plot,
                  text('Comparación con Mₙ fijo = 368.73 kN·m',0,-1.88,24,MUT),
-                 math(fr'\phi={phi(et):.3f}\quad\phi M_n={phi(et)*p.M/1e6:.2f}\ \mathrm{{kN\,m}}',0,-2.25,32,GOLD))
+                 math(fr'\phi\approx {phi(et):.3f}\quad\phi M_n\approx {phi(et)*p.M/1e6:.2f}\ \mathrm{{kN\,m}}',0,-2.25,32,GOLD))

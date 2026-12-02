@@ -65,12 +65,14 @@ class VisualPilot(m.Scene):
             frame=chrome(ch['section'],ch['title'],ch['footer'])
             if PREVIEW:
                 # One full composition per beat, inspectable before the voiced pilot.
-                self.add(frame)
                 for b in ch['beats']:
-                    items=panels(ch,b)+equations(ch,b)
-                    self.add(*items);self.wait(1)
-                    self.remove(*items)
-                self.remove(frame)
+                    frame=chrome(ch['section'],ch['title'],ch['footer'])
+                    items=[frame]+panels(ch,b)+equations(ch,b)
+                    # Explicit animations avoid relying on static add/remove
+                    # sampling in the renderer. 3+9+3 frames at 15 fps.
+                    self.play(*[m.FadeIn(o) for o in items],run_time=.2)
+                    self.wait(.6)
+                    self.play(*[m.FadeOut(o) for o in items],run_time=.2)
                 continue
             self.add(frame)
             drawn=[];shown=[];previous=[]

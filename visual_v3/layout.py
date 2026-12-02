@@ -53,6 +53,16 @@ def chrome(section,title,footer):
     return group(text(section,0,3.66,21,MUT),Box(0,3.13,13.1,.64).fit(text(title,size=34)),
                  line(-6.55,2.65,6.55,2.65),line(-6.55,-3.02,6.55,-3.02),
                  Box(0,-3.42,13.0,.58).fit(text(footer,size=23,color=MUT)))
+def semantic_moment():
+    """Separate glyph groups: colors carry the same meanings as the force diagram."""
+    parts=[math('M_n=',size=39,color=WHITE),math('C_c',size=39,color=RED),
+           math('z_c',size=39,color=RED),math('+',size=39,color=WHITE),
+           math("C'_s",size=39,color=GOLD),math('z_s',size=39,color=GOLD)]
+    xpos=0.
+    for o in parts:
+        o.move_to([xpos+o.width/2,0,0]);xpos+=o.width+.09
+    return group(*parts)
+
 def board_rows(eqs,box,columns=1,slots=None,colors=None):
     """Stable rows, no oversized single line. Each equation has its own bounded cell.
     Rows can be split into two columns for wider, shorter numeric compositions.
@@ -63,7 +73,7 @@ def board_rows(eqs,box,columns=1,slots=None,colors=None):
     for i,s in enumerate(eqs):
         col=i//n; j=i%n; cw=box.w/columns
         cell=Box(box.x-box.w/2+cw*(col+.5),box.y+box.h/2-row_h*(j+.5),cw-.16,row_h-.11)
-        f=math(s,size=39,color=colors[i] if colors else (GOLD if i==len(eqs)-1 else WHITE))
+        f=semantic_moment() if s=="M_n=C_cz_c+C'_sz_s" else math(s,size=39,color=colors[i] if colors else (GOLD if i==len(eqs)-1 else WHITE))
         cell.fit(f,minimum=.46)
         # Align at left within each column, keeping consistent row baselines.
         f.move_to([cell.x-cell.w/2+f.width/2,cell.y,0])

@@ -30,3 +30,23 @@ Los archivos de GitHub Actions tienen retención limitada. Registrar en texto el
 
 ## Plantilla de cierre
 ID, versión/commit, run, timestamp, evidencia, causa, corrección, prueba de regresión, resultado automático, revisión visual y auditiva, estado (abierto / corregido en código / verificado en render / cerrado). No cerrar por ausencia de warnings.
+
+
+## Auditoría R5 — 2 de diciembre de 2026
+Run [46957256311](https://github.com/eliaszamora/manimgx-structural-videos/actions/runs/46957256311), commit 77a579312fd05faf26b017087b82e72e66113b79. Artefacto 15647786199. 293.50 s, 1280×720/30 fps, H264/AAC con duraciones iguales (ffprobe). Revisión de mosaicos de 21 estados finales, 42 muestras intermedias, nueve estados de bisección y seis fotogramas extra alrededor de la transición 117.17 s; inspección a resolución completa de compatibilidad, bisección, momento, pares y phi. No se escuchó la narración ni se revisaron todos los cuadros.
+- VQ-008: verificado en estados estables 9/9 y transición muestreada 116.97–120.17 s; desaparecen valores anteriores antes de entrar los nuevos. Ejemplo: 114.375 mm, R=+39.03 kN. Conservar regresión; no certificar toda transición no muestreada.
+- VQ-009/VQ-005: regresión abierta. Ocho avisos nativos (previsualización y render), todos en compatibilidad, 1.15–50.4 s. En pilot_01_02.jpg: y solapa Compresión, d′ interceptado por cota contigua, Δε sobre polígono; cuatro etiquetas pequeñas (c, y, ε, Δε) y punta del eje sobre Compresión. Reorganizar cotas y regiones; no resolver reduciendo globalmente tipografía. Verificar a 390 px y comparar los tres estados de compatibilidad antes de exportar.
+- VQ-010: pares equivalentes y momento verificados en muestras; falta mostrar conexión física y resaltado de términos internos, valores M_n1 y M_n2 y suma con unidades. Mantener T1+T2=T.
+- VQ-011: dominio de phi completo visible en pilot_05_02.jpg, ejemplo Mn fijo explícito; usar signo ≈ para phi redondeado a 0.817.
+- VQ-007: pausas finales registradas 5.03–13.37 s. Cumple piso, pero revisar duración según complejidad; más segundos no equivalen a mayor aprendizaje.
+
+| ID nuevo | Hallazgo R5 | Prevención / prueba | Estado |
+|---|---|---|---|
+| VQ-016 | Bisección: durante transición de 117.17 s desaparece toda la figura y ecuaciones mientras se conservan ejes; cambio legible pero discontinuo | Conservar geometría fija y curva, animar solo marcador/bloque, retirar números viejos antes del cambio; extraer frames antes/durante/después | Abierto |
+| VQ-017 | state_02_09.jpg: residual se muestra como -0.00 kN | Normalizar cero a precisión de pantalla, conservar valor interno; prueba de formato para ± valores inferiores a media unidad de redondeo | Abierto |
+| VQ-018 | pilot_02_03.jpg: barras de fuerza sin leyenda de las dos componentes de compresión; comparación útil pero significado del dorado implícito | Leyenda Cc/C′s/T, escala común fija y unidades; verificar a tamaño móvil | Abierto |
+| VQ-019 | pilot_04_02.jpg: pares correctos pero sin resultado numérico de cada momento y sin puente visual hacia el momento total | Mostrar valores y brazos con unidades, suma numérica y resaltado selectivo; conservar igualdad de magnitudes | Abierto |
+| VQ-020 | pilot_05_02.jpg: phi=0.817 escrito como igualdad exacta, aunque es redondeo; comparar Mn fijo sin inducir que cambia la misma sección | Usar ≈, declarar alcance ilustrativo, verificar dominio y unidades | Abierto |
+| VQ-021 | R5 293.5 s vs R4 194 s aprox.: se añadieron nueve estados de bisección y pares, pero la repetición de estados y pausas largas puede reducir fluidez | No fijar duración máxima arbitraria; adaptar lectura al contenido, evitar desaparecer elementos estáticos y comprobar ritmo auditivamente | Abierto |
+
+R5 sigue siendo candidato. No se han corregido aún los nuevos defectos ni se ha lanzado R6.

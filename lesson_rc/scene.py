@@ -23,9 +23,9 @@ def curve(points,col=TEAL,w=4):
     ob.set_points_smoothly([[x,y,0] for x,y in points])
     return ob
 def formula(s):
-    f=m.MathTex(s,font_size=43,color=WHITE)
-    if f.width>6.35: f.scale(6.35/f.width)
-    return f.move_to([3.05,.1,0])
+    f=m.MathTex(s,font_size=55,color=WHITE)
+    if f.width>6.05: f.scale(6.05/f.width)
+    return f.move_to([3.15,.15,0])
 def section(x=-5.05, top=1.95, width=1.65, height=3.45, c=120., block=False, single=False, dimensions=False):
     y=lambda d:top-height*d/550
     items=[m.Rectangle(width=width,height=height,stroke_color=MUT,stroke_width=2,fill_color=GRID,fill_opacity=.45).move_to([x,top-height/2,0])]
@@ -51,21 +51,26 @@ def strain(c):
         line(x,top,xt,top,RED,3),line(x,y(60),x+sc*eps(60),y(60),RED if eps(60)<0 else BLUE,4),
         line(x,y(500),x+sc*eps(500),y(500),BLUE,4),line(-4.2,y(c),x+.18,y(c),GOLD,2),
         text('−0.003',x-.1,top+.28,21,RED),text('0',x+.2,y(c)+.15,20,GOLD),text('ε′ₛ',x+.45,y(60)+.16,22,RED),text('εₛ',x+.5,y(500)-.23,22,BLUE))
-def forces(c):
+def forces(c, design=False, arms=False):
     top=1.95; h=3.45; y=lambda d:top-h*d/550
     a=BETA*c; x=-2.8
     # Resultants are scaled proportionally for the example; force convention on right cut face.
-    cc=21.25*300*a; cs=2*math.pi*100*(min(420,600*(1-60/c))-21.25)
-    T=4*math.pi*12.5**2*min(420,600*(500/c-1))
+    cc=21.25*300*a; cs=(500e6-cc*(500-a/2))/440 if design else 2*math.pi*100*(min(420,600*(1-60/c))-21.25)
+    T=cc+cs if design else 4*math.pi*12.5**2*min(420,600*(500/c-1))
     s=1.45/max(cc,abs(cs),T)
-    return group(section(c=c,block=True),arrow(x,y(a/2),x-s*cc,y(a/2),RED),arrow(x,y(60),x-s*cs,y(60),GOLD),
-      arrow(x,y(500),x+s*T,y(500),BLUE),text('C_c',x-.2,y(a/2)-.28,22,RED),text('C′ₛ',x+.2,y(60)+.27,22,GOLD),text('T',x+s*T-.1,y(500)-.25,22,BLUE))
+    items=[section(c=c,block=True),arrow(x,y(a/2),x-s*cc,y(a/2),RED),arrow(x,y(60),x-s*cs,y(60),GOLD),
+      arrow(x,y(500),x+s*T,y(500),BLUE),text('C_c',x-.2,y(a/2)-.28,22,RED),text('C′ₛ',x+.2,y(60)+.27,22,GOLD),text('T',x+s*T-.1,y(500)-.25,25,BLUE)]
+    if arms:
+        for xx,yy,label in [(-1.12,y(a/2),'z_c'),(-.63,y(60),'z_s')]:
+            items += [line(xx,yy,xx,y(500),GOLD,2),line(xx-.10,yy,xx+.10,yy,GOLD,2),line(xx-.10,y(500),xx+.10,y(500),GOLD,2),text(label,xx,(yy+y(500))/2,20,GOLD)]
+    if design: items.append(text('Áreas requeridas · esquema',-4.0,-2.1,22,MUT))
+    return group(*items)
 def plot(kind,k):
     x=-3.85;y=.1
     items=[arrow(-6.25,y,-1.25,y,MUT),arrow(x,-2.05,x,2.2,MUT)]
     if kind=='steel':
-        items += [curve([(-6.1,-1.4),(-5.0,-1.4),(-3.85,.1),(-2.7,1.6),(-1.4,1.6)],GOLD),text('−fᵧ',-5.65,-1.75,23,RED),text('+fᵧ',-1.75,1.87,23,BLUE),text('ε',-1.25,-.25,24)]
-        ex=[-.8,.6,1.55][min(k,2)]; ey=max(-1.4,min(1.6,.1+1.5*ex/1.15))
+        items += [line(-6.1,-1.4,-5.0,-1.4,GOLD,5),line(-5.0,-1.4,-2.7,1.6,GOLD,5),line(-2.7,1.6,-1.4,1.6,GOLD,5),text('−fᵧ',-5.65,-1.75,23,RED),text('+fᵧ',-1.75,1.87,23,BLUE),text('ε',-1.25,-.25,24)]
+        ex=[-.8,1.15,1.75][min(k,2)]; ey=max(-1.4,min(1.6,.1+1.5*ex/1.15))
         items.append(dot(x+ex,ey,TEAL,.12))
     elif kind=='phi':
         items += [line(-6.1,-1.0,-4.8,-1.0,GOLD,4),line(-4.8,-1.0,-2.8,1.1,GOLD,4),line(-2.8,1.1,-1.4,1.1,GOLD,4),text('0.65',-5.7,-1.4,22),text('0.90',-1.8,1.48,22),text('0.002',-4.8,-1.85,20),text('0.005',-2.8,-1.85,20)]
@@ -97,7 +102,9 @@ def visual(kind,k,ident):
         if k==2:
             items += [arrow(-3.6,ys(.5)+.2,-4.6,ys(.5)+.2,RED),arrow(-3.6,ys(.5)-.2,-2.6,ys(.5)-.2,BLUE)]
         return group(*items)
-    if kind=='compare':return group(section(x=-5.25,single=True),section(x=-2.65),text('Simple',-5.25,-1.9,25,BLUE),text('Doble',-2.65,-1.9,25,RED))
+    if kind=='compare':
+        if k==0:return group(section(x=-4.0,single=True),text('Simple',-4.0,-1.9,29,BLUE))
+        return group(section(x=-5.25,single=True),section(x=-2.65),text('Simple',-5.25,-1.9,29,BLUE),text('Doble',-2.65,-1.9,29,RED))
     if kind=='geometry':return section(x=-4.2,dimensions=True)
     if kind=='strain':
         c=([85,120,185,120][min(k,3)] if ident in ('05','06','08') else solve() if ident=='17' else 150)
@@ -122,7 +129,7 @@ def visual(kind,k,ident):
         items += [line(cx-r-.3,cy-u,cx+r+.3,cy-u,RED,4),text('a',cx+r+.48,cy-u,24,RED),line(cx-r,cy,cx+r,cy,MUT,2)]
         return group(*items)
     if kind in ('steel','root','phi'):return plot(kind,k)
-    return forces(187.5 if ident in ('19','20') else solve())
+    return forces(187.5 if ident in ('19','20') else solve(),design=ident in ('19','20'),arms=ident=='15' or (ident in ('18','19','20') and k>=2))
 class DobleArmada(m.Scene):
     def construct(self):
         self.camera.background_color=BG

@@ -21,7 +21,7 @@ def main():
         if idx%a.count!=a.shard:continue
         start=time.monotonic();part=Path('rc_parts')/ident; clock=json.loads((part/'clock.json').read_text());dur=sum(clock[idx])
         key=hashlib.sha256()
-        for file in ('scene.py','model.py','parallel_render.py'):key.update((Path('lesson_rc')/file).read_bytes())
+        for file in ('scene.py','model.py','parallel_render.py','derivations.json'):key.update((Path('lesson_rc')/file).read_bytes())
         key.update(json.dumps([ident,heading,kind,steps,len(STORY),w,h,fps,version('manimgx'),(part/'voice_key.txt').read_text()],ensure_ascii=False).encode())
         cached=cache/(key.hexdigest()+'.mp4');video=part/'video.mp4';hit=cached.exists()
         if hit:

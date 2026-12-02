@@ -147,7 +147,7 @@ class VisualPilot(m.Scene):
                         self.play(*[m.FadeOut(o) for o in shown[keep:]],run_time=.45);spent+=.45
                     shown=shown[:keep]
                     for o in targets[keep:]:
-                        self.play(m.Write(o),run_time=WRITE);spent+=WRITE;shown.append(o)
+                        self.play(m.FadeIn(o) if b['eq'][len(shown)]=="M_n=C_cz_c+C'_sz_s" else m.Write(o),run_time=WRITE);spent+=WRITE;shown.append(o)
                         self.wait(READ);spent+=READ
                     previous=b['eq']
                 end=k==len(ch['beats'])-1

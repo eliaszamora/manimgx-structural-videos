@@ -77,6 +77,8 @@ jobs:
           path: |
             visual_v3_build/visual_v3_PILOTO.mp4
             visual_v3_build/pilot_*.jpg
+            visual_v3_build/motion_*.jpg
+            visual_v3_build/pacing_report.json
             visual_v3_build/report.json
             visual_v3_build/clock.json
             visual_v3_build/render.log

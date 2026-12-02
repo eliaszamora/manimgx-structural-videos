@@ -1,0 +1,70 @@
+name: RC doblemente armada - ManimGX + Kokoro
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lesson_rc/**'
+      - '.github/workflows/lesson_rc.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Dependencies and engineering checks
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng libsndfile1 fonts-noto-core libvulkan1 mesa-vulkan-drivers libegl1 libgl1
+          pip install scipy pillow soundfile 'kokoro>=0.9.4'
+          python -m py_compile lesson_rc/*.py
+          python lesson_rc/model.py
+          python lesson_rc/check.py
+          python -m unittest discover -s qa -p 'test_*.py'
+      - name: Kokoro neural narration and real-time clock
+        run: python lesson_rc/voice.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Render native ManimGX at 1080p60
+        run: |
+          pip install manimgx pillow
+          set -o pipefail
+          manimgx render lesson_rc/scene.py -r 1920x1080 --fps 60 --crf 19 2>&1 | tee build_rc/manimgx.log
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          files=[p for p in Path('.').rglob('*.mp4') if 'build_rc' not in p.parts]
+          if not files: raise RuntimeError('No native render')
+          shutil.copy2(max(files,key=lambda p:p.stat().st_mtime),'build_rc/video.mp4')
+          PY
+      - name: Combine without truncating narration
+        run: |
+          adur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 build_rc/narracion.wav)
+          vdur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 build_rc/video.mp4)
+          python -c "assert abs(float('$adur')-float('$vdur'))<2, ('duration mismatch','$adur','$vdur')"
+          ffmpeg -v error -y -i build_rc/video.mp4 -i build_rc/narracion.wav -vf "tpad=stop_mode=clone:stop_duration=2,format=yuv420p" -map 0:v:0 -map 1:a:0 -c:v libx264 -preset fast -crf 19 -fps_mode:v vfr -c:a aac -b:a 192k -af "highpass=f=65,loudnorm=I=-18:TP=-2:LRA=9" -t "$adur" -movflags +faststart build_rc/doble_armada_CANDIDATO.mp4
+      - name: Audit every beat
+        run: python lesson_rc/audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RC-doble-armada-CANDIDATO-revision
+          path: |
+            build_rc/doble_armada_CANDIDATO.mp4
+            build_rc/clock.json
+            build_rc/qa/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: RC-diagnostic
+          path: |
+            build_rc/manimgx.log
+            build_rc/clock.json
+            build_rc/qa/
+          if-no-files-found: warn

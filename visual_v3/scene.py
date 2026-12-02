@@ -18,12 +18,14 @@ def anchored(obj,w,h):
 def panels(ch,b):
     kind=ch['kind']
     if kind=='deduction':
-        return [TEMPLATES[kind]['visual'].fit(anchored(compatibility(response(b['c'])),8.9,4.8),minimum=.65)]
+        return [TEMPLATES[kind]['visual'].fit(anchored(compatibility(response(b['c'])),8.5,4.8),minimum=.65)]
     if kind=='dynamic':
         a=TEMPLATES[kind]
-        return [a['plot'].fit(anchored(residual_plot(b['c'],b['lo'],b['hi'],part='base'),7.5,4.8),minimum=.65),
-                a['plot'].fit(anchored(residual_plot(b['c'],b['lo'],b['hi'],part='state'),7.5,4.8),minimum=.65),
-                a['visual'].fit(anchored(state_panel(response(b['c']),b['lo'],b['hi']),5.8,4.8),minimum=.65)]
+        p=response(b['c'])
+        # Indices 0,1: fixed; 2,3: geometric; 4,5: numeric.
+        def plot(part):return a['plot'].fit(anchored(residual_plot(b['c'],b['lo'],b['hi'],part=part),7.5,4.8),minimum=.65)
+        def panel(part):return a['visual'].fit(anchored(state_panel(p,b['lo'],b['hi'],part=part),5.8,4.8),minimum=.65)
+        return [plot('base'),panel('base'),plot('state'),panel('geometry'),plot('label'),panel('labels')]
     if kind=='related':
         return [TEMPLATES[kind]['visual'].fit(anchored(related(response(b['c']),b['arms'],b.get('focus','')),13.2,4.3),minimum=.65)]
     if kind=='pairs':
@@ -91,15 +93,22 @@ class VisualPilot(m.Scene):
             for k,b in enumerate(ch['beats']):
                 spent=0.
                 if ch['kind']=='dynamic':
-                    # Atomic state replacement: static axes stay; old numbers fade
-                    # out entirely before new markers, section and equations enter.
+                    # Fixed section and axes survive; only numeric labels are replaced.
+                    # Morph geometry without displaying inconsistent numbers.
                     targets=panels(ch,b); eqs=equations(ch,b)
                     if k:
-                        self.play(*[m.FadeOut(o) for o in drawn[1:]+shown],run_time=.45)
+                        # Never fade fixed geometry or the residual curve. Remove
+                        # numbers first, morph only corresponding geometry, then
+                        # reveal fresh labels from the same verified state.
+                        self.play(*[m.FadeOut(o) for o in drawn[4:]+shown],run_time=.35)
+                        spent+=.35
+                        animations=[m.Transform(drawn[2],targets[2])]
+                        if ch['beats'][k-1]['c']!=b['c']:
+                            animations.append(m.Transform(drawn[3],targets[3]))
+                        self.play(*animations,run_time=TRANSITION);spent+=TRANSITION
+                        drawn=drawn[:4]+targets[4:]
+                        self.play(*[m.FadeIn(o) for o in drawn[4:]+eqs],run_time=.45)
                         spent+=.45
-                        drawn=[drawn[0]]+targets[1:]
-                        self.play(*[m.FadeIn(o) for o in drawn[1:]+eqs],run_time=TRANSITION)
-                        spent+=TRANSITION
                     else:
                         drawn=targets
                         self.play(*[m.FadeIn(o) for o in drawn+eqs],run_time=INTRO);spent+=INTRO

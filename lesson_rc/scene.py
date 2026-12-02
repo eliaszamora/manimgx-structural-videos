@@ -6,6 +6,7 @@ from model import state,solve,BETA
 import manimgx as m
 B=Path(__file__).parent
 STORY=json.loads((B/'story.json').read_text())
+BOARDS=json.loads((B/'derivations.json').read_text())
 CLOCK=json.loads(Path(os.environ.get('RC_CLOCK','build_rc/clock.json')).read_text())
 SELECT=os.environ.get('RC_CHAPTER','')
 BG='#081321'; WHITE='#F3F7FE'; MUT='#9FB4CB'; GRID='#31465E'; TEAL='#4FE5C6'; RED='#FF9C84'; BLUE='#79B5FF'; GOLD='#FFD58D'
@@ -22,10 +23,15 @@ def curve(points,col=TEAL,w=4):
     ob=m.VMobject(color=col,stroke_width=w)
     ob.set_points_smoothly([[x,y,0] for x,y in points])
     return ob
-def formula(s):
-    f=m.MathTex(s,font_size=55,color=WHITE)
-    if f.width>6.05: f.scale(6.05/f.width)
-    return f.move_to([3.15,.15,0])
+def equation_row(s,i):
+    """Fixed-height board: previous steps never move when new rows appear."""
+    f=m.MathTex(s,font_size=48,color=WHITE)
+    ratio=min(1.,5.84/max(f.width,1e-6),.78/max(f.height,1e-6))
+    if ratio<1.: f.scale(ratio)
+    return f.move_to([.40+f.width/2,1.88-.91*i,0])
+def active_row(i):
+    yy=1.88-.91*i
+    return line(.18,yy-.27,.18,yy+.27,GOLD,5)
 def section(x=-5.05, top=1.95, width=1.65, height=3.45, c=120., block=False, single=False, dimensions=False):
     y=lambda d:top-height*d/550
     items=[m.Rectangle(width=width,height=height,stroke_color=MUT,stroke_width=2,fill_color=GRID,fill_opacity=.45).move_to([x,top-height/2,0])]
@@ -50,7 +56,7 @@ def strain(c):
     return group(section(c=c),line(x,top+.12,x,top-h-.12),line(xt,top,xb,top-h,WHITE,4),
         line(x,top,xt,top,RED,3),line(x,y(60),x+sc*eps(60),y(60),RED if eps(60)<0 else BLUE,4),
         line(x,y(500),x+sc*eps(500),y(500),BLUE,4),line(-4.2,y(c),x+.18,y(c),GOLD,2),
-        text('−0.003',x-.1,top+.28,21,RED),text('0',x+.2,y(c)+.15,20,GOLD),text('ε′ₛ',x+.45,y(60)+.16,22,RED),text('εₛ',x+.5,y(500)-.23,22,BLUE))
+        text('−0.003',x-.1,top+.28,21,RED),text('0',x+.2,y(c)+.15,20,GOLD),text('ε′ₛ',x+.45,y(60)+.16,22,RED if eps(60)<0 else BLUE if eps(60)>0 else GOLD),text('εₛ',x+.5,y(500)-.23,22,BLUE))
 def forces(c, design=False, arms=False):
     top=1.95; h=3.45; y=lambda d:top-h*d/550
     a=BETA*c; x=-2.8
@@ -109,11 +115,19 @@ def visual(kind,k,ident):
     if kind=='strain':
         c=([85,120,185,120][min(k,3)] if ident in ('05','06','08') else solve() if ident=='17' else 150)
         if ident=='06':c=[120,45,60][min(k,2)]
-        if ident=='08':c=[120,200,230][min(k,2)]
+        if ident=='08':c=[120,200,200][min(k,2)]
         return strain(c)
     if kind=='block':
         c=200 if ident=='11' else 150
         a=BETA*c; top=1.95; height=3.45*a/550
+        if ident=='09' and k==0:
+            # Schematic nonlinear compressive stress, not a calibrated material law.
+            yc=top-3.45*c/550
+            xs=-2.65
+            points=[(xs-1.12*(1-(j/32)**2),top-(top-yc)*j/32) for j in range(33)]
+            return group(section(c=c),line(xs,top+.1,xs,-1.5),curve(points,RED,4),
+                         text('Distribución real',-3.25,-1.92,22,MUT),
+                         text('Esquema',-3.25,-2.28,20,MUT))
         return group(section(c=c,block=k>0 or ident=='11'),line(-2.9,top,-2.9,-1.5),
           m.Rectangle(width=1.15,height=height,stroke_color=RED,fill_color=RED,fill_opacity=.45).move_to([-3.475,top-height/2,0]),
           text('q',-3.48,top+.26,24,RED),text('a',-2.6,top-height/2,23,GOLD),arrow(-2.9,top-height/2,-4.05,top-height/2,RED))
@@ -140,23 +154,46 @@ class DobleArmada(m.Scene):
             head=text(f'{ident} / {len(STORY)}   {heading}',0,3.15,32)
             v=visual(kind,0,ident)
             self.play(m.FadeIn(head),m.Create(v),run_time=1.35)
-            eq=None
+            board_header=text('DESARROLLO',3.25,2.32,22,MUT)
+            self.add(board_header)
+            shown=[]; labels=[]; marker=None
             for k,(_,latex) in enumerate(steps):
                 dur=CLOCK[i][k]; spent=1.35 if k==0 else 0.
                 if k:
                     new=visual(kind,k,ident)
-                    self.play(m.Transform(v,new),run_time=1.1);spent+=1.1
-                if latex:
-                    neweq=formula(latex)
-                    if eq is None:
-                        eq=neweq;self.play(m.Write(eq),run_time=1.15)
+                    self.play(m.Transform(v,new),run_time=.85);spent+=.85
+                page=BOARDS[ident][k]
+                assert len(page)<=5
+                keep=0
+                while keep<min(len(labels),len(page)) and labels[keep]==page[keep]:
+                    keep+=1
+                removed=shown[keep:]
+                if removed:
+                    self.play(*[m.FadeOut(eq) for eq in removed],run_time=.25)
+                    spent+=.25
+                    shown=shown[:keep];labels=labels[:keep]
+                for j in range(keep,len(page)):
+                    eq=equation_row(page[j],j)
+                    self.play(m.Write(eq),run_time=.40);spent+=.40
+                    shown.append(eq);labels.append(page[j])
+                if page:
+                    target=active_row(len(page)-1)
+                    if marker is None:
+                        marker=target
+                        self.play(m.FadeIn(marker),run_time=.2)
                     else:
-                        self.play(m.Transform(eq,neweq),run_time=1.15)
-                    spent+=1.15
+                        self.play(m.Transform(marker,target),run_time=.2)
+                    spent+=.2
+                elif marker is not None:
+                    self.play(m.FadeOut(marker),run_time=.2);spent+=.2;marker=None
                 last=k==len(steps)-1
                 if last:
+                    assert dur>=spent+.55,(ident,k,dur,spent)
                     self.wait(max(0,dur-spent-.55))
-                    anim=[m.FadeOut(v),m.FadeOut(head)]
-                    if eq is not None:anim.append(m.FadeOut(eq))
+                    anim=[m.FadeOut(v),m.FadeOut(head),m.FadeOut(board_header)]
+                    anim.extend(m.FadeOut(eq) for eq in shown)
+                    if marker is not None:anim.append(m.FadeOut(marker))
                     self.play(*anim,run_time=.55)
-                else:self.wait(max(0,dur-spent))
+                else:
+                    assert dur>=spent,(ident,k,dur,spent)
+                    self.wait(max(0,dur-spent))

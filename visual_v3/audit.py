@@ -3,7 +3,8 @@ import json,subprocess,sys,re
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageStat
 out=Path('visual_v3_build');mode=sys.argv[1]
-story=json.loads(Path('visual_v3/pilot_story.json').read_text())
+from states import load_story,verify_states
+story=load_story();verify_states()
 def run(*args):subprocess.run([str(x) for x in args],check=True)
 def info(p):return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)],text=True))
 def frame(p,t,name,strict=True):
@@ -44,12 +45,30 @@ elif mode=='pilot':
     assert (v['width'],v['height'])==(1280,720)
     assert v['r_frame_rate']=='30/1'
     assert all(abs(float(s['duration'])-dur)<.3 for s in (v,a))
+    log=(out/'render.log').read_text()
+    events=[json.loads(line[6:]) for line in log.splitlines() if line.startswith('STATE ')]
+    expected=[(i+1,j+1,b) for i,ch in enumerate(story) if ch['kind']=='dynamic' for j,b in enumerate(ch['beats'])]
+    assert len(events)==len(expected),(len(events),len(expected))
+    for e,(i,j,b) in zip(events,expected):
+        assert (e['chapter'],e['beat'])==(i,j)
+        for key in ('c','lo','hi','phase','iteration','eq'):
+            assert e[key]==b[key],(key,e,b)
+    stable_frames=[];offset=0.
+    emap={(e['chapter'],e['beat']):e for e in events}
+    for i,ch in enumerate(clock,1):
+        for j,d in enumerate(ch,1):
+            if (i,j) in emap:
+                e=emap[i,j];t=offset+e['stable_after']+.4
+                assert t<offset+d
+                name=f'state_{i:02d}_{j:02d}.jpg'
+                frame(p,t,name);stable_frames.append(dict(e,timestamp=t,frame=name))
+            offset+=d
+    (out/'state_report.json').write_text(json.dumps({'status':'STATE_TRACE_VERIFIED_VISUAL_REVIEW_REQUIRED','states':stable_frames},indent=2))
     paths=[];t=0.
     for i,ch in enumerate(clock):
         for j,d in enumerate(ch):
             paths.append(frame(p,t+d*.75,f'pilot_{i+1:02d}_{j+1:02d}.jpg'));t+=d
     sheet(paths,'pilot_contact.jpg')
-    log=(out/'render.log').read_text()
     warnings=re.findall(r'layout:\s*(\d+)\s+problems?',log)
     pace=re.findall(r'PACE chapter=(\d+) beat=(\d+) animation=([\d.]+)s read_hold=([\d.]+)s',log)
     assert len(pace)==beats,(len(pace),beats)

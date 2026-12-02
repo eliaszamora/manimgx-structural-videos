@@ -31,11 +31,12 @@ jobs:
         run: |
           python -m py_compile visual_v3/*.py
           python visual_v3/engineering.py
+          python visual_v3/states.py
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg espeak-ng libsndfile1 fonts-noto-core libvulkan1 mesa-vulkan-drivers libegl1 libgl1
           pip install manimgx==0.1.1 pillow
           mkdir -p visual_v3_build
-      - name: Render 12 silent preview states
+      - name: Render silent preview states
         run: |
           set -o pipefail
           V3_PREVIEW=1 manimgx render visual_v3/scene.py -r 1280x720 --fps 15 --crf 19 2>&1 | tee visual_v3_build/preview.log
@@ -79,6 +80,8 @@ jobs:
             visual_v3_build/pilot_*.jpg
             visual_v3_build/motion_*.jpg
             visual_v3_build/pacing_report.json
+            visual_v3_build/state_report.json
+            visual_v3_build/state_*.jpg
             visual_v3_build/report.json
             visual_v3_build/clock.json
             visual_v3_build/render.log
@@ -90,6 +93,9 @@ jobs:
           name: visual-v3-diagnostics
           path: |
             visual_v3_build/*.log
+            visual_v3_build/*report.json
+            visual_v3_build/state_*.jpg
+            visual_v3_build/pilot_*.jpg
             visual_v3_build/preview*.jpg
             visual_v3_build/preview_check.json
             visual_v3_build/preview.mp4

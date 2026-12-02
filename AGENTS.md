@@ -21,3 +21,10 @@ Este repositorio es exclusivamente para videos didácticos de ingeniería estruc
 7. **Entrega**: solo declarar `PASS` audiovisual si el último render corregido fue revisado. Los tests automáticos no sustituyen una inspección ingenieril.
 
 Las skills son guías para el agente: no son plugins de renderizado. Integrar sus criterios y scripts solo si se auditan dependencias y licencias.
+
+## Bloqueo de sustituciones y lecciones de hormigón armado
+
+- ManimGX auténtico y Kokoro `em_alex` son requisitos de publicación. Si falla la instalación, el render o la voz, detener la publicación y comunicar el bloqueo; no reemplazar por Pillow, Matplotlib, eSpeak u otro motor o narrador sin autorización explícita.
+- Conservar lecciones anteriores; usar directorios y workflows independientes.
+- Para secciones de hormigón armado, sustituir la comparación FEM de vigas por verificación independiente de compatibilidad, equilibrio axial, momentos y casos de fluencia. Validar también el primer momento del segmento circular si se descuenta hormigón parcialmente interceptado.
+- El reloj audiovisual debe proceder de cada fragmento de voz real. Inspeccionar cada capítulo y todos los fotogramas representativos; 1080p60 es objetivo de render nativo, no de reescalado. Un artefacto CI es candidato, no versión aprobada, hasta revisión audiovisual humana.

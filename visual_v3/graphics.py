@@ -80,7 +80,7 @@ def compatibility(p):
     items=[section_diagram(p,x,top,h,False,False),
            line(ruler,top+.05,ruler,Y(S.h)-.20,MUT,2),
            arrow(ruler,Y(S.h)-.20,ruler,Y(S.h)-.42,MUT),
-           math('y',ruler-.32,Y(S.h)-.39,42,MUT),
+           math('y',ruler+.35,Y(S.h)-.39,42,MUT),
            text('Sección',x,2.06,30,MUT),text('Deformación',1.05,2.06,30,MUT)]
     # Labels lie outside the ruler; stagger the adjacent bottom depths.
     for depth,lab,dy,col in [(0,'0',.12,MUT),(S.dp,"d'",.10,RED),
@@ -189,7 +189,7 @@ def pair_diagram(p,focus):
     for x,F,depth,lab,arm,t,tag,color in [
         (-2.8,p.Cc,p.a/2,r'C_c','z_c',r'T_1','concrete',RED),
         (2.8,p.Cs,S.dp,r"C'_s",'z_s',r'T_2','steel',GOLD)]:
-        active=tag==focus
+        active=tag==focus or focus=='both'
         col=color if active else MUT
         items.extend([text('Par del hormigón' if tag=='concrete' else 'Par del acero',x,2.12,29,col),
                       line(x,top,x,Y(S.h),GRID,2),
@@ -212,9 +212,9 @@ def phi_plot(et):
         xx=X(v);items.extend([line(xx,-1.25,xx,1.50,GRID,1),text(f'{v:.3f}',xx,-1.52,20,MUT)])
     items.extend([line(-2.75,-1.25,-2.75,1.5,MUT,2),line(-2.75,-1.25,2.75,-1.25,MUT,2),
                   math(r'\phi',-3.12,1.82,32),math(r'\varepsilon_t',2.95,-1.84,28),
-                  line(X(0),Y(.65),X(.002),Y(.65),TEAL,4),
-                  line(X(.002),Y(.65),X(.005),Y(.9),TEAL,4),
-                  line(X(.005),Y(.9),X(.007),Y(.9),TEAL,4),
+                  line(X(0),Y(.65),X(.002),Y(.65),TEAL if et<=.002 else MUT,4),
+                  line(X(.002),Y(.65),X(.005),Y(.9),TEAL if .002<et<.005 else MUT,4),
+                  line(X(.005),Y(.9),X(.007),Y(.9),TEAL if et>=.005 else MUT,4),
                   line(X(.004),-1.25,X(.004),1.50,GOLD,2),
                   dot(X(et),Y(phi(et)),GOLD,.10),
                   line(X(et),-1.25,X(et),Y(phi(et)),GOLD,1.5),

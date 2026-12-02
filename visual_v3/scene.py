@@ -4,9 +4,10 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from layout import *
 from engineering import response,phi,bisect,verify
-from graphics import compatibility,related,state_panel,residual_plot,phi_plot
+from graphics import compatibility,related,state_panel,residual_plot,phi_panel,pair_diagram
+from states import load_story,verify_states
 B=Path(__file__).parent
-STORY=json.loads((B/'pilot_story.json').read_text())
+STORY=load_story()
 PREVIEW=os.getenv('V3_PREVIEW')=='1'
 def anchored(obj,w,h):
     # Invisible fixed viewport keeps the diagram scale and origin stable between
@@ -14,46 +15,53 @@ def anchored(obj,w,h):
     anchor=m.Rectangle(width=w,height=h,stroke_width=0,fill_opacity=0)
     return group(anchor,obj)
 
-def panels(ch,beat):
+def panels(ch,b):
     kind=ch['kind']
     if kind=='deduction':
-        return [TEMPLATES[kind]['visual'].fit(anchored(compatibility(response(beat['c'])),6.4,4.6),minimum=.65)]
+        return [TEMPLATES[kind]['visual'].fit(anchored(compatibility(response(b['c'])),8.9,4.8),minimum=.65)]
     if kind=='dynamic':
         a=TEMPLATES[kind]
-        return [a['visual'].fit(anchored(state_panel(response(beat['c']),beat['lo'],beat['hi']),5.4,4.8),minimum=.65),
-                a['plot'].fit(anchored(residual_plot(beat['c'],beat['lo'],beat['hi']),6.6,4.2),minimum=.65)]
+        return [a['plot'].fit(anchored(residual_plot(b['c'],b['lo'],b['hi'],part='base'),7.5,4.8),minimum=.65),
+                a['plot'].fit(anchored(residual_plot(b['c'],b['lo'],b['hi'],part='state'),7.5,4.8),minimum=.65),
+                a['visual'].fit(anchored(state_panel(response(b['c']),b['lo'],b['hi']),5.8,4.8),minimum=.65)]
     if kind=='related':
-        return [TEMPLATES[kind]['visual'].fit(anchored(related(response(beat['c']),beat['arms']),13.2,4.3),minimum=.65)]
-    # Numerical chart with a separate explanation column.
-    return [TEMPLATES['deduction']['visual'].fit(anchored(phi_plot(beat['et']),7.0,4.6),minimum=.65)]
-def equations(ch,beat):
-    kind=ch['kind']
-    if kind in ('deduction','phi'):return board_rows(beat['eq'],TEMPLATES['deduction']['equations'])
-    return board_rows(beat['eq'],TEMPLATES[kind]['equations'],columns=2)
+        return [TEMPLATES[kind]['visual'].fit(anchored(related(response(b['c']),b['arms'],b.get('focus','')),13.2,4.3),minimum=.65)]
+    if kind=='pairs':
+        return [TEMPLATES['related']['visual'].fit(anchored(pair_diagram(response(b['c']),b['focus']),11.8,4.8),minimum=.65)]
+    return [TEMPLATES['phi']['visual'].fit(anchored(phi_panel(b['et']),7.2,4.9),minimum=.65)]
 
-# Shared timing constants. Voice slots are extended, never sped up or truncated.
+def row_colors(ch,b):
+    colors=[]
+    for s in b['eq']:
+        if s.startswith('z_c=') or s.startswith('C_c='):colors.append(RED)
+        elif s.startswith('z_s=') or s.startswith("C'_s="):colors.append(GOLD)
+        elif s.startswith('T='):colors.append(BLUE)
+        elif s.startswith('M_n=') or s.startswith('R(c'):colors.append(TEAL)
+        else:colors.append(WHITE)
+    return colors
+
+def equations(ch,b):
+    kind=ch['kind'];colors=row_colors(ch,b)
+    if kind in ('deduction','phi'):
+        return board_rows(b['eq'],TEMPLATES[kind]['equations'],slots=5,colors=colors)
+    template='related' if kind=='pairs' else kind
+    return board_rows(b['eq'],TEMPLATES[template]['equations'],columns=2,slots=2 if kind=='dynamic' else 4,colors=colors)
+
 from pacing import INTRO, TRANSITION, STEP_HOLD, WRITE, READ, OUTRO, MIN_HOLD
 
-def stages(ch,prev,beat,k):
-    """Each discrete state is calculated, not an arbitrary visual morph."""
-    if ch['kind']=='deduction' and prev['c']!=beat['c']:
-        return [dict(beat,c=prev['c']+(beat['c']-prev['c'])*i/6) for i in range(1,7)]
-    if ch['kind']=='dynamic' and k==1:
-        return [dict(beat,hi=180),beat]
-    if ch['kind']=='dynamic' and k==2:
-        return [dict(beat,c=c,lo=lo,hi=hi) for lo,hi,c,r in bisect()[1:4]]+[beat]
-    if ch['kind']=='phi' and prev['et']!=beat['et']:
-        return [dict(beat,et=et) for et in (.003,.004,.005)]
-    return [beat]
+def stages(ch,prev,b,k):
+    if ch['kind']=='deduction' and prev['c']!=b['c']:
+        return [dict(b,c=prev['c']+(b['c']-prev['c'])*i/6) for i in range(1,7)]
+    return [b]
 
 def physical_key(ch,b):
-    return tuple(b.get(key) for key in ('c','lo','hi','arms','et'))
+    return tuple(b.get(key) for key in ('c','lo','hi','arms','et','focus','phase'))
 
 def preflight():
-    verify();validate_templates()
+    verify();verify_states();validate_templates()
     for ch in STORY:
         for i,b in enumerate(ch['beats']):
-            assert 1<=len(b['eq'])<=(5 if ch['kind']=='deduction' else 4)
+            assert 1<=len(b['eq'])<=(5 if ch['kind'] in ('deduction','phi') else 4)
             panels(ch,b);equations(ch,b)
             if i:
                 for sample in stages(ch,ch['beats'][i-1],b,i):
@@ -82,39 +90,57 @@ class VisualPilot(m.Scene):
             drawn=[];shown=[];previous=[]
             for k,b in enumerate(ch['beats']):
                 spent=0.
-                if k==0:
-                    initial=dict(b,c=75) if ch['kind']=='dynamic' else b
-                    drawn=panels(ch,initial)
-                    self.play(*[m.FadeIn(o) for o in drawn],run_time=INTRO);spent+=INTRO
+                if ch['kind']=='dynamic':
+                    # Atomic state replacement: static axes stay; old numbers fade
+                    # out entirely before new markers, section and equations enter.
+                    targets=panels(ch,b); eqs=equations(ch,b)
+                    if k:
+                        self.play(*[m.FadeOut(o) for o in drawn[1:]+shown],run_time=.45)
+                        spent+=.45
+                        drawn=[drawn[0]]+targets[1:]
+                        self.play(*[m.FadeIn(o) for o in drawn[1:]+eqs],run_time=TRANSITION)
+                        spent+=TRANSITION
+                    else:
+                        drawn=targets
+                        self.play(*[m.FadeIn(o) for o in drawn+eqs],run_time=INTRO);spent+=INTRO
+                    shown=eqs;previous=b['eq']
+                    print('STATE '+json.dumps({'chapter':i+1,'beat':k+1,'c':b['c'],'lo':b['lo'],'hi':b['hi'],'phase':b['phase'],'iteration':b['iteration'],'eq':b['eq'],'stable_after':spent}),flush=True)
                     self.wait(STEP_HOLD);spent+=STEP_HOLD
-                    if ch['kind']=='dynamic':
-                        next_items=panels(ch,b)
-                        self.play(*[m.Transform(o,n) for o,n in zip(drawn,next_items)],run_time=1.2)
-                        spent+=1.2
-                        self.wait(1.4);spent+=1.4
-                elif physical_key(ch,ch['beats'][k-1])!=physical_key(ch,b):
-                    samples=stages(ch,ch['beats'][k-1],b,k)
-                    for sample in samples:
-                        next_items=panels(ch,sample)
-                        assert len(drawn)==len(next_items)
-                        # The strain sweep is one gradual movement, whereas
-                        # bisection and phi are separate decisions to inspect.
-                        duration=.65 if ch['kind']=='deduction' else TRANSITION
-                        hold=.20 if ch['kind']=='deduction' else STEP_HOLD
-                        self.play(*[m.Transform(o,n) for o,n in zip(drawn,next_items)],run_time=duration)
-                        self.wait(hold);spent+=duration+hold
-                targets=equations(ch,b)
-                keep=0
-                if len(previous)==len(b['eq']) or ch['kind'] in ('deduction','phi'):
-                    while keep<min(len(previous),len(b['eq'])) and previous[keep]==b['eq'][keep] and keep!=len(previous)-1 and keep!=len(b['eq'])-1:
+                else:
+                    if k==0:
+                        drawn=panels(ch,b)
+                        self.play(*[m.FadeIn(o) for o in drawn],run_time=INTRO);spent+=INTRO
+                        self.wait(STEP_HOLD);spent+=STEP_HOLD
+                    elif physical_key(ch,ch['beats'][k-1])!=physical_key(ch,b):
+                        # Remove obsolete numerical expressions before physical change.
+                        if ch['kind']=='phi':
+                            keep=min(4,len(shown))
+                            if shown[keep:]:
+                                self.play(*[m.FadeOut(o) for o in shown[keep:]],run_time=.45);spent+=.45
+                            shown=shown[:keep];previous=previous[:keep]
+                            self.play(*[m.FadeOut(o) for o in drawn],run_time=.35);spent+=.35
+                            drawn=panels(ch,b)
+                            self.play(*[m.FadeIn(o) for o in drawn],run_time=.75);spent+=.75
+                            self.wait(STEP_HOLD);spent+=STEP_HOLD
+                        else:
+                            samples=stages(ch,ch['beats'][k-1],b,k)
+                            for sample in samples:
+                                next_items=panels(ch,sample)
+                                duration=.65 if len(samples)>1 else TRANSITION
+                                hold=.20 if len(samples)>1 else STEP_HOLD
+                                self.play(*[m.Transform(o,n) for o,n in zip(drawn,next_items)],run_time=duration)
+                                self.wait(hold);spent+=duration+hold
+                    targets=equations(ch,b)
+                    keep=0
+                    while keep<min(len(previous),len(b['eq'])) and previous[keep]==b['eq'][keep]:
                         keep+=1
-                if shown[keep:]:
-                    self.play(*[m.FadeOut(o) for o in shown[keep:]],run_time=.45);spent+=.45
-                shown=shown[:keep]
-                for o in targets[keep:]:
-                    self.play(m.Write(o),run_time=WRITE);spent+=WRITE;shown.append(o)
-                    self.wait(READ);spent+=READ
-                previous=b['eq']
+                    if shown[keep:]:
+                        self.play(*[m.FadeOut(o) for o in shown[keep:]],run_time=.45);spent+=.45
+                    shown=shown[:keep]
+                    for o in targets[keep:]:
+                        self.play(m.Write(o),run_time=WRITE);spent+=WRITE;shown.append(o)
+                        self.wait(READ);spent+=READ
+                    previous=b['eq']
                 end=k==len(ch['beats'])-1
                 rest=clock[i][k]-spent-(OUTRO if end else 0.)
                 assert rest>=MIN_HOLD-1e-6,(i,k,rest)

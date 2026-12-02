@@ -1,0 +1,425 @@
+[
+  [
+    "01",
+    "De la carga a la flexión",
+    "beam",
+    [
+      [
+        "Una viga apoyada se curva al recibir cargas verticales. La deformada que veremos está exagerada para que podamos distinguirla.",
+        ""
+      ],
+      [
+        "Al curvarse hacia abajo, las fibras superiores se acortan y las inferiores se alargan. La sección plana gira; no se rompe en dos piezas.",
+        ""
+      ],
+      [
+        "La compresión y la tracción son tensiones longitudinales internas, no fuerzas externas adicionales. El momento flector es su resultante respecto de un punto de la sección.",
+        "M=\\int_A \\sigma(y)(y-y_0)\\,dA"
+      ]
+    ]
+  ],
+  [
+    "02",
+    "¿Por qué colocar acero arriba?",
+    "compare",
+    [
+      [
+        "En una sección simplemente armada, el acero inferior resiste la tracción y el hormigón superior aporta la compresión. Despreciamos la resistencia a tracción del hormigón en el estado nominal.",
+        ""
+      ],
+      [
+        "En una sección doblemente armada agregamos barras cerca de la cara superior. Aumenta la capacidad de compresión disponible cuando las dimensiones están limitadas.",
+        ""
+      ],
+      [
+        "La armadura superior no siempre está comprimida. Depende del sentido de flexión y de la profundidad del eje neutro. Analizaremos momento positivo sin fuerza axial.",
+        "N=0"
+      ]
+    ]
+  ],
+  [
+    "03",
+    "Geometría y áreas de refuerzo",
+    "geometry",
+    [
+      [
+        "Medimos la profundidad desde la cara superior: be es el ancho, hache la altura, de la profundidad efectiva al centro de las barras inferiores y de prima la profundidad al centro de las superiores.",
+        "0<d'<d<h"
+      ],
+      [
+        "El área de una barra circular es pi por el cuadrado del diámetro dividido por cuatro. Sumamos todas las barras de cada capa.",
+        "A_s=\\sum_i\\frac{\\pi D_i^2}{4}"
+      ],
+      [
+        "La sección de ejemplo tiene trescientos milímetros de ancho y quinientos cincuenta de alto. Cuatro barras de veinticinco abajo, dos de veinte arriba.",
+        "A_s=1963.50,\\quad A'_s=628.32\\ \\mathrm{mm}^2"
+      ]
+    ]
+  ],
+  [
+    "04",
+    "Compatibilidad: secciones planas",
+    "strain",
+    [
+      [
+        "La hipótesis de Bernoulli afirma que las secciones planas permanecen planas. Por adherencia perfecta el acero y el hormigón a igual profundidad tienen igual deformación longitudinal.",
+        ""
+      ],
+      [
+        "El eje neutro está a profundidad ce, donde la deformación es cero. La pendiente del diagrama es la curvatura. Adoptamos tracción positiva y compresión negativa.",
+        "\\varepsilon(y)=\\kappa(y-c)"
+      ],
+      [
+        "Para la resistencia nominal, fijamos la deformación extrema del hormigón en menos cero coma cero cero tres. Sustituimos y despejamos la curvatura.",
+        "-0.003=-\\kappa c"
+      ],
+      [
+        "Por lo tanto, la curvatura vale cero coma cero cero tres sobre ce. Esto no describe toda la respuesta desde carga cero: es la condición límite nominal.",
+        "\\kappa=\\frac{0.003}{c}"
+      ]
+    ]
+  ],
+  [
+    "05",
+    "Deformación del acero inferior",
+    "strain",
+    [
+      [
+        "Buscamos la deformación a la profundidad de. El triángulo desde el eje neutro hasta esa barra tiene altura de menos ce.",
+        "\\frac{\\varepsilon_s}{d-c}=\\frac{0.003}{c}"
+      ],
+      [
+        "Al multiplicar por de menos ce obtenemos la ecuación buscada. Mientras de sea mayor que ce la deformación será positiva.",
+        "\\varepsilon_s=0.003\\frac{d-c}{c}"
+      ],
+      [
+        "Al aumentar ce disminuye la deformación inferior. Esto importa porque la resistencia del acero y el factor de reducción dependen de ella.",
+        "\\varepsilon_s=0.003\\left(\\frac{d}{c}-1\\right)"
+      ]
+    ]
+  ],
+  [
+    "06",
+    "Deformación del acero superior",
+    "strain",
+    [
+      [
+        "Aplicamos la misma recta en la profundidad de prima, sin inventar una segunda hipótesis.",
+        "\\varepsilon'_s=\\kappa(d'-c)"
+      ],
+      [
+        "Si ce supera de prima, el acero superior se comprime. Si ce es menor, se tracciona. Si coinciden, la deformación es cero.",
+        "\\varepsilon'_s=0.003\\frac{d'-c}{c}"
+      ],
+      [
+        "La deformación superior generalmente es menor en magnitud que la extrema del hormigón. No podemos suponer que alcanzó la fluencia.",
+        "\\varepsilon'_s=-0.003\\left(1-\\frac{d'}{c}\\right)"
+      ]
+    ]
+  ],
+  [
+    "07",
+    "Ley constitutiva del acero",
+    "steel",
+    [
+      [
+        "La tensión es el módulo de elasticidad multiplicado por la deformación mientras el acero permanezca elástico. El modelo elastoplástico perfecto limita la tensión a más o menos la tensión de fluencia.",
+        "f_s=E_s\\varepsilon_s\\quad (|\\varepsilon_s|\\leq\\varepsilon_y)"
+      ],
+      [
+        "Con módulo de doscientos mil megapascales y fluencia de cuatrocientos veinte, la deformación de fluencia vale cero coma cero cero dos uno.",
+        "\\varepsilon_y=\\frac{420}{200000}=0.0021"
+      ],
+      [
+        "La misma ley sirve para las barras inferiores y superiores. La función de saturación conserva el signo.",
+        "f_i=\\max(-f_y,\\min(f_y,E_s\\varepsilon_i))"
+      ]
+    ]
+  ],
+  [
+    "08",
+    "¿Cuándo fluye la armadura superior?",
+    "strain",
+    [
+      [
+        "Para que el acero superior fluya en compresión, su deformación debe ser igual o más negativa que menos la deformación de fluencia.",
+        "0.003(1-d'/c)\\geq\\varepsilon_y"
+      ],
+      [
+        "Despejamos ce. Esta desigualdad supone que la deformación de fluencia es menor que cero coma cero cero tres y que de prima es positiva.",
+        "c\\geq\\frac{d'}{1-\\varepsilon_y/0.003}"
+      ],
+      [
+        "Para de prima igual a sesenta milímetros, el umbral es doscientos milímetros. Por debajo, puede estar comprimido sin haber fluido.",
+        "c_y'=\\frac{60}{1-0.0021/0.003}=200\\ \\mathrm{mm}"
+      ]
+    ]
+  ],
+  [
+    "09",
+    "El bloque equivalente de Whitney",
+    "block",
+    [
+      [
+        "La distribución real de tensión del hormigón comprimido no es rectangular. El bloque equivalente representa una resultante aproximada en el estado nominal.",
+        ""
+      ],
+      [
+        "El ACI tres dieciocho de dos mil ocho usa intensidad de cero coma ochenta y cinco efe ce prima y profundidad a igual a beta uno por ce.",
+        "q=0.85f'_c,\\qquad a=\\beta_1c"
+      ],
+      [
+        "Beta uno vale cero coma ochenta y cinco hasta veintiocho megapascales; después disminuye con un límite inferior de cero coma sesenta y cinco.",
+        "\\beta_1=\\max(0.65,0.85-0.05\\max(0,(f'_c-28)/7))"
+      ]
+    ]
+  ],
+  [
+    "10",
+    "Resultante de compresión",
+    "block",
+    [
+      [
+        "Integramos la tensión uniforme sobre el ancho be y profundidad a. La fuerza algebraica es negativa; usaremos ce sub ce como magnitud positiva.",
+        "N_c=\\int_0^a(-q)b\\,dy=-qba"
+      ],
+      [
+        "El centroide de la distribución rectangular está a mitad de a. El brazo respecto del acero inferior vale de menos a medios.",
+        "C_c=qba,\\quad y_c=a/2"
+      ],
+      [
+        "No confundas la profundidad del bloque con el eje neutro. La deformación sigue siendo lineal hasta ce, mientras que el bloque equivalente termina en a.",
+        "a=\\beta_1c<c"
+      ]
+    ]
+  ],
+  [
+    "11",
+    "El acero ocupa volumen de hormigón",
+    "block",
+    [
+      [
+        "Al calcular la resultante con el rectángulo bruto, incluimos ficticiamente hormigón en el lugar que ocupan las barras. Para no contar dos veces ese material debemos corregir la fuerza.",
+        ""
+      ],
+      [
+        "Si la armadura superior está completamente dentro del bloque y comprimida, su fuerza neta es su compresión menos la compresión ficticia del hormigón desplazado.",
+        "C'_s=A'_s(-f'_s-q)"
+      ],
+      [
+        "Si las barras están completamente fuera del bloque, no se descuenta hormigón. La fórmula general suma el acero y restituye el área interceptada con signo positivo.",
+        "N=-qba+\\sum_i(A_if_i+qA_{i,\\mathrm{int}})"
+      ]
+    ]
+  ],
+  [
+    "12",
+    "Intersección parcial de una barra",
+    "circle",
+    [
+      [
+        "Al desplazar el borde del bloque, una barra puede quedar parcialmente interceptada. Usamos un círculo de radio erre y u igual a la profundidad del bloque menos la profundidad del centro.",
+        "u=a-y_i"
+      ],
+      [
+        "La anchura de una cuerda horizontal a coordenada z es dos veces la raíz cuadrada de erre al cuadrado menos z al cuadrado. Integrarla da el área interceptada.",
+        "A_{\\mathrm{int}}=\\int_{-r}^{u}2\\sqrt{r^2-z^2}\\,dz"
+      ],
+      [
+        "La primitiva evaluada en menos erre y u da esta expresión. Fuera del intervalo, el área es cero o el área completa del círculo.",
+        "A_{\\mathrm{int}}=r^2(\\arcsin(u/r)+\\pi/2)+u\\sqrt{r^2-u^2}"
+      ],
+      [
+        "Para momentos exactos de la corrección parcial, integramos además la coordenada multiplicada por la cuerda. El esfuerzo de la barra sigue siendo una aproximación evaluada en su centro.",
+        "S_{\\mathrm{int}}=-\\frac23(r^2-u^2)^{3/2}"
+      ]
+    ]
+  ],
+  [
+    "13",
+    "Equilibrio de fuerzas",
+    "forces",
+    [
+      [
+        "Cortamos la sección. Como no hay fuerza axial exterior, las fuerzas internas longitudinales se anulan. En el caso habitual hay una tracción inferior y dos contribuciones de compresión.",
+        "T-C_c-C'_s=0"
+      ],
+      [
+        "La tracción vale el área inferior por su tensión. El hormigón aporta el ancho por la profundidad del bloque y su intensidad. Sustituimos.",
+        "A_sf_s=q b\\beta_1c+A'_s(-f'_s-q)"
+      ],
+      [
+        "Todas estas cantidades dependen de ce, salvo los datos geométricos y los materiales. El equilibrio determina el eje neutro, no al revés.",
+        "R(c)=A_sf_s(c)-C_c(c)-C'_s(c)=0"
+      ]
+    ]
+  ],
+  [
+    "14",
+    "Encontrar la raíz por bisección",
+    "root",
+    [
+      [
+        "Definimos el residual como la suma algebraica de fuerzas. Evaluamos el modelo en dos valores de ce con signos opuestos. Para este ejemplo, sesenta y ciento ochenta milímetros encierran la solución.",
+        "R(c_L)R(c_R)<0"
+      ],
+      [
+        "Evaluamos el punto medio. Si tiene el mismo signo que el extremo izquierdo, reemplazamos ese extremo; si no, reemplazamos el derecho.",
+        "c_m=\\frac{c_L+c_R}{2}"
+      ],
+      [
+        "Repetimos. El intervalo se reduce a la mitad en cada iteración. La corrección continua del área circular evita saltos artificiales del residual.",
+        "c\\approx119.896\\ \\mathrm{mm}"
+      ]
+    ]
+  ],
+  [
+    "15",
+    "Momento nominal: brazos de palanca",
+    "forces",
+    [
+      [
+        "Ahora tomamos momentos respecto de la línea de acción del acero inferior. Esa fuerza tiene brazo cero. El bloque de hormigón y la armadura superior sí generan momentos.",
+        "z_c=d-a/2,\\qquad z_s=d-d'"
+      ],
+      [
+        "Multiplicamos cada magnitud de compresión por su brazo y sumamos. Esta fórmula usa armadura superior enteramente dentro del bloque.",
+        "M_n=C_c(d-a/2)+C'_s(d-d')"
+      ],
+      [
+        "Si hay intersección parcial, usamos la resultante bruta y los primeros momentos de cada área desplazada. No se puede ubicar automáticamente esa corrección en el centro de la barra.",
+        "M_n=qba(d-a/2)-\\sum_i[A_if_i(d-y_i)+q((d-y_i)A_{\\mathrm{int},i}-S_i)]"
+      ]
+    ]
+  ],
+  [
+    "16",
+    "Ductilidad y resistencia de diseño",
+    "phi",
+    [
+      [
+        "El momento nominal no es la resistencia de diseño. Para una sección no pretensada con estribos, el ACI tres dieciocho de dos mil ocho establece un factor de reducción asociado a la deformación extrema de tracción.",
+        "\\phi M_n\\geq M_u"
+      ],
+      [
+        "Para acero grado cuatrocientos veinte se puede usar cero coma cero cero dos como límite controlado por compresión. Desde cero coma cero cero cinco la sección es controlada por tracción.",
+        "\\phi=0.65\\quad(\\varepsilon_t\\leq0.002)"
+      ],
+      [
+        "En la zona de transición se interpola linealmente. Además, las vigas no pretensadas con baja carga axial tienen una exigencia de deformación mínima de cero coma cero cero cuatro.",
+        "\\phi=0.65+0.25\\frac{\\varepsilon_t-0.002}{0.003}"
+      ],
+      [
+        "Si la deformación extrema alcanza cero coma cero cero cinco, fi vale cero coma noventa. No confundas ese umbral con el mínimo de cero coma cero cero cuatro.",
+        "\\phi=0.90\\quad(\\varepsilon_t\\geq0.005)"
+      ]
+    ]
+  ],
+  [
+    "17",
+    "Ejemplo: datos y compatibilidad",
+    "strain",
+    [
+      [
+        "Usamos el ejemplo de trescientos por quinientos cincuenta milímetros, profundidad efectiva quinientos, de prima sesenta, hormigón de veinticinco y acero de cuatrocientos veinte.",
+        "c=119.896,\\quad a=101.912\\ \\mathrm{mm}"
+      ],
+      [
+        "Sustituimos ce en ambas ecuaciones de compatibilidad. El acero inferior está en tracción y el superior está comprimido.",
+        "\\varepsilon_s=+0.009511,\\quad\\varepsilon'_s=-0.001499"
+      ],
+      [
+        "El inferior fluye, el superior no. Calculamos las tensiones reales en el modelo en lugar de imponer cuatrocientos veinte a ambos.",
+        "f_s=420,\\quad f'_s=-299.74\\ \\mathrm{MPa}"
+      ]
+    ]
+  ],
+  [
+    "18",
+    "Ejemplo: fuerzas y momento",
+    "forces",
+    [
+      [
+        "Multiplicamos área y tensión inferior. Obtenemos ochocientos veinticuatro coma sesenta y siete kilonewtons de tracción.",
+        "T=824.67\\ \\mathrm{kN}"
+      ],
+      [
+        "Como toda el área superior está dentro del bloque, descontamos el hormigón desplazado. Ambas compresiones suman la tracción.",
+        "C_c=649.69,\\quad C'_s=174.98\\ \\mathrm{kN}"
+      ],
+      [
+        "Los brazos son cuatrocientos cuarenta y nueve coma cero cuatro y cuatrocientos cuarenta milímetros. Multiplicamos y sumamos.",
+        "M_n=649.69(0.44904)+174.98(0.44)"
+      ],
+      [
+        "El momento nominal es trescientos sesenta y ocho coma setenta y tres kilonewton metro. Como la deformación supera cero coma cero cero cinco, la resistencia de diseño resulta trescientos treinta y uno coma ochenta y seis.",
+        "\\phi M_n=0.90(368.73)=331.86\\ \\mathrm{kN\\,m}"
+      ]
+    ]
+  ],
+  [
+    "19",
+    "Diseño: separar dos pares internos",
+    "forces",
+    [
+      [
+        "Hasta aquí analizamos armaduras conocidas. Para diseñar, podemos fijar una deformación de tracción objetivo, obtener ce y calcular el momento aportado por el bloque de hormigón.",
+        "c=\\frac{0.003d}{0.003+\\varepsilon_t}"
+      ],
+      [
+        "Si el momento nominal requerido es mayor que ese primer aporte, el momento adicional lo aporta un par formado por el acero superior y un incremento del acero inferior.",
+        "M_{n2}=\\frac{M_u}{\\phi}-C_c(d-a/2)"
+      ],
+      [
+        "Despejamos la fuerza de compresión adicional dividiendo por el brazo entre las dos armaduras. Luego calculamos el área superior, sin asumir fluencia.",
+        "A'_s=\\frac{M_{n2}}{(d-d')(-f'_s-q)}"
+      ],
+      [
+        "La armadura inferior se obtiene por equilibrio, usando la tensión inferior compatible. Esto es válido para el caso de compresión neta positiva y barras superiores enteramente en el bloque.",
+        "A_s=\\frac{C_c+C'_s}{f_s}"
+      ]
+    ]
+  ],
+  [
+    "20",
+    "Diseño: ejemplo con momento de 450 kN m",
+    "forces",
+    [
+      [
+        "Para un momento mayorado de cuatrocientos cincuenta kilonewton metro, elegimos deformación de tracción cero coma cero cero cinco y fi cero coma noventa.",
+        "M_{n,\\mathrm{req}}=500\\ \\mathrm{kN\\,m},\\quad c=187.5\\ \\mathrm{mm}"
+      ],
+      [
+        "El bloque aporta aproximadamente cuatrocientos veintisiete coma cero cuatro kilonewton metro. El momento restante es setenta y dos coma noventa y seis.",
+        "M_{n2}=72.96\\ \\mathrm{kN\\,m}"
+      ],
+      [
+        "La tensión superior es menos cuatrocientos ocho megapascales. Calculamos su área descontando los veintiuno coma veinticinco megapascales del hormigón desplazado.",
+        "A'_s=\\frac{72960000}{440(408-21.25)}=428.76\\ \\mathrm{mm}^2"
+      ],
+      [
+        "La armadura inferior requerida es aproximadamente dos mil ochocientos catorce milímetros cuadrados. Elegimos barras comerciales y volvemos a analizar la sección, incluidos límites de armadura y detallamiento.",
+        "A_s=\\frac{1016015.625+165818.18}{420}\\approx2814\\ \\mathrm{mm}^2"
+      ]
+    ]
+  ],
+  [
+    "21",
+    "Resumen: no memorizar, deducir",
+    "strain",
+    [
+      [
+        "El flujo de trabajo comienza por compatibilidad de deformaciones, continúa con la ley constitutiva, luego equilibrio de fuerzas, y finalmente equilibrio de momentos.",
+        "\\varepsilon\\longrightarrow f\\longrightarrow N=0\\longrightarrow M_n"
+      ],
+      [
+        "La armadura de arriba puede estar comprimida sin fluir. El bloque equivalente desplaza hormigón donde hay acero. El eje neutro debe satisfacer el equilibrio.",
+        "\\phi M_n\\geq M_u"
+      ],
+      [
+        "Esta clase analiza flexión de una sección rectangular con el modelo del ACI tres dieciocho de dos mil ocho. No reemplaza las verificaciones de corte, servicio, anclaje, confinamiento ni detallamiento sísmico chileno.",
+        ""
+      ]
+    ]
+  ]
+]

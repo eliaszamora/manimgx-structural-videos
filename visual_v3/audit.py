@@ -33,8 +33,11 @@ if mode=='preview':
         with Image.open(path) as im:
             sd=ImageStat.Stat(im.convert('L')).stddev[0]
             if sd<=3:invalid.append((path.name,sd))
-    (out/'preview_check.json').write_text(json.dumps({'frames':len(paths),'low_contrast':invalid},indent=2))
+    preview_log=(out/'preview.log').read_text()
+    warnings=[int(n) for n in re.findall(r'layout:\s*(\d+)\s+problems?',preview_log)]
+    (out/'preview_check.json').write_text(json.dumps({'frames':len(paths),'low_contrast':invalid,'layout_warning_counts':warnings,'note':'No positive count does not substitute visual review'},indent=2))
     assert not invalid,invalid
+    assert not any(warnings),('Preview layout gate: fix reported issues before narrated render',warnings)
 elif mode=='pilot':
     clock=json.loads((out/'clock.json').read_text())
     dur=sum(map(sum,clock));native=out/'native.mp4'
@@ -53,7 +56,7 @@ elif mode=='pilot':
         assert (e['chapter'],e['beat'])==(i,j)
         for key in ('c','lo','hi','phase','iteration','eq'):
             assert e[key]==b[key],(key,e,b)
-    stable_frames=[];offset=0.
+    stable_frames=[];transition_frames=[];offset=0.
     emap={(e['chapter'],e['beat']):e for e in events}
     for i,ch in enumerate(clock,1):
         for j,d in enumerate(ch,1):
@@ -62,8 +65,12 @@ elif mode=='pilot':
                 assert t<offset+d
                 name=f'state_{i:02d}_{j:02d}.jpg'
                 frame(p,t,name);stable_frames.append(dict(e,timestamp=t,frame=name))
+                if j>1:
+                    for label,dt in [('before',-.15),('during',.85),('after',e['stable_after']+.2)]:
+                        dest=f'transition_{i:02d}_{j:02d}_{label}.jpg'
+                        frame(p,offset+dt,dest);transition_frames.append({'chapter':i,'beat':j,'phase':label,'timestamp':offset+dt,'frame':dest})
             offset+=d
-    (out/'state_report.json').write_text(json.dumps({'status':'STATE_TRACE_VERIFIED_VISUAL_REVIEW_REQUIRED','states':stable_frames},indent=2))
+    (out/'state_report.json').write_text(json.dumps({'status':'STATE_TRACE_VERIFIED_VISUAL_REVIEW_REQUIRED','states':stable_frames,'transitions':transition_frames},indent=2))
     paths=[];t=0.
     for i,ch in enumerate(clock):
         for j,d in enumerate(ch):

@@ -8,18 +8,24 @@ from graphics import compatibility,related,state_panel,residual_plot,phi_plot
 B=Path(__file__).parent
 STORY=json.loads((B/'pilot_story.json').read_text())
 PREVIEW=os.getenv('V3_PREVIEW')=='1'
+def anchored(obj,w,h):
+    # Invisible fixed viewport keeps the diagram scale and origin stable between
+    # states, even when a changing numeric label alters its natural bounds.
+    anchor=m.Rectangle(width=w,height=h,stroke_width=0,fill_opacity=0)
+    return group(anchor,obj)
+
 def panels(ch,beat):
     kind=ch['kind']
     if kind=='deduction':
-        return [TEMPLATES[kind]['visual'].fit(compatibility(response(beat['c'])),minimum=.65)]
+        return [TEMPLATES[kind]['visual'].fit(anchored(compatibility(response(beat['c'])),6.4,4.6),minimum=.65)]
     if kind=='dynamic':
         a=TEMPLATES[kind]
-        return [a['visual'].fit(state_panel(response(beat['c']),beat['lo'],beat['hi']),minimum=.65),
-                a['plot'].fit(residual_plot(beat['c'],beat['lo'],beat['hi']),minimum=.65)]
+        return [a['visual'].fit(anchored(state_panel(response(beat['c']),beat['lo'],beat['hi']),5.4,4.8),minimum=.65),
+                a['plot'].fit(anchored(residual_plot(beat['c'],beat['lo'],beat['hi']),6.6,4.2),minimum=.65)]
     if kind=='related':
-        return [TEMPLATES[kind]['visual'].fit(related(response(beat['c']),beat['arms']),minimum=.65)]
+        return [TEMPLATES[kind]['visual'].fit(anchored(related(response(beat['c']),beat['arms']),13.2,4.2),minimum=.65)]
     # Numerical chart with a separate explanation column.
-    return [TEMPLATES['deduction']['visual'].fit(phi_plot(beat['et']),minimum=.65)]
+    return [TEMPLATES['deduction']['visual'].fit(anchored(phi_plot(beat['et']),7.0,4.6),minimum=.65)]
 def equations(ch,beat):
     kind=ch['kind']
     if kind in ('deduction','phi'):return board_rows(beat['eq'],TEMPLATES['deduction']['equations'])

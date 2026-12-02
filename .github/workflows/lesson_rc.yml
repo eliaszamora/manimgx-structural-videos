@@ -1,11 +1,6 @@
 name: RC doblemente armada - ManimGX + Kokoro
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'lesson_rc/**'
-      - '.github/workflows/lesson_rc.yml'
 permissions:
   contents: read
 jobs:

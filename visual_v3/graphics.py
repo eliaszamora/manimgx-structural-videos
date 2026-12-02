@@ -5,7 +5,7 @@ from math import pi
 
 def dimension(x,y1,y2,label,side=1):
     return group(line(x,y1,x,y2,MUT),line(x-.09,y1,x+.09,y1,MUT),line(x-.09,y2,x+.09,y2,MUT),
-                 math(label,x+side*.31,(y1+y2)/2,26,MUT))
+                 math(label,x+side*.35,(y1+y2)/2,34,MUT))
 
 def section_diagram(p,x=0,top=1.4,h=2.8,block=True,dimensions=False):
     Y=lambda d:top-h*d/S.h
@@ -32,15 +32,15 @@ def strain_diagram(p,x=0,top=1.4,h=2.8,scale=80.):
            line(X(0),top,X(S.h),Y(S.h),WHITE,3),
            line(x,Y(S.dp),X(S.dp),Y(S.dp),RED,3),
            line(x,Y(S.d),X(S.d),Y(S.d),BLUE,3),
-           math(r'-0.003',x-.22,top+.24,23,RED),
-           math(r'\varepsilon_s',X(S.d)+.11,Y(S.d)-.24,25,BLUE)]
+           math(r'-0.003',x-.34,top+.34,32,RED),
+           math(r'\varepsilon_s',X(S.d)+.30,Y(S.d)+.20,34,BLUE)]
     return group(*items)
 
 def whitney_diagram(p,x=0,top=1.4,h=2.8,width=.85):
     ya=top-h*p.a/S.h
     return group(line(x,top+.10,x,top-h-.10,MUT,2),
                  polygon([(x,top),(x-width,top),(x-width,ya),(x,ya)],RED,.32),
-                 math(r'-0.85f_c^\prime',x-width/2,top+.22,23,RED),
+                 math(r'-0.85f_c^\prime',x-width/2-.12,top+.36,31,RED),
                  dimension(x+.23,top,ya,'a'))
 
 def force_diagram(p,x=0,top=1.4,h=2.8,scale=.0000011,arms=False):
@@ -55,10 +55,10 @@ def force_diagram(p,x=0,top=1.4,h=2.8,scale=.0000011,arms=False):
         arrow(x+.70,ys,x+.70-scale*p.Cs,ys,GOLD),
         arrow(x,yt,x+scale*p.T,yt,BLUE),
         line(x-.20-scale*p.Cc,yc,x-.90,yc+.43,RED,1.5),
-        math(r'C_c',x-1.00,yc+.62,26,RED),
-        line(x+.70-scale*p.Cs,ys,x+.64,ys-.53,GOLD,1.5),
-        math(r"C'_s",x+.64,ys-.69,26,GOLD),
-        math('T',x+scale*p.T/2,yt-.30,27,BLUE)]
+        math(r'C_c',x-1.08,yc+.62,34,RED),
+        line(x+.70-scale*p.Cs,ys,x+.64,ys-.40,GOLD,1.5),
+        math(r"C'_s",x+.64,ys-.78,34,GOLD),
+        math('T',x+scale*p.T/2,yt-.34,34,BLUE)]
     if arms:
         items.extend([dimension(x+1.15,yc,yt,'z_c'),dimension(x+1.77,ys,yt,'z_s')])
     return group(*items)
@@ -91,11 +91,11 @@ def residual_plot(c,lo,hi):
     Y=lambda v:-.12+v/1000/800*1.45
     items=[]
     for k in (-600,-300,0,300,600):
-        yy=Y(k*1000);items.extend([line(-2.65,yy,2.65,yy,GRID,1),text(str(k),-2.98,yy,19,MUT)])
+        yy=Y(k*1000);items.extend([line(-2.65,yy,2.65,yy,GRID,1),text(str(k),-3.14,yy,24,MUT)])
     for v in (75,100,125,150,175,200):
-        xx=X(v);items.extend([line(xx,-1.42,xx,1.30,GRID,1),text(str(v),xx,-1.64,19,MUT)])
+        xx=X(v);items.extend([line(xx,-1.42,xx,1.30,GRID,1),text(str(v),xx,-1.67,24,MUT)])
     items.extend([line(-2.65,-1.42,-2.65,1.30,MUT,2),line(-2.65,Y(0),2.65,Y(0),MUT,2),
-                  text('R(c) [kN]',-2.1,1.60,23,MUT),text('c [mm]',2.08,-1.91,21,MUT)])
+                  text('R(c) [kN]',-2.1,1.60,23,MUT),text('c [mm]',2.08,-2.02,24,MUT)])
     points=[(X(v),Y(response(v).R)) for v in range(75,201)]
     items.extend(line(x,y,X2,Y2,TEAL,2.5) for (x,y),(X2,Y2) in zip(points,points[1:]))
     for v in (lo,hi):

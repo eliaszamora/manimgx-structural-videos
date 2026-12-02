@@ -1,0 +1,192 @@
+name: RC - parallel production
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        type: choice
+        options: [draft, review, final]
+        default: final
+  push:
+    branches: [main]
+    paths: ['production/rc_render_request.json']
+permissions:
+  contents: read
+concurrency:
+  group: rc-parallel-production
+  cancel-in-progress: false
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      statuses: write
+    outputs:
+      quality: ${{ steps.config.outputs.quality }}
+      started: ${{ steps.config.outputs.started }}
+    steps:
+      - name: Expose run URL to the authenticated chat connector
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=pending -f context=rc-parallel -f target_url="$RUN_URL" -f description="RC render queued"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate request
+        id: config
+        env:
+          INPUT_QUALITY: ${{ inputs.quality }}
+        run: |
+          python3 - <<'PY'
+          import json,os,time
+          from pathlib import Path
+          quality=os.environ.get('INPUT_QUALITY') or json.loads(Path('production/rc_render_request.json').read_text())['quality']
+          assert quality in ('draft','review','final')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('quality='+quality,file=f)
+              print('started='+str(int(time.time())),file=f)
+          PY
+  engineering:
+    needs: start
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install scipy
+          python -m py_compile lesson_rc/*.py
+          python lesson_rc/model.py
+          python lesson_rc/check.py
+          python -m unittest discover -s qa -p 'test_*.py'
+  render:
+    needs: [start, engineering]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0,1,2,3]
+    env:
+      QUALITY: ${{ needs.start.outputs.quality }}
+      SHARD: ${{ matrix.shard }}
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore validated audio and video caches
+        uses: actions/cache@v4
+        with:
+          path: rc_cache
+          key: rc-parallel-v1-${{ runner.os }}-${{ matrix.shard }}-${{ needs.start.outputs.quality }}-${{ hashFiles('lesson_rc/scene.py','lesson_rc/model.py','lesson_rc/story.json','lesson_rc/parallel_*.py') }}
+          restore-keys: |
+            rc-parallel-v1-${{ runner.os }}-${{ matrix.shard }}-${{ needs.start.outputs.quality }}-
+      - name: Restore Kokoro model downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: rc-kokoro-model-0.9.4-v1
+      - name: Install shared system dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng libsndfile1 fonts-noto-core libvulkan1 mesa-vulkan-drivers libegl1 libgl1
+      - name: Install CPU-only PyTorch and Kokoro
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install kokoro==0.9.4 soundfile
+      - name: Generate or reuse narration
+        run: |
+          case "$QUALITY" in draft) FPS=15;; review) FPS=30;; final) FPS=60;; *) exit 2;; esac
+          python lesson_rc/parallel_voice.py --shard "$SHARD" --fps "$FPS"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install verified renderer version
+        run: python -m pip install manimgx==0.1.1 pillow
+      - name: Render chapter group
+        run: python lesson_rc/parallel_render.py --shard "$SHARD" --quality "$QUALITY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc-shard-${{ matrix.shard }}
+          path: rc_parts/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: rc-diagnostic-${{ matrix.shard }}
+          path: rc_parts/**/render.log
+          if-no-files-found: ignore
+          retention-days: 3
+  merge:
+    needs: [start, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install pillow
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rc-shard-*
+          merge-multiple: true
+          path: rc_parts
+      - name: Assemble and validate full lesson
+        env:
+          STARTED: ${{ needs.start.outputs.started }}
+        run: |
+          python lesson_rc/parallel_merge.py
+          python - <<'PY'
+          import json, time, os
+          from pathlib import Path
+          p=Path('build_rc_parallel/report.json')
+          r=json.loads(p.read_text());r['elapsed_until_export_seconds']=int(time.time())-int(os.environ['STARTED']);p.write_text(json.dumps(r,indent=2))
+          print(r['elapsed_until_export_seconds'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RC-parallel-CANDIDATO
+          path: |
+            build_rc_parallel/doble_armada_CANDIDATO.mp4
+            build_rc_parallel/report.json
+            build_rc_parallel/clock.json
+            build_rc_parallel/contact_*.jpg
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+  status:
+    if: always()
+    needs: [start, engineering, render, merge]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      statuses: write
+    steps:
+      - name: Report run result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          MERGE: ${{ needs.merge.result }}
+        run: |
+          if [ "$MERGE" = success ]; then state=success; else state=failure; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$state" -f context=rc-parallel -f target_url="$RUN_URL" -f description="RC parallel export: $MERGE"

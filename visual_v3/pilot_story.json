@@ -1,0 +1,151 @@
+[
+  {
+    "section": "01 / COMPATIBILIDAD",
+    "title": "La deformación depende de la profundidad",
+    "footer": "Hipótesis: secciones planas · adherencia perfecta · estado nominal",
+    "kind": "deduction",
+    "beats": [
+      {
+        "n": "En el estado nominal fijamos la deformación superior en menos cero coma cero cero tres. La sección plana tiene una distribución lineal de deformaciones y un eje neutro de profundidad ce.",
+        "c": 119.896,
+        "eq": [
+          "\\varepsilon(c)=0",
+          "\\varepsilon(y)=\\kappa(y-c)"
+        ]
+      },
+      {
+        "n": "Al evaluar la recta en la fibra superior obtenemos menos cero coma cero cero tres igual a menos curvatura por ce. Despejando obtenemos la curvatura.",
+        "c": 119.896,
+        "eq": [
+          "\\varepsilon(y)=\\kappa(y-c)",
+          "\\varepsilon(0)=-\\kappa c",
+          "-0.003=-\\kappa c",
+          "\\kappa=0.003/c"
+        ]
+      },
+      {
+        "n": "Si aumenta la profundidad del eje neutro, la curvatura disminuye. Observa cómo la recta cambia con la misma escala horizontal. Las deformaciones del acero se obtienen evaluando esa misma recta.",
+        "c": 190,
+        "eq": [
+          "\\kappa=0.003/c",
+          "\\varepsilon_s=0.003(d/c-1)",
+          "\\varepsilon'_s=0.003(d'/c-1)"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "02 / EQUILIBRIO",
+    "title": "Buscar el eje neutro por bisección",
+    "footer": "Cada estado es un ensayo de c; solamente R = 0 satisface el equilibrio axial.",
+    "kind": "dynamic",
+    "beats": [
+      {
+        "n": "Probamos dos profundidades del eje neutro. A setenta y cinco milímetros, la tracción supera a la compresión. A ciento ochenta milímetros, ocurre lo contrario. La raíz está encerrada.",
+        "c": 75,
+        "lo": 75,
+        "hi": 180,
+        "eq": [
+          "R(c)=T-C_c-C'_s",
+          "R(c_L)R(c_R)<0"
+        ]
+      },
+      {
+        "n": "Evaluamos el punto medio del intervalo, ciento veintisiete coma cinco milímetros. El residual es negativo. Sustituimos el extremo derecho por este valor.",
+        "c": 127.5,
+        "lo": 75,
+        "hi": 180,
+        "eq": [
+          "c_m=(c_L+c_R)/2",
+          "c_m=(75+180)/2=127.5\\ \\mathrm{mm}"
+        ]
+      },
+      {
+        "n": "Repetimos y actualizamos simultáneamente el eje neutro, el bloque, las deformaciones y las fuerzas. El intervalo se reduce hasta encontrar la profundidad que equilibra la sección.",
+        "c": 119.8961910183,
+        "lo": 119.89,
+        "hi": 119.9,
+        "eq": [
+          "R(c)\\longrightarrow0",
+          "c=119.896\\ \\mathrm{mm}"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "03 / MOMENTO NOMINAL",
+    "title": "De las deformaciones al momento resistente",
+    "footer": "Fuerzas de compresión expresadas como magnitudes · flexión positiva · N = 0",
+    "kind": "related",
+    "beats": [
+      {
+        "n": "Con el eje neutro en equilibrio podemos alinear la sección, las deformaciones, el bloque equivalente y las resultantes. El acero inferior fluye; el superior no ha alcanzado la fluencia.",
+        "c": 119.8961910183,
+        "arms": false,
+        "eq": [
+          "c=119.896\\ \\mathrm{mm}",
+          "a=101.912\\ \\mathrm{mm}",
+          "f_s=420\\ \\mathrm{MPa}",
+          "f'_s=-299.74\\ \\mathrm{MPa}"
+        ]
+      },
+      {
+        "n": "El bloque de hormigón aporta seiscientos cuarenta y nueve coma sesenta y nueve kilonewtons. La compresión neta del acero superior es ciento setenta y cuatro coma noventa y ocho. Su suma iguala la tracción.",
+        "c": 119.8961910183,
+        "arms": false,
+        "eq": [
+          "C_c=649.69\\ \\mathrm{kN}",
+          "C'_s=174.98\\ \\mathrm{kN}",
+          "T=824.67\\ \\mathrm{kN}",
+          "T-C_c-C'_s\\approx0"
+        ]
+      },
+      {
+        "n": "Tomamos momentos respecto del acero inferior. Las dos compresiones multiplicadas por sus brazos de palanca aportan el momento nominal. La tracción tiene brazo nulo.",
+        "c": 119.8961910183,
+        "arms": true,
+        "eq": [
+          "z_c=d-a/2=449.04\\ \\mathrm{mm}",
+          "z_s=d-d'=440\\ \\mathrm{mm}",
+          "M_n=C_cz_c+C'_sz_s",
+          "M_n=649.69(0.44904)+174.98(0.44)"
+        ]
+      },
+      {
+        "n": "El momento nominal resulta trescientos sesenta y ocho coma setenta y tres kilonewton metro. La deformación inferior supera cero coma cero cero cinco, por lo que el factor de reducción es cero coma noventa.",
+        "c": 119.8961910183,
+        "arms": true,
+        "eq": [
+          "M_n=C_cz_c+C'_sz_s",
+          "M_n=368.73\\ \\mathrm{kN\\,m}",
+          "\\phi=0.90",
+          "\\phi M_n=331.86\\ \\mathrm{kN\\,m}"
+        ]
+      }
+    ]
+  },
+  {
+    "section": "04 / VERIFICACIÓN COMPLEMENTARIA",
+    "title": "Factor de reducción de resistencia",
+    "footer": "ACI 318-08 · sección no espiral, acero Grado 420 · mínimo 0.004 en vigas aplicables",
+    "kind": "phi",
+    "beats": [
+      {
+        "n": "El factor de reducción varía con la deformación extrema de tracción. Para este caso, el tramo de transición va de cero coma cero cero dos a cero coma cero cero cinco.",
+        "et": 0.002,
+        "eq": [
+          "\\varepsilon_t\\leq0.002:\\ \\phi=0.65",
+          "\\phi=0.65+0.25\\frac{\\varepsilon_t-0.002}{0.003}"
+        ]
+      },
+      {
+        "n": "La deformación mínima de cero coma cero cero cuatro para las vigas aplicables no es lo mismo que el límite de tracción controlada, cero coma cero cero cinco. A partir de este último el factor vale cero coma noventa.",
+        "et": 0.005,
+        "eq": [
+          "\\varepsilon_t=0.004:\\ \\phi\\approx0.817",
+          "\\varepsilon_t\\geq0.005:\\ \\phi=0.90"
+        ]
+      }
+    ]
+  }
+]

@@ -3,6 +3,12 @@ import json
 from pathlib import Path
 from engineering import response,bisect
 
+def residual_label(value, signed=True):
+    """Normalize rounded negative zero, never alter the underlying force."""
+    rounded=round(value,2)
+    if rounded==0:return '0.00'
+    return format(rounded,'+.2f' if signed else '.2f')
+
 def beat(c,lo,hi,phase,n,iteration=0):
     p=response(c)
     assert lo<=c<=hi
@@ -10,14 +16,14 @@ def beat(c,lo,hi,phase,n,iteration=0):
     if phase=='midpoint':
         assert abs(c-(lo+hi)/2)<1e-8
         eq=[fr"c_m=\frac{{{lo:g}+{hi:g}}}{{2}}={c:g}\ \mathrm{{mm}}",
-            fr"R(c_m)={p.R/1000:+.2f}\ \mathrm{{kN}}"]
+            fr"R(c_m)={residual_label(p.R/1000)}\ \mathrm{{kN}}"]
     elif phase=='update':
-        eq=[fr"R(c_m)={p.R/1000:+.2f}\ \mathrm{{kN}}",
+        eq=[fr"R(c_m)={residual_label(p.R/1000)}\ \mathrm{{kN}}",
             fr"[c_L,c_R]=[{lo:g},{hi:g}]\ \mathrm{{mm}}"]
     elif phase=='root':
-        eq=[fr"c\approx{c:.3f}\ \mathrm{{mm}}",fr"R(c)\approx {p.R/1000:.2f}\ \mathrm{{kN}}"]
+        eq=[fr"c\approx{c:.3f}\ \mathrm{{mm}}",fr"R(c)\approx {residual_label(p.R/1000,False)}\ \mathrm{{kN}}"]
     else:
-        eq=[fr"c={c:g}\ \mathrm{{mm}}",fr"R(c)={p.R/1000:+.2f}\ \mathrm{{kN}}"]
+        eq=[fr"c={c:g}\ \mathrm{{mm}}",fr"R(c)={residual_label(p.R/1000)}\ \mathrm{{kN}}"]
     return dict(c=c,lo=lo,hi=hi,phase=phase,iteration=iteration,n=n,eq=eq)
 
 def bisection_beats():
@@ -46,6 +52,8 @@ def load_story():
     return story
 
 def verify_states():
+    assert all(residual_label(v)=='0.00' for v in (-.0049,0,.0049))
+    assert residual_label(-.006)=='-0.01' and residual_label(.006)=='+0.01'
     bs=bisection_beats()
     assert len(bs)==9
     for b in bs:

@@ -199,6 +199,16 @@
         "focus": "min"
       },
       {
+        "focus": "min",
+        "n": "En el caso no espiral y con acero grado cuatrocientos veinte, la región de transición interpola el factor de reducción entre cero coma sesenta y cinco y cero coma noventa. La expresión se aplica únicamente en su intervalo. En esta clase elegimos diseñar en la región controlada por tracción.",
+        "eq": [
+          "\\varepsilon_t\\leq0.002:\\ \\phi=0.65",
+          "0.002<\\varepsilon_t<0.005:",
+          "\\phi=0.65+0.25\\frac{\\varepsilon_t-0.002}{0.003}",
+          "\\varepsilon_t\\geq0.005:\\ \\phi=0.90"
+        ]
+      },
+      {
         "n": "Adoptaremos como criterio de diseño una sección controlada por tracción, con deformación objetivo cero coma cero cero cinco. Esto fija el eje neutro máximo de nuestra estrategia. No significa que la norma prohíba toda sección de transición en este caso.",
         "eq": [
           "\\varepsilon_{t,*}=0.005",
@@ -268,7 +278,7 @@
     "section": "10 / DISEÑO A FLEXIÓN",
     "title": "Cálculo del acero superior requerido",
     "visual": "block",
-    "footer": "Caso de acero superior comprimido y totalmente dentro del bloque",
+    "footer": "Capa superior comprimida · distinguir intersección completa, nula y parcial",
     "beats": [
       {
         "n": "Con el eje neutro objetivo calculamos la deformación de la armadura superior y su tensión. El valor de efe prima mayúscula representa su magnitud positiva de compresión.",
@@ -288,6 +298,15 @@
           "A'_s=\\frac{M_{n2}}{(F'_s-q)(d-d')}"
         ],
         "focus": ""
+      },
+      {
+        "focus": "",
+        "n": "Si la capa superior está totalmente fuera del bloque equivalente, pero sigue comprimida porque está por encima del eje neutro, no se resta la tensión ficticia del hormigón. Si existe intersección parcial, debemos usar el área realmente interceptada y su primer momento. No se aplica indiscriminadamente la fórmula simplificada.",
+        "eq": [
+          "C'_s=A'_sF'_s\\quad(\\text{fuera del bloque})",
+          "M_{n2}=A'_sF'_s(d-d')",
+          "A'_s=\\frac{M_{n2}}{F'_s(d-d')}"
+        ]
       }
     ]
   },
@@ -325,7 +344,7 @@
     "footer": "La selección de barras cambia áreas, profundidades y equilibrio",
     "beats": [
       {
-        "n": "Las áreas calculadas son requerimientos teóricos. Elegimos barras comerciales compatibles con recubrimiento, estribos y separación. El área efectiva no basta por sí sola: debemos recalcular las profundidades y comprobar la sección construible.",
+        "n": "Las áreas calculadas son requerimientos teóricos. Elegimos barras comerciales compatibles con recubrimiento, estribos y separación. El área efectiva no basta por sí sola: debemos recalcular las profundidades y comprobar la sección construible. Estas desigualdades son una selección inicial, no una garantía de resistencia: después verificamos el equilibrio y la deformación con las barras efectivas.",
         "eq": [
           "A_{s,\\mathrm{prov}}\\geq A_{s,\\mathrm{req}}",
           "A'_{s,\\mathrm{prov}}\\geq A'_{s,\\mathrm{req}}",

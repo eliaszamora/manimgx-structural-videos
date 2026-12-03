@@ -39,7 +39,7 @@ def check_case(b,d,dp,fc,fy,Es,Mu,inside):
 def verify():
     # Internal regression cases only; not numeric examples in the lesson.
     p=check_case(300,500,60,25,420,200000,450e6,True)
-    assert p['fp']==-408 and 428<p['Asp']<430
+    assert isclose(p['fp'],-408) and 428<p['Asp']<430
     assert 2813<p['As']<2815
     p=check_case(300,500,35,25,420,200000,450e6,True)
     assert p['fp']==-420

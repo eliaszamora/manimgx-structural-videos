@@ -15,10 +15,10 @@ P=response(119.8961910183)
 def anchored(obj,w,h):
     return group(m.Rectangle(width=w,height=h,stroke_width=0,fill_opacity=0),obj)
 
-def sketch(x=0,double=True,top=1.35,h=2.65,stirrup=False):
+def sketch(x=0,double=True,top=1.35,h=2.65,stirrup=False,fraction=.22):
     w=h*300/550
     things=[m.Rectangle(width=w,height=h,stroke_color=MUT,stroke_width=2,fill_color=GRID,fill_opacity=.25).move_to([x,top-h/2,0]),
-            m.Rectangle(width=w,height=h*.22,stroke_width=0,fill_color=RED,fill_opacity=.25).move_to([x,top-h*.11,0])]
+            m.Rectangle(width=w,height=h*fraction,stroke_width=0,fill_color=RED,fill_opacity=.25).move_to([x,top-h*fraction/2,0])]
     if stirrup:
         things.append(m.Rectangle(width=w-.22,height=h-.26,stroke_color=TEAL,stroke_width=2,fill_opacity=0).move_to([x,top-h/2,0]))
     for dx in (-.36,-.12,.12,.36):things.append(dot(x+w*dx,top-h*500/550,BLUE,.065))
@@ -68,7 +68,8 @@ def verify_panel():
                  math(r"A_{s,\mathrm{prov}}",1.52,-1.36,34,BLUE),
                  text('Distribución esquemática',0,-2.20,25,MUT))
 def single_panel():
-    return group(sketch(-1.55,False),whitney_diagram(P,1.35,1.35,2.65,.95),
+    p=response(187.5)
+    return group(sketch(-1.55,False,fraction=p.a/550),whitney_diagram(p,1.35,1.35,2.65,.95),
                  math('A_{s1}',-1.55,-1.84,36,BLUE),math('C_c',.9,-1.84,36,RED),
                  text('Primer par',0,2.05,32,MUT))
 

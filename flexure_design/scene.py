@@ -42,10 +42,10 @@ def steel_plot():
                  math(r'\varepsilon',2.86,-.29,36,MUT),math('f',.27,1.92,36,MUT),
                  text('Modelo elastoplástico ideal',0,-2.25,25,MUT))
 def block_panel():
-    return group(section_diagram(P,-1.65,1.15,2.65,True,False),
-                 whitney_diagram(P,1.45,1.15,2.65,1.10),
-                 text('Sección',-1.65,1.96,30,MUT),text('Bloque bruto',1.02,1.96,30,MUT),
-                 math(r"A'_s",-1.62,-1.92,36,GOLD),math(r'C_c=qba',1.12,-1.92,36,RED))
+    return group(section_diagram(P,-1.65,.90,2.65,True,False),
+                 whitney_diagram(P,1.45,.90,2.65,1.10),
+                 text('Sección',-1.65,2.20,30,MUT),text('Bloque bruto',1.02,2.20,30,MUT),
+                 math(r"A'_s",-1.62,-2.13,36,GOLD),math(r'C_c=qba',1.12,-2.13,36,RED))
 def pairs_panel(focus):
     # Proportional arrows from a balanced reference state; no numerical example.
     top=1.34; h=2.75;Y=lambda depth:top-h*depth/550
@@ -69,9 +69,9 @@ def verify_panel():
                  text('Distribución esquemática',0,-2.20,25,MUT))
 def single_panel():
     p=response(187.5)
-    return group(sketch(-1.55,False,fraction=p.a/550),whitney_diagram(p,1.35,1.35,2.65,.95),
-                 math('A_{s1}',-1.55,-1.84,36,BLUE),math('C_c',.9,-1.84,36,RED),
-                 text('Primer par',0,2.05,32,MUT))
+    return group(sketch(-1.55,False,top=.90,fraction=p.a/550),whitney_diagram(p,1.35,.90,2.65,.95),
+                 math('A_{s1}',-1.55,-2.13,36,BLUE),math('C_c',.9,-2.13,36,RED),
+                 text('Primer par',0,2.20,32,MUT))
 
 LEFT=Box(-3.35,.05,6.55,4.72);RIGHT=Box(3.42,.05,5.95,4.72)
 TOP=Box(0,.64,12.8,3.65);BOTTOM=Box(0,-2.13,12.8,1.42)

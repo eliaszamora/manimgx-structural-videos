@@ -119,12 +119,21 @@
     "footer": "Bloque bruto menos hormigón ocupado por las barras",
     "beats": [
       {
-        "n": "El modelo de Whitney reemplaza la distribución de tensiones por un rectángulo de magnitud q y profundidad a. Su resultante bruta actúa a la mitad de a. El factor beta uno depende de la resistencia del hormigón.",
+        "n": "El modelo de Whitney reemplaza la distribución de tensiones por un rectángulo de magnitud q y profundidad a. Su resultante bruta actúa a la mitad de a. El factor beta uno depende de la resistencia del hormigón. Para resistencias hasta veintiocho megapascales, beta uno vale cero coma ochenta y cinco; por cada siete megapascales adicionales disminuye cero coma cero cinco, hasta un mínimo de cero coma sesenta y cinco.",
         "eq": [
           "q=0.85f'_c",
           "a=\\beta_1c",
           "C_c=qba",
           "y_c=\\frac a2"
+        ],
+        "focus": ""
+      },
+      {
+        "n": "Expresamos beta uno por tramos. La resistencia del hormigón se mide en megapascales. El factor modifica la profundidad del bloque, no la deformación extrema.",
+        "eq": [
+          "f'_c\\leq28:\\quad\\beta_1=0.85",
+          "f'_c>28:\\quad\\beta_1=\\max(0.65,0.85-0.05(f'_c-28)/7)",
+          "a=\\beta_1c"
         ],
         "focus": ""
       },
@@ -152,10 +161,10 @@
     "section": "06 / DISEÑO A FLEXIÓN",
     "title": "Equilibrio de fuerzas y momento nominal",
     "visual": "related",
-    "footer": "Las fuerzas T, Cc y Cs prima se expresan aquí como magnitudes positivas",
+    "footer": "Intersección completa · compresiones como magnitudes positivas · N = 0",
     "beats": [
       {
-        "n": "Cortamos la viga y aislamos una cara. Como no existe una fuerza axial resultante, la tracción inferior equilibra la compresión del hormigón y la contribución neta de la capa superior.",
+        "n": "Cortamos la viga y aislamos una cara. Como no existe una fuerza axial resultante, la tracción inferior equilibra la compresión del hormigón y la contribución neta de la capa superior. Aquí suponemos que la armadura superior está completamente dentro del bloque.",
         "eq": [
           "N=T-C_c-C'_s=0",
           "T=C_c+C'_s",
@@ -220,8 +229,8 @@
         "n": "Si el momento de diseño es menor o igual que esa capacidad reducida, no necesitamos añadir acero comprimido por esta razón de resistencia. Si es mayor, y conservamos la geometría y deformación objetivo, debemos aportar un momento adicional.",
         "eq": [
           "M_{n,\\mathrm{req}}=\\frac{M_u}{\\phi}",
-          "M_{n,\\mathrm{req}}\\leq M_{n1}:\\ \\text{simple posible}",
-          "M_{n,\\mathrm{req}}>M_{n1}:\\ \\text{momento adicional}"
+          "M_{n,\\mathrm{req}}\\leq M_{n1}",
+          "M_{n,\\mathrm{req}}>M_{n1}\\ \\Rightarrow\\ M_{n2}>0"
         ],
         "focus": ""
       }
@@ -335,7 +344,7 @@
         "focus": ""
       },
       {
-        "n": "Finalmente verificamos los mínimos de acero y las condiciones de detallado y servicio aplicables. Este procedimiento resuelve la resistencia a flexión de una sección rectangular, no reemplaza las verificaciones sísmicas, de corte, anclaje o servicio de la viga completa.",
+        "n": "Finalmente verificamos los mínimos de acero y las condiciones de detallado y servicio aplicables. Este procedimiento resuelve la resistencia a flexión de una sección rectangular, no reemplaza las verificaciones sísmicas, de corte, anclaje o servicio de la viga completa. La expresión de acero mínimo está en unidades de megapascales y milímetros, y existen excepciones reglamentarias, por ejemplo la provisión de un tercio adicional de acero sobre el requerido en los casos en que se permite. No debe aplicarse esa excepción sin comprobar su alcance.",
         "eq": [
           "A_{s,\\min}=\\max\\left(\\frac{0.25\\sqrt{f'_c}}{f_y},\\frac{1.4}{f_y}\\right)b_wd",
           "\\varepsilon_t\\geq0.004",

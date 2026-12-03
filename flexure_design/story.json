@@ -1,0 +1,348 @@
+[
+  {
+    "section": "01 / DISEÑO A FLEXIÓN",
+    "title": "¿Por qué utilizar armadura de compresión?",
+    "visual": "compare",
+    "footer": "Flexión positiva · sección rectangular · sin fuerza axial",
+    "beats": [
+      {
+        "n": "Cuando una viga trabaja a flexión positiva, el hormigón superior se comprime y el acero inferior resiste tracción. Una sección doblemente armada incorpora acero longitudinal también en la zona comprimida.",
+        "eq": [
+          "N=0",
+          "T=C_c+C'_s"
+        ],
+        "focus": "compare"
+      },
+      {
+        "n": "Si la altura disponible limita la capacidad de una sección simplemente armada, podemos incorporar un segundo par resistente. No es correcto aumentar indefinidamente el acero inferior: también debe cumplirse la condición de deformación y ductilidad.",
+        "eq": [
+          "M_u\\leq\\phi M_n",
+          "M_n=M_{n1}+M_{n2}"
+        ],
+        "focus": "double"
+      }
+    ]
+  },
+  {
+    "section": "02 / DISEÑO A FLEXIÓN",
+    "title": "Geometría e hipótesis de resistencia",
+    "visual": "compat",
+    "footer": "Tracción positiva · compresión negativa · y desde la cara superior",
+    "beats": [
+      {
+        "n": "La profundidad útil de se mide al centro del acero inferior. De prima ubica la capa superior. La profundidad ce corresponde al eje neutro. El ancho es be y la altura total es hache.",
+        "eq": [
+          "0<d'<d<h",
+          "\\varepsilon(c)=0"
+        ],
+        "focus": ""
+      },
+      {
+        "n": "En resistencia nominal adoptamos una deformación de compresión extrema de menos cero coma cero cero tres. Las secciones permanecen planas y existe adherencia entre hormigón y acero. Despreciamos el hormigón a tracción en el cálculo de resistencia.",
+        "eq": [
+          "\\varepsilon(c)=0",
+          "\\varepsilon(y)=\\kappa(y-c)",
+          "\\varepsilon(0)=-\\kappa c=-0.003",
+          "\\kappa=\\frac{0.003}{c}"
+        ],
+        "focus": ""
+      }
+    ]
+  },
+  {
+    "section": "03 / DISEÑO A FLEXIÓN",
+    "title": "Compatibilidad de las dos capas",
+    "visual": "compat",
+    "footer": "La deformación del acero superior depende de su posición respecto de c",
+    "beats": [
+      {
+        "n": "Evaluamos la recta de deformaciones en la profundidad de. Al sustituir la curvatura obtenemos la deformación de la armadura inferior. La misma ecuación sirve para la capa superior.",
+        "eq": [
+          "\\varepsilon(y)=\\kappa(y-c)",
+          "\\kappa=\\frac{0.003}{c}",
+          "\\varepsilon_s=0.003\\frac{d-c}{c}",
+          "\\varepsilon'_s=0.003\\frac{d'-c}{c}"
+        ],
+        "focus": ""
+      },
+      {
+        "n": "Cuando de prima es menor que ce, la armadura superior está comprimida. Si coincide con el eje neutro, su deformación es cero. Si se ubica por debajo, está traccionada. Tener acero en ambas caras no garantiza que una capa esté comprimida.",
+        "eq": [
+          "d'<c:\\ \\varepsilon'_s<0",
+          "d'=c:\\ \\varepsilon'_s=0",
+          "d'>c:\\ \\varepsilon'_s>0"
+        ],
+        "focus": ""
+      }
+    ]
+  },
+  {
+    "section": "04 / DISEÑO A FLEXIÓN",
+    "title": "Tensión del acero y condición de fluencia",
+    "visual": "steel",
+    "footer": "Modelo elastoplástico ideal · no asumir que la armadura superior fluye",
+    "beats": [
+      {
+        "n": "Multiplicamos cada deformación por el módulo de elasticidad mientras el acero sea elástico. Cuando alcanza la tensión de fluencia, limitamos su magnitud. La tensión de la capa superior es negativa si está comprimida.",
+        "eq": [
+          "\\varepsilon_y=\\frac{f_y}{E_s}",
+          "f_s=E_s\\varepsilon_s\\quad(|\\varepsilon_s|\\leq\\varepsilon_y)",
+          "f_s=\\pm f_y\\quad(|\\varepsilon_s|\\geq\\varepsilon_y)"
+        ],
+        "focus": ""
+      },
+      {
+        "n": "Para la fluencia en compresión necesitamos que la magnitud de la deformación superior alcance la deformación de fluencia. Sustituimos compatibilidad, reordenamos y obtenemos una condición sobre la profundidad del eje neutro.",
+        "eq": [
+          "-\\varepsilon'_s\\geq\\varepsilon_y",
+          "0.003(1-d'/c)\\geq\\varepsilon_y",
+          "\\frac{d'}{c}\\leq1-\\frac{\\varepsilon_y}{0.003}",
+          "c\\geq\\frac{d'}{1-\\varepsilon_y/0.003}"
+        ],
+        "focus": ""
+      },
+      {
+        "n": "Esta última expresión supone que la deformación de fluencia es menor que cero coma cero cero tres. Si no se cumple, una barra a profundidad positiva no puede alcanzar fluencia de compresión en este estado. En diseño calculamos la tensión real en vez de imponer automáticamente efe ye.",
+        "eq": [
+          "c>d':\\quad F'_s=-f'_s",
+          "F'_s=\\min(f_y,E_s|\\varepsilon'_s|)",
+          "F'_s\\leq f_y"
+        ],
+        "focus": ""
+      }
+    ]
+  },
+  {
+    "section": "05 / DISEÑO A FLEXIÓN",
+    "title": "Bloque equivalente y hormigón desplazado",
+    "visual": "block",
+    "footer": "Bloque bruto menos hormigón ocupado por las barras",
+    "beats": [
+      {
+        "n": "El modelo de Whitney reemplaza la distribución de tensiones por un rectángulo de magnitud q y profundidad a. Su resultante bruta actúa a la mitad de a. El factor beta uno depende de la resistencia del hormigón.",
+        "eq": [
+          "q=0.85f'_c",
+          "a=\\beta_1c",
+          "C_c=qba",
+          "y_c=\\frac a2"
+        ],
+        "focus": ""
+      },
+      {
+        "n": "Si la capa superior está completamente dentro del bloque, el rectángulo bruto incluye hormigón inexistente en el área de sus barras. Restamos esa fuerza ficticia de la fuerza de acero. Si las barras quedan fuera, no hay nada que descontar.",
+        "eq": [
+          "C_{s,\\mathrm{bruto}}'=A_s'F_s'",
+          "C_s'=A_s'(F_s'-q)",
+          "\\text{Fuera del bloque: }C_s'=A_s'F_s'"
+        ],
+        "focus": ""
+      },
+      {
+        "n": "Si el bloque atraviesa parcialmente una barra, solo se descuenta el área interceptada. Para el momento también importa el centroide de esa porción. Las expresiones simplificadas que derivaremos suponen intersección completa o nula, y compresión neta positiva.",
+        "eq": [
+          "C_s'=A_s'F_s'-q A_{\\mathrm{int}}",
+          "0\\leq A_{\\mathrm{int}}\\leq A_s'",
+          "\\text{Intersección parcial: verificar su momento}"
+        ],
+        "focus": ""
+      }
+    ]
+  },
+  {
+    "section": "06 / DISEÑO A FLEXIÓN",
+    "title": "Equilibrio de fuerzas y momento nominal",
+    "visual": "related",
+    "footer": "Las fuerzas T, Cc y Cs prima se expresan aquí como magnitudes positivas",
+    "beats": [
+      {
+        "n": "Cortamos la viga y aislamos una cara. Como no existe una fuerza axial resultante, la tracción inferior equilibra la compresión del hormigón y la contribución neta de la capa superior.",
+        "eq": [
+          "N=T-C_c-C'_s=0",
+          "T=C_c+C'_s",
+          "A_sf_s=qba+A'_s(F'_s-q)"
+        ],
+        "focus": ""
+      },
+      {
+        "n": "Al tomar momentos respecto del acero inferior, su brazo es nulo. La compresión de hormigón tiene un brazo de menos a medios; la compresión superior, un brazo de menos de prima. De esta manera llegamos a la resistencia nominal.",
+        "eq": [
+          "z_c=d-a/2",
+          "z_s=d-d'",
+          "M_n=C_cz_c+C'_sz_s",
+          "M_n=C_c(d-a/2)+C'_s(d-d')"
+        ],
+        "focus": ""
+      }
+    ]
+  },
+  {
+    "section": "07 / DISEÑO A FLEXIÓN",
+    "title": "Ductilidad y elección del eje neutro",
+    "visual": "phi",
+    "footer": "ACI 318-08 · Grado 420 · una capa extrema de tracción, no pretensada",
+    "beats": [
+      {
+        "n": "Para las vigas aplicables, el ACI 318 del año dos mil ocho establece una deformación mínima de tracción de cero coma cero cero cuatro. La región controlada por tracción comienza en cero coma cero cero cinco. No son el mismo límite.",
+        "eq": [
+          "\\varepsilon_t\\geq0.004",
+          "\\varepsilon_t\\geq0.005\\ \\Rightarrow\\ \\phi=0.90"
+        ],
+        "focus": "min"
+      },
+      {
+        "n": "Adoptaremos como criterio de diseño una sección controlada por tracción, con deformación objetivo cero coma cero cero cinco. Esto fija el eje neutro máximo de nuestra estrategia. No significa que la norma prohíba toda sección de transición en este caso.",
+        "eq": [
+          "\\varepsilon_{t,*}=0.005",
+          "\\varepsilon_{t,*}=0.003(d/c_*-1)",
+          "c_*=\\frac{0.003d}{0.003+\\varepsilon_{t,*}}",
+          "a_*=\\beta_1c_*"
+        ],
+        "focus": "target"
+      }
+    ]
+  },
+  {
+    "section": "08 / DISEÑO A FLEXIÓN",
+    "title": "Límite de la solución simplemente armada",
+    "visual": "single",
+    "footer": "Capacidad límite para la deformación objetivo elegida",
+    "beats": [
+      {
+        "n": "Antes de añadir acero comprimido, calculamos la capacidad que podemos obtener con el bloque de hormigón compatible con la deformación objetivo. Este será el primer par resistente.",
+        "eq": [
+          "C_c=qba_*",
+          "A_{s1}=\\frac{C_c}{f_s}",
+          "M_{n1}=C_c(d-a_*/2)"
+        ],
+        "focus": ""
+      },
+      {
+        "n": "Si el momento de diseño es menor o igual que esa capacidad reducida, no necesitamos añadir acero comprimido por esta razón de resistencia. Si es mayor, y conservamos la geometría y deformación objetivo, debemos aportar un momento adicional.",
+        "eq": [
+          "M_{n,\\mathrm{req}}=\\frac{M_u}{\\phi}",
+          "M_{n,\\mathrm{req}}\\leq M_{n1}:\\ \\text{simple posible}",
+          "M_{n,\\mathrm{req}}>M_{n1}:\\ \\text{momento adicional}"
+        ],
+        "focus": ""
+      }
+    ]
+  },
+  {
+    "section": "09 / DISEÑO A FLEXIÓN",
+    "title": "Descomposición en dos pares resistentes",
+    "visual": "pairs",
+    "footer": "Los pares son una descomposición de una misma sección",
+    "beats": [
+      {
+        "n": "El primer par lo forman la compresión del hormigón y una parte de la tracción inferior, llamada te uno. El segundo par lo forman la compresión neta del acero superior y otra parte de la tracción, te dos.",
+        "eq": [
+          "T_1=C_c,\\quad T_2=C'_s",
+          "T=T_1+T_2",
+          "M_{n1}=C_cz_c",
+          "M_{n2}=C'_sz_s"
+        ],
+        "focus": "concrete"
+      },
+      {
+        "n": "Ambas contribuciones se suman. La diferencia entre el momento requerido y el primer par determina el momento que debe aportar el segundo. Esta es la idea central del diseño doblemente armado.",
+        "eq": [
+          "M_{n1}=C_cz_c",
+          "M_{n2}=C'_sz_s",
+          "M_{n,\\mathrm{req}}=M_{n1}+M_{n2}",
+          "M_{n2}=\\frac{M_u}{\\phi}-M_{n1}"
+        ],
+        "focus": "both"
+      }
+    ]
+  },
+  {
+    "section": "10 / DISEÑO A FLEXIÓN",
+    "title": "Cálculo del acero superior requerido",
+    "visual": "block",
+    "footer": "Caso de acero superior comprimido y totalmente dentro del bloque",
+    "beats": [
+      {
+        "n": "Con el eje neutro objetivo calculamos la deformación de la armadura superior y su tensión. El valor de efe prima mayúscula representa su magnitud positiva de compresión.",
+        "eq": [
+          "\\varepsilon'_s=0.003(d'/c_*-1)",
+          "F'_s=\\min(f_y,E_s|\\varepsilon'_s|)",
+          "f'_{s,\\mathrm{neto}}=F'_s-q"
+        ],
+        "focus": ""
+      },
+      {
+        "n": "Sustituimos la fuerza de acero neta en la ecuación del segundo momento. Despejamos el área superior. Esta solución requiere un brazo positivo y una tensión neta positiva. Si estas condiciones no se cumplen, debemos reconsiderar la geometría o utilizar el equilibrio general.",
+        "eq": [
+          "M_{n2}=C'_s(d-d')",
+          "C'_s=A'_s(F'_s-q)",
+          "M_{n2}=A'_s(F'_s-q)(d-d')",
+          "A'_s=\\frac{M_{n2}}{(F'_s-q)(d-d')}"
+        ],
+        "focus": ""
+      }
+    ]
+  },
+  {
+    "section": "11 / DISEÑO A FLEXIÓN",
+    "title": "Cálculo del acero inferior requerido",
+    "visual": "pairs",
+    "footer": "La capa inferior debe equilibrar ambas contribuciones de compresión",
+    "beats": [
+      {
+        "n": "Volvemos al equilibrio axial. El acero inferior tiene que resistir la tracción correspondiente al primer y al segundo par. Dividimos cada contribución por la tensión inferior.",
+        "eq": [
+          "A_sf_s=C_c+C'_s",
+          "A_{s1}=\\frac{C_c}{f_s}",
+          "A_{s2}=\\frac{C'_s}{f_s}",
+          "A_s=A_{s1}+A_{s2}"
+        ],
+        "focus": "both"
+      },
+      {
+        "n": "Cuando la deformación objetivo garantiza la fluencia inferior, su tensión es efe ye. En el caso de intersección completa, el resultado final incluye explícitamente la corrección por hormigón desplazado.",
+        "eq": [
+          "A_s=A_{s1}+A_{s2}",
+          "A_s=\\frac{qba_*+A'_s(F'_s-q)}{f_s}",
+          "f_s=f_y\\quad(\\varepsilon_s\\geq\\varepsilon_y)"
+        ],
+        "focus": "both"
+      }
+    ]
+  },
+  {
+    "section": "12 / DISEÑO A FLEXIÓN",
+    "title": "De las áreas teóricas al diseño real",
+    "visual": "verify",
+    "footer": "La selección de barras cambia áreas, profundidades y equilibrio",
+    "beats": [
+      {
+        "n": "Las áreas calculadas son requerimientos teóricos. Elegimos barras comerciales compatibles con recubrimiento, estribos y separación. El área efectiva no basta por sí sola: debemos recalcular las profundidades y comprobar la sección construible.",
+        "eq": [
+          "A_{s,\\mathrm{prov}}\\geq A_{s,\\mathrm{req}}",
+          "A'_{s,\\mathrm{prov}}\\geq A'_{s,\\mathrm{req}}",
+          "d,\\ d'\\ \\text{reales}"
+        ],
+        "focus": ""
+      },
+      {
+        "n": "La selección de barras cambia el eje neutro de equilibrio. Con las áreas y profundidades reales, verificamos compatibilidad, fuerzas, momento resistente y deformación extrema. No debemos conservar automáticamente el factor fi ni asumir que la capa superior fluye.",
+        "eq": [
+          "N(c)=0",
+          "\\varepsilon_t=0.003(d_t/c-1)",
+          "M_n=C_cz_c+C'_sz_s",
+          "\\phi(\\varepsilon_t)M_n\\geq M_u"
+        ],
+        "focus": ""
+      },
+      {
+        "n": "Finalmente verificamos los mínimos de acero y las condiciones de detallado y servicio aplicables. Este procedimiento resuelve la resistencia a flexión de una sección rectangular, no reemplaza las verificaciones sísmicas, de corte, anclaje o servicio de la viga completa.",
+        "eq": [
+          "A_{s,\\min}=\\max\\left(\\frac{0.25\\sqrt{f'_c}}{f_y},\\frac{1.4}{f_y}\\right)b_wd",
+          "\\varepsilon_t\\geq0.004",
+          "\\phi M_n\\geq M_u"
+        ],
+        "focus": ""
+      }
+    ]
+  }
+]

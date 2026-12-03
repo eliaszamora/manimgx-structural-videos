@@ -1,6 +1,6 @@
 {
-  "request": "flexure-design-theory-2026-12-03-01",
-  "scope": "12 chapters, 30 symbolic theory and design fragments, no worked numerical example or algorithm tutorial",
+  "request": "flexure-design-theory-2026-12-03-02",
+  "scope": "Fix two Whitney label collisions; preserve 12 chapters and 30 theory fragments",
   "quality": "native 1080p60",
   "preserve_previous": true
 }

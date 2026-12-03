@@ -1,0 +1,109 @@
+name: Theory - doubly reinforced beam flexure design
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['production/flexure_design_request.json']
+permissions:
+  contents: read
+concurrency:
+  group: structural-flexure-design-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - name: Publish execution link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=pending -f context=flexure-design -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -f description="Visual v3 pilot started"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Preflight mathematics and install native renderer
+        run: |
+          python -m py_compile flexure_design/*.py
+          python visual_v3/engineering.py
+          python flexure_design/design_model.py
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng libsndfile1 fonts-noto-core libvulkan1 mesa-vulkan-drivers libegl1 libgl1
+          pip install manimgx==0.1.1 pillow
+          mkdir -p flexure_design_build
+      - name: Render silent preview states
+        run: |
+          set -o pipefail
+          DESIGN_PREVIEW=1 manimgx render flexure_design/scene.py -r 1280x720 --fps 15 --crf 19 2>&1 | tee flexure_design_build/preview.log
+          mv flexure_design/FlexureDesign.mp4 flexure_design_build/preview.mp4
+          python flexure_design/audit.py preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flexure-design-preview
+          path: |
+            flexure_design_build/preview_*.jpg
+            flexure_design_build/preview.log
+            flexure_design_build/preview_check.json
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: rc-kokoro-model-0.9.4-v1
+      - name: Narration Kokoro Alex
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install kokoro==0.9.4 soundfile
+          python flexure_design/voice.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Render theory lesson in native 1080p60
+        run: |
+          set -o pipefail
+          manimgx render flexure_design/scene.py -r 1920x1080 --fps 60 --crf 19 2>&1 | tee flexure_design_build/render.log
+          mv flexure_design/FlexureDesign.mp4 flexure_design_build/native.mp4
+          python flexure_design/audit.py pilot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flexure-design-PILOTO
+          path: |
+            flexure_design_build/diseno_flexion_doblemente_armada_CANDIDATO.mp4
+            flexure_design_build/pilot_*.jpg
+            flexure_design_build/motion_*.jpg
+            flexure_design_build/pacing_report.json
+            flexure_design_build/report.json
+            flexure_design_build/clock.json
+            flexure_design_build/render.log
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: flexure-design-diagnostics
+          path: |
+            flexure_design_build/*.log
+            flexure_design_build/*report.json
+            flexure_design_build/pilot_*.jpg
+            flexure_design_build/preview*.jpg
+            flexure_design_build/preview_check.json
+            flexure_design_build/preview.mp4
+            flexure_design/FlexureDesign.storyboard*.png
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Report result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" = success ]; then state=success; else state=failure; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state="$state" -f context=flexure-design -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" -f description="Visual v3 pilot: $JOB_STATUS"

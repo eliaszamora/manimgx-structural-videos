@@ -21,7 +21,12 @@ def beat(lesson,i,j,part):
 class GXProbe(m.Scene):
     def show(self,items,mode='fade'):
         if mode=='add':
-            self.add(*items);self.wait(.60);return
+            self.add(*items);self.wait(1.0);return
+        if mode=='serial':
+            for o in items:self.play(m.FadeIn(o),run_time=.20)
+            self.wait(.40)
+            for o in items:self.play(m.FadeOut(o),run_time=.20)
+            return
         self.play(*[m.FadeIn(o) for o in items],run_time=.20)
         self.wait(.40)
         self.play(*[m.FadeOut(o) for o in items],run_time=.20)
@@ -49,13 +54,16 @@ class GXProbe(m.Scene):
             self.show(beat(lesson,0,0,'all'))
         else:
             lesson=module('gx_cordova','cordova_413_414')
+            if p.get('variant'):
+                lesson.STORY[14]['beats'][0]['eq']=p['variant']
             if p.get('preflight'):
                 print('PROBE PREFLIGHT START',flush=True);lesson.preflight()
                 print('PROBE PREFLIGHT END',flush=True)
             for i,j in p.get('beats',[[0,0]]):
                 print(f'PROBE BEAT {i+1}/{j+1} part={p.get("part","all")}',flush=True)
                 items=beat(lesson,i,j,p.get('part','all'))
+                if 'row' in p:items=[items[p['row']]]
                 print('PROBE BUILT',flush=True)
-                self.show(items,'add' if mode=='add' else 'fade')
+                self.show(items,mode if mode in ('add','serial') else 'fade')
                 print('PROBE SHOWN',flush=True)
         print('PROBE COMPLETE',flush=True)

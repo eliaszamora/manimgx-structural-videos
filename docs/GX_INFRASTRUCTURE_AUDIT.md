@@ -19,3 +19,7 @@ Each case runs in a separate native process with fresh objects. Baseline, primit
 
 ## Exit conditions
 1. Establish minimal reproducible failure and compare baseline; confirm fix by running same probes. 2. All components and composition sequences pass with unchanged layout thresholds. 3. Review all preview states at mobile scale; resolve engineering inconsistencies and warnings. 4. Only then trigger narrated 1080p60 candidate and audit. Pending until CI evidence.
+
+
+## GX-1 evidence
+23/27 probes passed; chapter 15/1 fails in equations-only and full compositions regardless of preflight. 12/12 distinct panels pass. Targeted tests should establish if failure is a standalone formula, interaction, or accumulated state. Record exact formula and successful full-sequence typesetting, then review its visuals before applying. Static frame extraction is separately diagnosed.

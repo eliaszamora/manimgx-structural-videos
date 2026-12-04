@@ -1,6 +1,6 @@
 {
-  "revision": 1,
-  "source_run": 47277344302,
-  "purpose": "reproduce and isolate unknown shape, no narration, no full production",
+  "revision": 2,
+  "source_run": 47278407085,
+  "purpose": "Isolate chapter 15 beat 1 MathTex failure; check individual rows, transition and equivalent typesetting variants over entire sequence",
   "expected": "native probe report with per-case evidence"
 }

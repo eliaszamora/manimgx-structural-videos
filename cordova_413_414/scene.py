@@ -134,13 +134,14 @@ class CordovaLesson(m.Scene):
         self.camera.background_color=BG;preflight()
         clock=None if PREVIEW else json.loads(Path('cordova_build/clock.json').read_text())
         for i,ch in enumerate(STORY):
-            frame=chrome(ch['section'],ch['title'],ch['footer'])
             if PREVIEW:
                 for b in ch['beats']:
-                    items=[frame,panel(ch,b)]+equations(ch,b)
+                    # FadeOut disposes native shape handles; allocate fresh chrome per beat.
+                    items=[chrome(ch['section'],ch['title'],ch['footer']),panel(ch,b)]+equations(ch,b)
                     self.play(*[m.FadeIn(o) for o in items],run_time=.2)
                     self.wait(.6);self.play(*[m.FadeOut(o) for o in items],run_time=.2)
                 continue
+            frame=chrome(ch['section'],ch['title'],ch['footer'])
             self.add(frame);pic=None;rows=[];previous=[];focus=None
             for j,b in enumerate(ch['beats']):
                 spent=0.

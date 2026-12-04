@@ -90,3 +90,8 @@ Run [47036424167](https://github.com/eliaszamora/manimgx-structural-videos/actio
 - VQ-027: pilot_03_02 (91.56 s), se destacan condiciones de tracción superior mientras figura muestra compresión. Ilustrar los tres casos con geometrías correctas y resaltar únicamente el caso activo. Abierto.
 - VQ-028: mosaico: escenas de ecuaciones cortas y pares dejan mucho espacio libre; la representación fija de barras y bloque no demuestra el proceso de diseño, y A'_s aparece debajo de la sección en el panel de Whitney sin líder. Añadir referencias directas a las capas y composiciones adaptativas; mantener derivaciones, evitar llenar por decoración. Abierto.
 Candidato disponible, sin nueva ejecución lanzada en esta auditoría. No certificar aprobación audiovisual o normativa integral.
+
+
+## Córdova 4.1.3–4.1.4 — revisión 2 (2026-12-04)
+Run [47270727844](https://github.com/eliaszamora/manimgx-structural-videos/actions/runs/47270727844), diagnóstico 15810438182. Comprobaciones matemáticas aprobadas. Render silencioso abortado por RuntimeError: unknown shape, en FadeIn de la escena (línea 141).
+- VQ-029: causa probable: reutilización del mismo grupo chrome después de FadeOut entre beats; ManimGX puede liberar identificadores nativos. Crear un nuevo chrome por cada beat silencioso, como en flexure_design previamente renderizado; conservar chrome persistente en modo narrado hasta fin de capítulo. Revisar evidencia del siguiente render. Estado: corregido en código, pendiente verificar.

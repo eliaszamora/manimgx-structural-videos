@@ -120,6 +120,6 @@
       "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
     }
   ],
-  "revision": 2,
-  "revision_note": "Correct illustration and regression: As=3500 mm² permits lower steel to move from elastic to yielding; cancel superseded candidate."
+  "revision": 3,
+  "revision_note": "Preview crash unknown shape: instantiate chrome fresh per beat, matching prior successful flexure design renderer; preserve native layout gate."
 }

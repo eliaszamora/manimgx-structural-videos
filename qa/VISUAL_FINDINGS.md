@@ -99,3 +99,7 @@ Run [47270727844](https://github.com/eliaszamora/manimgx-structural-videos/actio
 
 ## Córdova — revisiones 3–5 (2026-12-04)
 R3 run 47271392867 quedó estancado en preflight/instalación; logs 404. R4 run [47276023513](https://github.com/eliaszamora/manimgx-structural-videos/actions/runs/47276023513) aprobó ocho pruebas y el modelo, pero agotó seis minutos en instalación apt sobre Ubuntu 26.04 (diagnóstico 15813806202). VQ-030 (infraestructura): fijar Ubuntu 24.04 LTS, detectar paquetes existentes, evitar actualizar índices si no es necesario y acotar cada operación apt. No se identifica el servidor o paquete exacto causante del bloqueo. R5 pendiente de verificar; VQ-029 tampoco se ha validado en render.
+
+
+## Córdova — R5 failure and infrastructure diagnostic
+Run [47277344302](https://github.com/eliaszamora/manimgx-structural-videos/actions/runs/47277344302), artifact 15813589328. System installation successful on Ubuntu 24.04 (VQ-030 verified for this run); native preview again failed with exactly `unknown shape 17428318630095462687` at FadeIn. VQ-029 remains open; fresh chrome alone insufficient. New isolated tests distinguish temporary allocation, repeated glyphs, component composition, animation vs add and preflight. No root cause claimed until probe evidence. Native version locked to successful installation manifest. No full render triggered in this infrastructure commit.

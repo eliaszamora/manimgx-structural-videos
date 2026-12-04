@@ -1,0 +1,6 @@
+{
+  "revision": 1,
+  "source_run": 47277344302,
+  "purpose": "reproduce and isolate unknown shape, no narration, no full production",
+  "expected": "native probe report with per-case evidence"
+}

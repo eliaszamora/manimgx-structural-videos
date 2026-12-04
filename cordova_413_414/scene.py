@@ -131,13 +131,17 @@ def preflight():
             panel(ch,b);equations(ch,b)
 class CordovaLesson(m.Scene):
     def construct(self):
-        self.camera.background_color=BG;preflight()
+        self.camera.background_color=BG
+        print('CORDOVA PREFLIGHT START',flush=True);preflight()
+        print('CORDOVA PREFLIGHT END',flush=True)
         clock=None if PREVIEW else json.loads(Path('cordova_build/clock.json').read_text())
         for i,ch in enumerate(STORY):
             if PREVIEW:
-                for b in ch['beats']:
+                for j,b in enumerate(ch['beats']):
+                    print(f'CORDOVA PREVIEW {i+1}/{j+1} {ch["visual"]} {b["focus"]}',flush=True)
                     # FadeOut disposes native shape handles; allocate fresh chrome per beat.
                     items=[chrome(ch['section'],ch['title'],ch['footer']),panel(ch,b)]+equations(ch,b)
+                    print('CORDOVA PREVIEW BUILT',flush=True)
                     self.play(*[m.FadeIn(o) for o in items],run_time=.2)
                     self.wait(.6);self.play(*[m.FadeOut(o) for o in items],run_time=.2)
                 continue

@@ -36,3 +36,7 @@ Antes de diseñar cualquier video leer `qa/VISUAL_FINDINGS.md`. Registrar cada d
 - Composición por propósito; no agrandar ecuaciones para ocupar vacío. Verificar a 390 px, muestrear transiciones y estados estables.
 - Ritmo: pasos físicos distinguibles, lectura final >=2.75 s como piso, ampliar según complejidad. Voz natural sin recorte. Usar fragmentos por decisión; no afirmar sincronización palabra a palabra sin evidencia.
 - Cero warnings automáticos no demuestra aprobación visual ni auditiva. Guardar hallazgos incluso si CI falla. No publicar candidato como versión final.
+
+
+## Gate de infraestructura ManimGX
+Para un componente nuevo o error nativo, primero ejecutar el diagnóstico independiente `.github/workflows/gx_diagnostics.yml`; consultar `docs/GX_INFRASTRUCTURE_AUDIT.md`, `qa/gx_probe_scene.py`, `qa/gx_probe_runner.py`. No iniciar narración ni producción completa si fallan primitivas, secuencias o composición. Registrar última escena, versiones y evidencia; no inferir causa raíz de una excepción genérica. Reutilizar `production/setup_gx_system.sh` y `production/requirements-gx.lock` en la lección Córdova. La prueba de render no sustituye el gate de layout ni revisión humana.

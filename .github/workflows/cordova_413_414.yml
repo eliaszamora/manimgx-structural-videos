@@ -35,40 +35,17 @@ jobs:
           (python -m py_compile cordova_413_414/*.py && python -m unittest discover -s qa -p 'test_*.py' && python cordova_413_414/model.py) 2>&1 | tee cordova_build/math.log
       - name: Check and install missing system dependencies
         timeout-minutes: 6
-        run: |
-          set -euo pipefail
-          exec > >(tee -a cordova_build/system-deps.log) 2>&1
-          cat /etc/os-release
-          packages=(ffmpeg espeak-ng libsndfile1 fonts-noto-core libvulkan1 mesa-vulkan-drivers libegl1 libgl1)
-          missing=()
-          for pkg in "${packages[@]}"; do
-            if [ "$(dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null || true)" = 'install ok installed' ]; then
-              echo "Already installed: $pkg"
-            else
-              missing+=("$pkg")
-            fi
-          done
-          if [ "${#missing[@]}" -gt 0 ]; then
-            echo "Missing packages: ${missing[*]}"
-            opts=(-o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o DPkg::Lock::Timeout=20)
-            if ! sudo timeout --kill-after=5s 90s apt-get "${opts[@]}" install -y --no-install-recommends "${missing[@]}"; then
-              echo "Cached package installation failed; refreshing indexes once"
-              sudo timeout --kill-after=5s 90s apt-get "${opts[@]}" update
-              sudo timeout --kill-after=5s 90s apt-get "${opts[@]}" install -y --no-install-recommends "${missing[@]}"
-            fi
-          else
-            echo 'All required packages present; skipping apt entirely'
-          fi
-          command -v ffmpeg
-          command -v ffprobe
-          command -v espeak-ng
-          ffmpeg -version | sed -n '1p'
-          espeak-ng --version
-      - name: Install native ManimGX
+        run: bash production/setup_gx_system.sh
+      - name: Install locked native ManimGX
         timeout-minutes: 6
         run: |
           set -o pipefail
-          python -m pip install --timeout 30 --retries 2 manimgx==0.1.1 pillow 2>&1 | tee cordova_build/pip-render.log
+          python -m pip install --timeout 30 --retries 2 -r production/requirements-gx.lock 2>&1 | tee cordova_build/pip-render.log
+          python -m pip check
+          python -m pip freeze > cordova_build/installed.txt
+      - name: Native graphics regression gate
+        timeout-minutes: 8
+        run: python qa/gx_probe_runner.py --quick --out cordova_build/gx_gate
       - name: Render silent preview states
         timeout-minutes: 8
         run: |
@@ -127,6 +104,8 @@ jobs:
           name: cordova-413-414-diagnostics
           path: |
             cordova_build/*.log
+            cordova_build/installed.txt
+            cordova_build/gx_gate/
             cordova_build/*report.json
             cordova_build/pilot_*.jpg
             cordova_build/preview*.jpg

@@ -1,0 +1,51 @@
+name: ManimGX - isolated graphics diagnostics
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['production/gx_diagnostics_request.json']
+permissions:
+  contents: read
+concurrency:
+  group: structural-gx-diagnostics
+  cancel-in-progress: true
+jobs:
+  probes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Engineering and syntax gate
+        timeout-minutes: 3
+        run: |
+          mkdir -p gx_diagnostics
+          python -m py_compile qa/gx_probe_scene.py qa/gx_probe_runner.py cordova_413_414/*.py
+          python -m unittest discover -s qa -p 'test_*.py'
+          python cordova_413_414/model.py
+      - name: Stable system setup
+        timeout-minutes: 6
+        env:
+          GX_LOG_DIR: gx_diagnostics
+        run: bash production/setup_gx_system.sh
+      - name: Locked native renderer
+        timeout-minutes: 6
+        run: |
+          set -o pipefail
+          python -m pip install --timeout 30 --retries 2 -r production/requirements-gx.lock 2>&1 | tee gx_diagnostics/pip.log
+          python -m pip check
+          python -m pip freeze > gx_diagnostics/installed.txt
+      - name: Native isolated probes, no narration
+        timeout-minutes: 15
+        run: python qa/gx_probe_runner.py --out gx_diagnostics
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gx-diagnostic-evidence
+          path: gx_diagnostics/
+          if-no-files-found: warn
+          retention-days: 14

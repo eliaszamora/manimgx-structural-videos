@@ -1,0 +1,3 @@
+# Córdova 4.1.3–4.1.4
+
+Independent lesson; no existing scenes overwritten. 19 chapters, 34 beats. Printed pp.112–127. Original pedagogical graphics; no book pages copied. The source uses gross Whitney block, lumped tension reinforcement, approximate phi transition. These conventions are maintained for the examples. Eq.4.47's equal-area split is not generally valid when tension is elastic; corrected whole-section equilibrium is explicitly supplementary. p.127 prints 146 in place of 156 in the final substitution; recalculated with unrounded roots. No claims of current Chilean compliance. Model checks and CI preview required; candidate not human-reviewed.

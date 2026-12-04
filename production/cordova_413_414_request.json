@@ -1,0 +1,123 @@
+{
+  "source": "Carlos Córdova Alvéstegui, Diseño de estructuras de hormigón armado, 3a ed., 2015, pp.112–127 (PDF 133–148)",
+  "sign": "tension positive, compression negative; Cc,Cs positive magnitudes; y downward from top; N=0, positive bending",
+  "purpose": "Comparative mechanical reasons and closed-form analysis, both original examples, note limitations rather than silently correcting",
+  "scope": "No normative compliance claim; ACI 318-14 book; gross block and equivalent layer; figures original",
+  "qa": "Native ManimGX 0.1.1, Kokoro em_alex .98, preview gate before native 1080p60; independently check roots and signed moments; human review pending",
+  "chapters": [
+    {
+      "title": "¿Qué cambia al añadir acero superior?",
+      "visual": "compare",
+      "beats": 2,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Compatibilidad y curvatura",
+      "visual": "section",
+      "beats": 2,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Resistencia: cuantía y ubicación",
+      "visual": "strength",
+      "beats": 2,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Razón 1 · deflexiones diferidas",
+      "visual": "deflection",
+      "beats": 1,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Razón 2 · ductilidad",
+      "visual": "ductility",
+      "beats": 1,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Razón 3 · modificar el modo de falla",
+      "visual": "compare",
+      "beats": 2,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Razón 4 · construcción y pandeo",
+      "visual": "stirrups",
+      "beats": 1,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Equilibrio de una única sección",
+      "visual": "section",
+      "beats": 2,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Límite de fluencia superior",
+      "visual": "section",
+      "beats": 2,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Caso 1 · los dos pares equivalentes",
+      "visual": "pairs",
+      "beats": 2,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Verificar la fluencia inferior",
+      "visual": "section",
+      "beats": 1,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Lectura crítica de la ecuación 4.47",
+      "visual": "critical",
+      "beats": 2,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Caso 2 · acero superior elástico",
+      "visual": "section",
+      "beats": 2,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Factor de resistencia y cuantía mínima",
+      "visual": "phi",
+      "beats": 2,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Ejemplo 1 · dos barras superiores",
+      "visual": "section",
+      "beats": 3,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Ejemplo 1 · momentos parciales",
+      "visual": "pairs",
+      "beats": 1,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Ejemplo 2 · tres barras superiores",
+      "visual": "section",
+      "beats": 3,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Comparación final · resistencia y ductilidad",
+      "visual": "results",
+      "beats": 2,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    },
+    {
+      "title": "Método general y alcance",
+      "visual": "section",
+      "beats": 1,
+      "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
+    }
+  ]
+}

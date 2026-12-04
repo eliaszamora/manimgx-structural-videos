@@ -1,0 +1,460 @@
+[
+  {
+    "section": "CÓRDOVA · 4.1.3",
+    "title": "¿Qué cambia al añadir acero superior?",
+    "visual": "compare",
+    "footer": "Córdova, 3.ª ed. · p. 113 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Comparemos dos secciones de igual geometría y armadura inferior. En la segunda añadimos acero superior. Si la tracción inferior fluye en ambas, la fuerza de tracción permanece constante. El acero superior comparte la compresión y reduce el bloque de hormigón.",
+        "eq": [
+          "A_s=\\mathrm{const.}",
+          "T=A_sf_y",
+          "C_c+C_s=T"
+        ],
+        "focus": "moderate"
+      },
+      {
+        "n": "Al disminuir la profundidad del bloque, la resultante comprimida puede acercarse a la cara superior. Aumenta el brazo interno. Para este caso calculado, el momento aumenta poco. La figura cuatro diez de Córdova presenta esta comparación.",
+        "eq": [
+          "a_2<a_1",
+          "M_n=Tz",
+          "z_2>z_1"
+        ],
+        "focus": "moderate"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.3",
+    "title": "Compatibilidad y curvatura",
+    "visual": "section",
+    "footer": "Córdova, 3.ª ed. · p. 113 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Medimos la profundidad desde arriba. Con tracción positiva y compresión negativa, la deformación extrema superior es menos cero coma cero cero tres. La recta pasa por cero en el eje neutro. A menor ce, mayor deformación inferior y curvatura última.",
+        "eq": [
+          "\\varepsilon(y)=0.003(y/c-1)",
+          "\\varepsilon_s=0.003(d/c-1)",
+          "\\kappa_u=0.003/c",
+          "a=\\beta_1c"
+        ],
+        "focus": "980"
+      },
+      {
+        "n": "La misma recta determina la deformación superior. Al cambiar el acero superior, cambia ce y puede cambiar su estado de fluencia. No se debe confundir deformación con tensión.",
+        "eq": [
+          "\\varepsilon'_s=0.003(d'/c-1)",
+          "f'_s=\\mathrm{clip}(E_s\\varepsilon'_s,-f_y,f_y)"
+        ],
+        "focus": "1470"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.3",
+    "title": "Resistencia: cuantía y ubicación",
+    "visual": "strength",
+    "footer": "Córdova, 3.ª ed. · p. 114 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Córdova señala que para cuantías inferiores o iguales a cero coma cero quince, el incremento nominal suele ser menor al cinco por ciento si el acero inferior ya fluye. La gráfica es un cálculo ilustrativo del modelo del texto, no una digitalización de la figura cuatro doce.",
+        "eq": [
+          "\\rho=A_s/(bd)",
+          "\\rho'=A'_s/(bd)",
+          "M_n=Tz"
+        ],
+        "focus": "980"
+      },
+      {
+        "n": "Alejar la barra superior de la cara comprimida disminuye su deformación de compresión a ce fijo. Por eso importan tanto el área como su posición. No es correcto suponer que cada barra superior aporta siempre su área por la tensión de fluencia.",
+        "eq": [
+          "d'\\uparrow\\Rightarrow|\\varepsilon'_s|\\downarrow",
+          "C_s=A'_s|f'_s|"
+        ],
+        "focus": "980"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.3",
+    "title": "Razón 1 · deflexiones diferidas",
+    "visual": "deflection",
+    "footer": "Córdova, 3.ª ed. · p. 115 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Bajo carga permanente, la fluencia del hormigón hace crecer la deflexión con el tiempo. El acero superior comparte el esfuerzo comprimido. Córdova señala reducciones de hasta cincuenta por ciento en la parte de la deflexión causada por fluencia para cuantías iguales. No significa reducir a la mitad toda flecha total. La gráfica es cualitativa.",
+        "eq": [
+          "\\Delta(t)=\\Delta_i+\\Delta_{\\mathrm{dif}}(t)",
+          "\\rho'=\\rho\\quad\\mathrm{vs.}\\quad\\rho'=0"
+        ],
+        "focus": "980"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.3",
+    "title": "Razón 2 · ductilidad",
+    "visual": "ductility",
+    "footer": "Córdova, 3.ª ed. · p. 116 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Una menor profundidad del eje neutro permite mayor curvatura última. En los ensayos citados por Córdova, la ductilidad puede aumentar hasta cuarenta por ciento con cuantías iguales. Es una observación experimental, no un factor universal. Para cuantificar la ductilidad hay que conocer también la curvatura de fluencia.",
+        "eq": [
+          "\\kappa_u=0.003/c",
+          "\\mu_\\kappa=\\kappa_u/\\kappa_y",
+          "\\mu_\\kappa\\ne\\kappa_u"
+        ],
+        "focus": "980"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.3",
+    "title": "Razón 3 · modificar el modo de falla",
+    "visual": "compare",
+    "footer": "Córdova, 3.ª ed. · p. 116 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Una sección con exceso de acero inferior puede aplastar el hormigón antes de la fluencia de ese acero. Añadir armadura superior puede reducir ce y permitir la fluencia inferior. Este ejemplo usa la misma armadura inferior en ambas secciones.",
+        "eq": [
+          "\\varepsilon_s=0.003(d/c-1)",
+          "\\varepsilon_y=f_y/E_s"
+        ],
+        "focus": "heavy"
+      },
+      {
+        "n": "Si ambos aceros fluyen y se desprecia el hormigón ocupado por las barras, la cuantía efectiva es ro menos ro prima. El autor menciona como práctica limitarla a la mitad de la cuantía balanceada, sin que ello sustituya los requisitos de deformación.",
+        "eq": [
+          "\\rho_{\\mathrm{ef}}=\\rho-\\rho'",
+          "\\rho-\\rho'\\leq0.5\\rho_b\\quad(4.39)"
+        ],
+        "focus": "heavy"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.4",
+    "title": "Razón 4 · construcción y pandeo",
+    "visual": "stirrups",
+    "footer": "Córdova, 3.ª ed. · p. 117 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Las barras superiores ayudan a montar los estribos. Cuando trabajan a compresión, estos limitan su pandeo lateral. La tabla de la página ciento veintidós resume diámetros y separaciones. Son criterios del libro, no una revisión integral de la normativa chilena ni del detallado sísmico.",
+        "eq": [
+          "s\\leq\\min(16d_b,48d_s,b_{\\min})",
+          "d_s\\geq10\\ \\mathrm{mm}\\ (d_b\\leq32\\ \\mathrm{mm})",
+          "d_s\\geq12\\ \\mathrm{mm}\\ (d_b>32\\ \\mathrm{mm})"
+        ],
+        "focus": "980"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.4",
+    "title": "Equilibrio de una única sección",
+    "visual": "section",
+    "footer": "Córdova, 3.ª ed. · p. 117 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "En la notación de Córdova, las fuerzas de compresión se expresan como magnitudes positivas. Con nuestro convenio sus fuerzas son negativas. Primero se plantea compatibilidad; luego se obtiene la tensión de cada capa y se exige equilibrio axial.",
+        "eq": [
+          "F_c=-C_c,\\quad F'_s=-C_s",
+          "C_c=0.85f'_cba",
+          "T-C_c-C_s=0"
+        ],
+        "focus": "980"
+      },
+      {
+        "n": "Tomando momentos respecto del centroide inferior, la tracción no tiene brazo. Cada fuerza comprimida contribuye mediante su brazo respecto de esa capa. Esta expresión no requiere que las dos capas fluyan.",
+        "eq": [
+          "z_c=d-a/2,\\quad z_s=d-d'",
+          "M_n=C_cz_c+C_sz_s"
+        ],
+        "focus": "980"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.4",
+    "title": "Límite de fluencia superior",
+    "visual": "section",
+    "footer": "Córdova, 3.ª ed. · p. 118 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Por triángulos semejantes obtenemos la magnitud de deformación superior si está comprimida. Sustituimos ce igual a a sobre beta uno e igualamos la tensión elástica al límite de fluencia.",
+        "eq": [
+          "|\\varepsilon'_s|=0.003(1-d'/c)",
+          "f_y=0.003E_s(1-\\beta_1d'/a)",
+          "0.003E_s=600\\ \\mathrm{MPa}"
+        ],
+        "focus": "980"
+      },
+      {
+        "n": "Despejando se llega a la ecuación cuatro cuarenta y uno. Si de prima sobre a no supera el límite, la capa superior fluye en compresión. El criterio presupone que la capa está comprimida.",
+        "eq": [
+          "(d'/a)_{\\lim}=(1-f_y/600)/\\beta_1",
+          "d'/a\\leq(d'/a)_{\\lim}\\Rightarrow |f'_s|=f_y"
+        ],
+        "focus": "980"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.4",
+    "title": "Caso 1 · los dos pares equivalentes",
+    "visual": "pairs",
+    "footer": "Córdova, 3.ª ed. · p. 119 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Si ambos aceros fluyen, una porción de tracción igual al área superior equilibra el acero de compresión. El resto equilibra el hormigón. Son dos pares equivalentes de una sola sección, no dos vigas físicas.",
+        "eq": [
+          "A_{s1}=A'_s",
+          "A_{s2}=A_s-A'_s",
+          "T_1=C_s,\\quad T_2=C_c"
+        ],
+        "focus": "980"
+      },
+      {
+        "n": "La primera contribución se obtiene con el brazo entre capas. La segunda es igual a la de una viga simplemente armada con el acero restante. Se suman ambos momentos.",
+        "eq": [
+          "M_{n1}=A'_sf_y(d-d')",
+          "a=(A_s-A'_s)f_y/(0.85f'_cb)",
+          "M_{n2}=(A_s-A'_s)f_y(d-a/2)",
+          "M_n=M_{n1}+M_{n2}"
+        ],
+        "focus": "980"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.4",
+    "title": "Verificar la fluencia inferior",
+    "visual": "section",
+    "footer": "Córdova, 3.ª ed. · p. 120 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Igualamos la deformación inferior a la deformación de fluencia. Despejando ce sobre de y sustituyendo a igual a beta uno por ce obtenemos el límite balanceado. Si el valor tentativo supera ese límite, el acero inferior no fluye y hay que replantear el equilibrio.",
+        "eq": [
+          "f_y=600(d/c-1)",
+          "c_b/d=600/(600+f_y)",
+          "a_b/d=\\beta_1\\,600/(600+f_y)",
+          "a/d\\leq a_b/d\\Rightarrow f_s=f_y"
+        ],
+        "focus": "980"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.4",
+    "title": "Lectura crítica de la ecuación 4.47",
+    "visual": "critical",
+    "footer": "Córdova, 3.ª ed. · p. 120 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "El texto propone una cuadrática si el acero superior fluye pero el inferior no. Mantener áreas iguales en el primer par no garantiza fuerzas iguales cuando las tensiones son distintas. Esa partición requiere una corrección.",
+        "eq": [
+          "A_{s1}=A'_s,\\quad f_s<f_y",
+          "T_1=A'_sf_s<C_s=A'_sf_y",
+          "T_1\\ne C_s"
+        ],
+        "focus": "980"
+      },
+      {
+        "n": "Como deducción complementaria, volvemos al equilibrio total del mismo modelo bruto. Sustituimos la tensión inferior elástica, multiplicamos por a y agrupamos. Se comprueba después que la raíz cumpla las hipótesis.",
+        "eq": [
+          "q=0.85f'_c",
+          "qb\\,a+A'_sf_y=A_s600(\\beta_1d/a-1)",
+          "qb\\,a^2+(A'_sf_y+600A_s)a-600A_s\\beta_1d=0"
+        ],
+        "focus": "980"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.4",
+    "title": "Caso 2 · acero superior elástico",
+    "visual": "section",
+    "footer": "Córdova, 3.ª ed. · p. 121 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Si el acero superior permanece elástico y el inferior fluye, sustituimos la ley de Hooke en equilibrio. La incógnita a está en el denominador.",
+        "eq": [
+          "T=A_sf_y",
+          "C_s=0.003E_sA'_s(1-\\beta_1d'/a)",
+          "qb\\,a+C_s=A_sf_y"
+        ],
+        "focus": "1470"
+      },
+      {
+        "n": "Multiplicamos toda la igualdad por a y agrupamos. Resulta la ecuación cuatro cincuenta y dos. Elegimos la raíz física positiva y comprobamos ambas condiciones de fluencia. Después calculamos los dos momentos.",
+        "eq": [
+          "K=0.003E_sA'_s",
+          "qb\\,a^2+(K-A_sf_y)a-K\\beta_1d'=0",
+          "M_n=qb\\,a(d-a/2)+C_s(d-d')"
+        ],
+        "focus": "1470"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.4",
+    "title": "Factor de resistencia y cuantía mínima",
+    "visual": "phi",
+    "footer": "Córdova, 3.ª ed. · p. 122 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "De te corresponde a la barra extrema traccionada, no al centroide de todas las capas. Córdova usa un umbral aproximado de cero coma cero cero dos para compresión controlada. Se distingue el mínimo de deformación de cero coma cero cero cuatro del límite de cero coma cero cero cinco para tracción controlada.",
+        "eq": [
+          "\\varepsilon_t=0.003(d_t/c-1)",
+          "\\varepsilon_t\\geq0.004",
+          "\\varepsilon_t\\geq0.005\\Rightarrow\\phi=0.90"
+        ],
+        "focus": "980"
+      },
+      {
+        "n": "La transición del texto se expresa con ce o mediante deformación. El factor se aplica al momento de toda la sección. Se comprueba asimismo el refuerzo mínimo. Para un proyecto se verifica el código y grado de acero aplicables.",
+        "eq": [
+          "\\phi=0.23+0.25d_t/c\\quad\\text{transicion}",
+          "0.65\\leq\\phi\\leq0.90",
+          "A_{s,\\min}=\\max(0.25\\sqrt{f'_c},1.4)bd/f_y"
+        ],
+        "focus": "980"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.4",
+    "title": "Ejemplo 1 · dos barras superiores",
+    "visual": "section",
+    "footer": "Córdova, 3.ª ed. · p. 123 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Reproducimos el primer ejemplo con áreas redondeadas del libro y su idealización de acero inferior concentrado. Base doscientos cincuenta, altura seiscientos, seis barras inferiores de veinticinco y dos superiores.",
+        "eq": [
+          "b=250,\\ h=600,\\ d=510,\\ d'=65",
+          "A_s=2940,\\ A'_s=980\\ \\mathrm{mm^2}",
+          "f'_c=20,\\ f_y=420\\ \\mathrm{MPa}"
+        ],
+        "focus": "980"
+      },
+      {
+        "n": "Suponemos ambas capas fluidas. Calculamos a con el acero restante y comprobamos los límites de fluencia. Se cumple la hipótesis de ambas capas fluidas dentro de la idealización del libro.",
+        "eq": [
+          "a=1960(420)/4250\\approx193.69\\ \\mathrm{mm}",
+          "d'/a\\approx0.336<0.353",
+          "a/d\\approx0.380<0.500"
+        ],
+        "focus": "980"
+      },
+      {
+        "n": "Con de te igual a quinientos treinta y ocho milímetros, la deformación extrema cumple el mínimo pero queda en transición. El factor es aproximadamente cero coma ochenta y dos. La cuantía inferior supera el mínimo.",
+        "eq": [
+          "d_t=538\\ \\mathrm{mm}",
+          "\\varepsilon_t\\approx0.004083",
+          "\\phi\\approx0.8202",
+          "A_{s,\\min}=425\\ \\mathrm{mm^2}"
+        ],
+        "focus": "980"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.4",
+    "title": "Ejemplo 1 · momentos parciales",
+    "visual": "pairs",
+    "footer": "Córdova, 3.ª ed. · p. 124 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "El primer par aporta ciento ochenta y tres coma dieciséis kilonewton metro nominales. El segundo aporta aproximadamente trescientos cuarenta coma once. Aplicamos el mismo factor al total. El libro reporta cuatrocientos veintiocho coma noventa y siete debido al redondeo previo.",
+        "eq": [
+          "M_{n1}=411.6(0.445)\\approx183.16",
+          "M_{n2}=823.2(0.41315)\\approx340.11",
+          "M_n\\approx523.27\\ \\mathrm{kN\\,m}",
+          "\\phi M_n\\approx429.20\\ \\mathrm{kN\\,m}"
+        ],
+        "focus": "980"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.4",
+    "title": "Ejemplo 2 · tres barras superiores",
+    "visual": "section",
+    "footer": "Córdova, 3.ª ed. · p. 126 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Solo aumentamos el área superior a mil cuatrocientos setenta milímetros cuadrados. La hipótesis de ambas capas fluidas da a igual a ciento cuarenta y cinco coma veintisiete. Pero el cociente de prima sobre a excede el límite. La figura muestra el estado recalculado, no el tentativo.",
+        "eq": [
+          "A'_s=1470\\ \\mathrm{mm^2}",
+          "a_{\\mathrm{tent}}\\approx145.27\\ \\mathrm{mm}",
+          "d'/a_{\\mathrm{tent}}\\approx0.447>0.353"
+        ],
+        "focus": "1470"
+      },
+      {
+        "n": "Resolvemos la cuadrática del segundo caso. Obtenemos una profundidad de bloque de ciento cincuenta y seis coma treinta y cinco. El acero superior permanece elástico. Se requiere más hormigón comprimido que en la hipótesis tentativa.",
+        "eq": [
+          "4250a^2-352800a-48730500=0",
+          "a\\approx156.35\\ \\mathrm{mm}",
+          "|f'_s|\\approx387.97\\ \\mathrm{MPa}"
+        ],
+        "focus": "1470"
+      },
+      {
+        "n": "El acero inferior equivalente fluye y la deformación extrema supera cero coma cero cero cinco. El factor de resistencia sube a cero coma noventa.",
+        "eq": [
+          "\\varepsilon_t\\approx0.005775",
+          "\\phi=0.90",
+          "M_n\\approx540.73\\ \\mathrm{kN\\,m}",
+          "\\phi M_n\\approx486.66\\ \\mathrm{kN\\,m}"
+        ],
+        "focus": "1470"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.4",
+    "title": "Comparación final · resistencia y ductilidad",
+    "visual": "results",
+    "footer": "Córdova, 3.ª ed. · p. 127 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "El libro obtiene cuatrocientos ochenta y cinco coma noventa y uno. En la última sustitución aparece ciento cuarenta y seis aunque la raíz calculada es ciento cincuenta y seis. Es una inconsistencia tipográfica. Recalculamos conservando la precisión.",
+        "eq": [
+          "\\phi M_{n,1}\\approx429.20\\ \\mathrm{kN\\,m}",
+          "\\phi M_{n,2}\\approx486.66\\ \\mathrm{kN\\,m}",
+          "\\Delta A'_s/A'_s=50\\%"
+        ],
+        "focus": "980"
+      },
+      {
+        "n": "El incremento nominal es de aproximadamente tres coma treinta y cuatro por ciento, mientras la resistencia de diseño aumenta trece coma treinta y nueve por ciento, debido también al cambio de phi. El beneficio principal es mejorar la deformación extrema.",
+        "eq": [
+          "\\Delta M_n/M_n\\approx3.34\\%",
+          "\\Delta(\\phi M_n)/(\\phi M_n)\\approx13.39\\%",
+          "\\varepsilon_t:\\ .004083\\to .005775"
+        ],
+        "focus": "980"
+      }
+    ]
+  },
+  {
+    "section": "CÓRDOVA · 4.1.4",
+    "title": "Método general y alcance",
+    "visual": "section",
+    "footer": "Córdova, 3.ª ed. · p. 127 · modelo del texto salvo aclaraciones",
+    "beats": [
+      {
+        "n": "Los ejemplos usan el bloque bruto de hormigón y concentran las capas inferiores en su centroide, como el libro. Como aclaración adicional, con capas reales se calcula la deformación de cada una y se descuenta el hormigón desplazado por acero cuando corresponda. Se resuelve el equilibrio antes de calcular momentos.",
+        "eq": [
+          "\\varepsilon(y)=0.003(y/c-1)",
+          "R(c)=F_c+\\sum_iF_i=0",
+          "M_n=\\sum_jF_jy_j",
+          "M_u\\leq\\phi M_n"
+        ],
+        "focus": "1470"
+      }
+    ]
+  }
+]

@@ -120,6 +120,6 @@
       "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
     }
   ],
-  "revision": 4,
-  "revision_note": "Run 47271392867 remained in preflight/install for over 34 minutes according to the API; live job logs returned 404 BlobNotFound. Split math, apt and pip stages; bounded network retries and step timeouts, retain native render and layout gate. Concurrency cancels superseded run. Underlying reason for stall unconfirmed."
+  "revision": 5,
+  "revision_note": "R4 run 47276023513: eight tests and section model passed, Ubuntu 26.04 apt stage timed out. Pin ubuntu-24.04 LTS; detect installed packages, skip apt when possible, try cached indexes before bounded refresh and one retry. Do not bypass dependency or layout checks."
 }

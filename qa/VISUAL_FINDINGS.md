@@ -95,3 +95,7 @@ Candidato disponible, sin nueva ejecución lanzada en esta auditoría. No certif
 ## Córdova 4.1.3–4.1.4 — revisión 2 (2026-12-04)
 Run [47270727844](https://github.com/eliaszamora/manimgx-structural-videos/actions/runs/47270727844), diagnóstico 15810438182. Comprobaciones matemáticas aprobadas. Render silencioso abortado por RuntimeError: unknown shape, en FadeIn de la escena (línea 141).
 - VQ-029: causa probable: reutilización del mismo grupo chrome después de FadeOut entre beats; ManimGX puede liberar identificadores nativos. Crear un nuevo chrome por cada beat silencioso, como en flexure_design previamente renderizado; conservar chrome persistente en modo narrado hasta fin de capítulo. Revisar evidencia del siguiente render. Estado: corregido en código, pendiente verificar.
+
+
+## Córdova — revisiones 3–5 (2026-12-04)
+R3 run 47271392867 quedó estancado en preflight/instalación; logs 404. R4 run [47276023513](https://github.com/eliaszamora/manimgx-structural-videos/actions/runs/47276023513) aprobó ocho pruebas y el modelo, pero agotó seis minutos en instalación apt sobre Ubuntu 26.04 (diagnóstico 15813806202). VQ-030 (infraestructura): fijar Ubuntu 24.04 LTS, detectar paquetes existentes, evitar actualizar índices si no es necesario y acotar cada operación apt. No se identifica el servidor o paquete exacto causante del bloqueo. R5 pendiente de verificar; VQ-029 tampoco se ha validado en render.

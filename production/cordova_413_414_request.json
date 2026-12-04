@@ -120,6 +120,6 @@
       "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
     }
   ],
-  "revision": 3,
-  "revision_note": "Preview crash unknown shape: instantiate chrome fresh per beat, matching prior successful flexure design renderer; preserve native layout gate."
+  "revision": 4,
+  "revision_note": "Run 47271392867 remained in preflight/install for over 34 minutes according to the API; live job logs returned 404 BlobNotFound. Split math, apt and pip stages; bounded network retries and step timeouts, retain native render and layout gate. Concurrency cancels superseded run. Underlying reason for stall unconfirmed."
 }

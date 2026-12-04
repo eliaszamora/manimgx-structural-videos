@@ -27,16 +27,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Preflight mathematics and install native renderer
+      - name: Preflight mathematics
+        timeout-minutes: 3
         run: |
-          python -m py_compile cordova_413_414/*.py
-          python -m unittest discover -s qa -p 'test_*.py'
-          python cordova_413_414/model.py
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg espeak-ng libsndfile1 fonts-noto-core libvulkan1 mesa-vulkan-drivers libegl1 libgl1
-          pip install manimgx==0.1.1 pillow
           mkdir -p cordova_build
+          set -o pipefail
+          (python -m py_compile cordova_413_414/*.py && python -m unittest discover -s qa -p 'test_*.py' && python cordova_413_414/model.py) 2>&1 | tee cordova_build/math.log
+      - name: Install system dependencies
+        timeout-minutes: 6
+        run: |
+          set -o pipefail
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update -qq 2>&1 | tee cordova_build/apt-update.log
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y -qq ffmpeg espeak-ng libsndfile1 fonts-noto-core libvulkan1 mesa-vulkan-drivers libegl1 libgl1 2>&1 | tee cordova_build/apt-install.log
+      - name: Install native ManimGX
+        timeout-minutes: 6
+        run: |
+          set -o pipefail
+          python -m pip install --timeout 30 --retries 2 manimgx==0.1.1 pillow 2>&1 | tee cordova_build/pip-render.log
       - name: Render silent preview states
+        timeout-minutes: 8
         run: |
           set -o pipefail
           DESIGN_PREVIEW=1 manimgx render cordova_413_414/scene.py -r 1280x720 --fps 15 --crf 19 2>&1 | tee cordova_build/preview.log
@@ -59,6 +68,7 @@ jobs:
           path: ~/.cache/huggingface/hub
           key: rc-kokoro-model-0.9.4-v1
       - name: Narration Kokoro Alex
+        timeout-minutes: 20
         run: |
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install kokoro==0.9.4 soundfile
@@ -67,6 +77,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Render theory lesson in native 1080p60
+        timeout-minutes: 55
         run: |
           set -o pipefail
           manimgx render cordova_413_414/scene.py -r 1920x1080 --fps 60 --crf 19 2>&1 | tee cordova_build/render.log

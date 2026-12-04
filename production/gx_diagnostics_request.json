@@ -1,6 +1,6 @@
 {
-  "revision": 3,
-  "source_run": 47278987913,
-  "purpose": "Verify serial object animations across all original equation and composition states, then actual silent production preview and strict layout audit. No narration.",
+  "revision": 4,
+  "source_run": 47279555006,
+  "purpose": "Repair VQ-031 undersized a/c labels and strength-plot axis label intersections; rerun complete serial preview and strict layout audit; no narration until layout passes",
   "expected": "native probe report with per-case evidence"
 }

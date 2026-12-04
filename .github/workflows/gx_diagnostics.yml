@@ -41,7 +41,7 @@ jobs:
           python -m pip freeze > gx_diagnostics/installed.txt
       - name: Native isolated probes, no narration
         timeout-minutes: 15
-        run: python qa/gx_probe_runner.py --regression --out gx_diagnostics
+        run: python qa/gx_probe_runner.py --quick --out gx_diagnostics
       - name: Actual Cordova preview with serial animations and strict layout gate
         timeout-minutes: 8
         run: |

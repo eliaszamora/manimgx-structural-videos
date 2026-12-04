@@ -23,7 +23,7 @@ def beam(p,x=0,top=1.45,H=3.0,labels=True):
         for y in (482,538):
             items.append(dot(x+W*xx,Y(y),BLUE,.06))
     if labels:
-        items.extend([math('a',x-W/2-.34,Y(a),29,RED),math('c',x+W/2+.30,Y(c),29,TEAL)])
+        items.extend([math('a',x-W/2-.42,Y(a),44,RED),math('c',x+W/2+.42,Y(c),44,TEAL)])
     return group(*items)
 def section(p):
     top=1.42;H=3.05;Y=lambda y:top-H*y/h
@@ -62,16 +62,18 @@ def pairs(p):
     return group(*items)
 def plot(kind):
     # Axes and all data derived from model except explicitly qualitative deflection.
-    x0,y0=-2.5,-1.65;W,H=5.0,3.2
+    x0,y0=-2.10,-1.53;W,H=4.60,3.08
     items=[line(x0,y0,x0+W,y0,MUT,2),line(x0,y0,x0,y0+H,MUT,2)]
     if kind=='strength':
         As=1400;ref=solve(0,As)['M'];vals=[solve(As*i/20,As)['M']/ref for i in range(21)]
         ymax=max(1.10,max(vals)+.01); ymin=1
         for v in (1,1.05,1.10):
             yy=y0+H*(v-ymin)/(ymax-ymin)
-            if yy<=y0+H:items.extend([line(x0,yy,x0+W,yy,GRID,1),text(f'{v:.2f}',x0-.30,yy,23,MUT)])
+            if yy<=y0+H:
+                # Reserve a separate tick-label lane outside the axis and grid.
+                items.extend([line(x0+.08,yy,x0+W,yy,GRID,1),text(f'{v:.2f}',x0-.76,yy,26,MUT)])
         for i in range(20):items.append(line(x0+W*i/20,y0+H*(vals[i]-ymin)/(ymax-ymin),x0+W*(i+1)/20,y0+H*(vals[i+1]-ymin)/(ymax-ymin),TEAL,4))
-        items.extend([math(r'M_n/M_{n,0}',0,2.06,30,MUT),math(r"\rho'/\rho",1.85,-2.12,29,MUT),text('0',x0,-1.94,23,MUT),text('1',x0+W,-1.94,23,MUT),text('Ejemplo: As=1400 mm²',0,-2.48,23,MUT)])
+        items.extend([math(r'M_n/M_{n,0}',0,2.06,30,MUT),math(r"\rho'/\rho",.30,-2.00,33,MUT),text('0',x0,-2.00,26,MUT),text('1',x0+W,-2.00,26,MUT),text('Ejemplo: As=1400 mm²',0,-2.45,25,MUT)])
     elif kind=='deflection':
         for col,k in ((RED,1.0),(TEAL,.5)):
             points=[(x0+W*i/30,y0+.5+2.3*k*(1-exp(-3*i/30))) for i in range(31)]
@@ -84,7 +86,7 @@ def plot(kind):
             items.append(line(x0+W*e/.007,y0+H*(f(e)-.60)/.35,x0+W*ee/.007,y0+H*(f(ee)-.60)/.35,TEAL,3))
         for e in (.002,.004,.005):
             x=x0+W*e/.007;items.extend([line(x,y0,x,y0+H,GRID,1),text(f'{e:.3f}',x,-2.05,21,MUT)])
-        for f in (.65,.90):items.append(text(f'{f:.2f}',x0-.35,y0+H*(f-.60)/.35,23,MUT))
+        for f in (.65,.90):items.append(text(f'{f:.2f}',x0-.76,y0+H*(f-.60)/.35,26,MUT))
         items.extend([math(r'\phi',-2.1,1.95,33,MUT),math(r'\varepsilon_t',2.40,-2.48,28,MUT)])
     return group(*items)
 def bars(kind):

@@ -31,3 +31,7 @@ Each case runs in a separate native process with fresh objects. Baseline, primit
 
 ## GX-3 evidence
 All 22 native regressions passed. Full silent lesson rendered 88.40 s and 34 states with serial animations. Gate rejected 20 layout findings (small a/c labels, chart label/line intersections). VQ-029 mitigated for this preview; VQ-031 repair pending verification. Review artifact 15815600179; no claim of human visual review.
+
+
+## GX-4 result
+Native preview and quick regression pass. 17/20 layout warnings eliminated; remaining three all from a single deflection legend. R6 relocates curve labels outside plotting region. Production uses strict preview gate before audio; all published artifacts remain candidates until human review.

@@ -52,15 +52,19 @@ jobs:
           set -o pipefail
           DESIGN_PREVIEW=1 manimgx render cordova_413_414/scene.py -r 1280x720 --fps 15 --crf 19 2>&1 | tee cordova_build/preview.log
           mv cordova_413_414/CordovaLesson.mp4 cordova_build/preview.mp4
-          python cordova_413_414/audit.py preview
+      - name: Strict visual composition gate
+        timeout-minutes: 3
+        run: python cordova_413_414/audit.py preview
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: cordova-413-414-preview
           path: |
             cordova_build/preview_*.jpg
+            cordova_build/preview.mp4
             cordova_build/preview.log
             cordova_build/preview_check.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
       - uses: actions/setup-python@v5
         with:

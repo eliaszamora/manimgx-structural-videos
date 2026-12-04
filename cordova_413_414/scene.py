@@ -78,7 +78,7 @@ def plot(kind):
         for col,k in ((RED,1.0),(TEAL,.5)):
             points=[(x0+W*i/30,y0+.5+2.3*k*(1-exp(-3*i/30))) for i in range(31)]
             for A,B in zip(points,points[1:]):items.append(line(*A,*B,col,3))
-        items.extend([text('Flecha',-2.10,1.90,28,MUT),text('Sin acero superior',.55,1.55,25,RED),text('Con acero superior',.65,.25,25,TEAL),text('Tiempo',1.92,-2.12,25,MUT),text('Esquema cualitativo · sin escala',0,-2.48,23,MUT)])
+        items.extend([text('Flecha',-2.40,1.78,28,MUT),text('Sin acero superior',-1.50,2.28,25,RED),text('Con acero superior',1.55,2.28,25,TEAL),text('Tiempo',1.92,-1.93,25,MUT),text('Esquema cualitativo · sin escala',0,-2.40,23,MUT)])
     elif kind=='phi':
         for i in range(50):
             e=i*.007/50;ee=(i+1)*.007/50

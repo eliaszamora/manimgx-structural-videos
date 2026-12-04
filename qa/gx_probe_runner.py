@@ -8,6 +8,7 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--out',default='gx_diagnostics')
 parser.add_argument('--quick',action='store_true')
 parser.add_argument('--targeted',action='store_true')
+parser.add_argument('--regression',action='store_true')
 args=parser.parse_args();out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
 story=json.loads(Path('cordova_413_414/story.json').read_text())
 cases=[(name,{'mode':name}) for name in ('primitives','math','nested','duplicate','discard','baseline')]
@@ -42,6 +43,24 @@ if args.targeted:
     for name,variant in variants.items():
         cases += [('variant_'+name,{'mode':'fade','part':'equations','beats':target,'variant':variant}),
                   ('all_variant_'+name,{'mode':'fade','beats':all_beats,'preflight':True,'variant':variant})]
+
+# Production quick gate also exercises the complete original failing sequence.
+if args.regression or args.quick:
+    all_beats=[[i,j] for i,ch in enumerate(story) for j,b in enumerate(ch['beats'])]
+    cases=[(name,{'mode':name}) for name in ('primitives','math','nested','duplicate','discard','baseline')]
+    cases += [
+        ('first_add',{'mode':'add'}),
+        ('all_equations_serial',{'mode':'serial','part':'equations','beats':all_beats}),
+        ('all_compositions_serial',{'mode':'serial','beats':all_beats}),
+        ('all_compositions_serial_preflight',{'mode':'serial','beats':all_beats,'preflight':True})
+    ]
+    if args.regression:
+        seen=set()
+        for i,ch in enumerate(story):
+            for j,b in enumerate(ch['beats']):
+                key=(ch['visual'],b['focus'])
+                if key not in seen:
+                    seen.add(key);cases.append((f'panel_{i+1:02}_{j+1:02}_{key[0]}',{'mode':'fade','beats':[[i,j]],'part':'panel'}))
 
 results=[];frames=[]
 video=Path('qa/GXProbe.mp4')

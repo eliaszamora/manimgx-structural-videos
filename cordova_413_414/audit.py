@@ -25,8 +25,14 @@ def sheet(paths,name):
     result.save(out/name,quality=92)
 beats=sum(len(ch['beats']) for ch in story)
 if mode=='preview':
-    p=out/'preview.mp4';d=float(info(p)['format']['duration']);assert abs(d-beats)<.2,(d,beats)
-    paths=[frame(p,i+.5,f'preview_{i+1:02d}.jpg',strict=False) for i in range(beats)]
+    p=out/'preview.mp4';d=float(info(p)['format']['duration'])
+    # Serial preview: 0.2 s per object in/out, 0.6 s at full composition.
+    schedule=[];t=0.
+    for ch in story:
+        for b in ch['beats']:
+            n=2+len(b['eq']);schedule.append(t+.2*n+.3);t+=.4*n+.6
+    assert abs(d-t)<.25,(d,t)
+    paths=[frame(p,s,f'preview_{i+1:02d}.jpg',strict=False) for i,s in enumerate(schedule)]
     sheet(paths,'preview_contact.jpg')
     invalid=[]
     for path in paths:

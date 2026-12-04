@@ -23,3 +23,7 @@ Each case runs in a separate native process with fresh objects. Baseline, primit
 
 ## GX-1 evidence
 23/27 probes passed; chapter 15/1 fails in equations-only and full compositions regardless of preflight. 12/12 distinct panels pass. Targeted tests should establish if failure is a standalone formula, interaction, or accumulated state. Record exact formula and successful full-sequence typesetting, then review its visuals before applying. Static frame extraction is separately diagnosed.
+
+
+## GX-2 evidence and mitigation
+13/17 passes. Original rows and 14/2→15/1 pass alone. Full original equation sequence passes serial animations, but all four equivalent formula variants fail in parallel full sequences. Do not change equations. Serial top-level animations are the best evidence-backed mitigation, not a confirmed internal engine fix. Production gate now exercises the full original serial sequence with and without preflight. Actual silent preview is audited before narration. Serial timing is 0.2 s per object in/out plus 0.6 s fully visible; narration uses real audio with increased exit budget. No historical lesson migration.

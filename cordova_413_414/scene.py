@@ -142,8 +142,10 @@ class CordovaLesson(m.Scene):
                     # FadeOut disposes native shape handles; allocate fresh chrome per beat.
                     items=[chrome(ch['section'],ch['title'],ch['footer']),panel(ch,b)]+equations(ch,b)
                     print('CORDOVA PREVIEW BUILT',flush=True)
-                    self.play(*[m.FadeIn(o) for o in items],run_time=.2)
-                    self.wait(.6);self.play(*[m.FadeOut(o) for o in items],run_time=.2)
+                    # VQ-029: serialize independent native objects, not simultaneous fades.
+                    for o in items:self.play(m.FadeIn(o),run_time=.2)
+                    self.wait(.6)
+                    for o in items:self.play(m.FadeOut(o),run_time=.2)
                 continue
             frame=chrome(ch['section'],ch['title'],ch['footer'])
             self.add(frame);pic=None;rows=[];previous=[];focus=None
@@ -158,14 +160,17 @@ class CordovaLesson(m.Scene):
                 keep=0
                 while keep<min(len(previous),len(b['eq'])) and previous[keep]==b['eq'][keep] and keep!=len(previous)-1 and keep!=len(b['eq'])-1:keep+=1
                 if rows[keep:]:
-                    self.play(*[m.FadeOut(o) for o in rows[keep:]],run_time=.45);spent+=.45
+                    for o in rows[keep:]:
+                        self.play(m.FadeOut(o),run_time=.2);spent+=.2
                 rows=rows[:keep]
                 for o in equations(ch,b)[keep:]:
                     self.play(m.FadeIn(o),run_time=.9);spent+=.9
                     self.wait(.55);spent+=.55;rows.append(o)
                 previous=b['eq'];focus=b['focus'];end=j==len(ch['beats'])-1
-                rest=clock[i][j]-spent-(.8 if end else 0)
+                exit_time=.2*(2+len(rows)) if end else 0.
+                rest=clock[i][j]-spent-exit_time
                 assert rest>=2.75-1e-6,(i,j,rest)
                 print(f'PACE chapter={i+1} beat={j+1} animation={spent:.2f}s read_hold={rest:.2f}s',flush=True)
                 self.wait(rest)
-                if end:self.play(*[m.FadeOut(o) for o in [frame,pic]+rows],run_time=.8)
+                if end:
+                    for o in [frame,pic]+rows:self.play(m.FadeOut(o),run_time=.2)

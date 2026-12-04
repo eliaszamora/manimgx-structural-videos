@@ -41,11 +41,21 @@ jobs:
           python -m pip freeze > gx_diagnostics/installed.txt
       - name: Native isolated probes, no narration
         timeout-minutes: 15
-        run: python qa/gx_probe_runner.py --targeted --out gx_diagnostics
+        run: python qa/gx_probe_runner.py --regression --out gx_diagnostics
+      - name: Actual Cordova preview with serial animations and strict layout gate
+        timeout-minutes: 8
+        run: |
+          set -o pipefail
+          mkdir -p cordova_build
+          DESIGN_PREVIEW=1 manimgx render cordova_413_414/scene.py -r 1280x720 --fps 15 --crf 19 2>&1 | tee cordova_build/preview.log
+          mv cordova_413_414/CordovaLesson.mp4 cordova_build/preview.mp4
+          python cordova_413_414/audit.py preview
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: gx-diagnostic-evidence
-          path: gx_diagnostics/
+          path: |
+            gx_diagnostics/
+            cordova_build/preview*
           if-no-files-found: warn
           retention-days: 14

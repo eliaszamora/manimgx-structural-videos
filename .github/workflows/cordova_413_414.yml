@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: structural-cordova-413-414-pilot
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   pilot:
     runs-on: ubuntu-latest

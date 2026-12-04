@@ -30,7 +30,7 @@ def verify():
     assert isclose(p['design'],429.2038308955882)
     assert isclose(v['design'],486.6588983038213)
     assert p['et']>.004 and p['et']<.005 and v['et']>.005
-    assert solve(0,4200)['fs']<420 and solve(1470,4200)['fs']==420
+    assert solve(0,3500)['fs']<420 and solve(1470,3500)['fs']==420
     for As in (1000,1400,2940,4200):
         for Ap in (0,490,980,1470):
             solve(Ap,As)

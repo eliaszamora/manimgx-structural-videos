@@ -119,5 +119,7 @@
       "beats": 1,
       "criterion": "visible correspondence of forces, geometry and formulas; no clipping; sustained reading time"
     }
-  ]
+  ],
+  "revision": 2,
+  "revision_note": "Correct illustration and regression: As=3500 mm² permits lower steel to move from elastic to yielding; cancel superseded candidate."
 }

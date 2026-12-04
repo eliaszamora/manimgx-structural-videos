@@ -44,7 +44,7 @@ def section(p):
         text(f"a={p['a']:.1f} mm · c={p['c']:.1f} mm",-.60,-2.34,25,MUT)])
     return group(*items)
 def compare(focus):
-    As=1400 if focus=='moderate' else 4200;A=980 if focus=='moderate' else 1470
+    As=1400 if focus=='moderate' else 3500;A=980 if focus=='moderate' else 1470
     p0,p1=solve(0,As),solve(A,As)
     items=[]
     for x,p,label in [(-1.65,p0,'Sin acero superior'),(1.65,p1,'Con acero superior')]:
